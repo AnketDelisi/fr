@@ -60,9 +60,12 @@ def calibrate_ei_from_communes(
         # Design matrix X = R1 shares of inscrits per bloc (N_communes x K)
         ins_r1 = np.maximum(merged["inscrits_r1"].to_numpy(dtype=float), 1.0)
         ins_r2 = np.maximum(merged["inscrits_r2"].to_numpy(dtype=float), 1.0)
-        X = np.column_stack([merged[f"votes_{b}"].to_numpy(dtype=float) / ins_r1 for b in blocs])
-        y_cen = np.clip(merged["votes_CEN"].to_numpy(dtype=float) / ins_r2, 0.0, 1.0)
-        y_rn = np.clip(merged["votes_RN"].to_numpy(dtype=float) / ins_r2, 0.0, 1.0)
+        X = np.column_stack([
+            merged[f"votes_{b}_r1" if f"votes_{b}_r1" in merged.columns else f"votes_{b}"].to_numpy(dtype=float) / ins_r1
+            for b in blocs
+        ])
+        y_cen = np.clip(merged["votes_CEN_r2"].to_numpy(dtype=float) / ins_r2, 0.0, 1.0)
+        y_rn = np.clip(merged["votes_RN_r2"].to_numpy(dtype=float) / ins_r2, 0.0, 1.0)
 
         # Ridge-augmented NNLS for numerical stability across collinear blocs
         lam = 15.0

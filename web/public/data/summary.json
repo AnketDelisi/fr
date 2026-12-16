@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-16T21:07:40Z",
+  "generated_at": "2026-12-16T21:31:13Z",
   "mode": "full",
-  "model_version": "v2.1-candidates",
+  "model_version": "v3.0-luce",
   "cycle": 2027,
   "presidential_r1_date": "2027-04-11",
   "legislative_r1_date": "2027-06-13",
@@ -72,20 +72,23 @@
     }
   ],
   "data_provenance": {
-    "polls_source": "live_wikipedia",
-    "n_live_polls": 289,
+    "polls_source": "live_wikipedia_en_fr",
+    "n_live_polls": 488,
+    "n_live_en": 151,
+    "n_live_fr": 337,
     "n_seed_polls": 0,
     "constituencies_source": "datagouv_official_2024",
     "house_priors_source": "empirical_2017_2022_2024",
-    "ei_commune_calibrated": false
+    "ei_commune_calibrated": true,
+    "ei_n_communes": 35245
   },
   "headline": {
     "presidential_favorite": {
       "bloc": "RN",
       "name": "Rassemblement National",
       "color": "#0d378a",
-      "prob_win": 0.974,
-      "r1_median": 0.3651
+      "prob_win": 0.768,
+      "r1_median": 0.2899
     },
     "top_candidate": {
       "id": "le_pen",
@@ -94,41 +97,51 @@
       "bloc": "RN",
       "color": "#0d378a",
       "ideology": 0.89,
-      "entry_prob": 0.546,
-      "n_polls_observed": 142,
-      "polled_mean": 0.3343,
-      "cond_r1_median": 0.3653,
-      "cond_r1_q05": 0.3098,
-      "cond_r1_q95": 0.4307,
-      "uncond_r1_median": 0.3171,
-      "prob_first": 0.546,
-      "prob_r2": 0.546,
-      "prob_win": 0.543
+      "entry_prob": 0.545,
+      "n_polls_observed": 188,
+      "polled_mean": 0.3251,
+      "cond_r1_median": 0.343,
+      "cond_r1_q05": 0.2344,
+      "cond_r1_q95": 0.4889,
+      "uncond_r1_median": 0.2538,
+      "prob_first": 0.507,
+      "prob_r2": 0.544,
+      "prob_win": 0.473
     },
     "legislative_largest_bloc": {
-      "bloc": "RN",
-      "name": "Rassemblement National",
-      "color": "#0d378a",
-      "median_seats": 280,
-      "q05": 118,
-      "q95": 404,
-      "prob_289": 0.457
+      "bloc": "SOC_ECO",
+      "name": "Socialistes & Écologistes",
+      "color": "#e84c8a",
+      "median_seats": 248,
+      "q05": 96,
+      "q95": 399,
+      "prob_289": 0.317
     },
-    "prob_hung_parliament": 0.263,
+    "prob_hung_parliament": 0.406,
     "cohabitation_probabilities": {
-      "aligned_majority": 0.48,
-      "minority_government": 0.173,
-      "cohabitation": 0.347
+      "aligned_majority": 0.308,
+      "minority_government": 0.199,
+      "cohabitation": 0.493
     },
     "mrp_active": true,
-    "total_polls_used": 289
+    "total_polls_used": 488
   },
   "diagnostics": {
     "presidential": {
       "status": "pass",
-      "max_rhat": 1.0245,
-      "min_ess_bulk": 220.1,
-      "min_ess_tail": 328.1,
+      "max_rhat": 1.021,
+      "min_ess_bulk": 332.0,
+      "min_ess_tail": 331.9,
+      "divergences": 0,
+      "chains": 2,
+      "draws_per_chain": 500,
+      "total_draws": 1000
+    },
+    "r2_pair_model": {
+      "status": "pass",
+      "max_rhat": 1.0077,
+      "min_ess_bulk": 1888.6,
+      "min_ess_tail": 608.7,
       "divergences": 0,
       "chains": 2,
       "draws_per_chain": 500,
@@ -136,9 +149,9 @@
     },
     "legislative": {
       "status": "pass",
-      "max_rhat": 1.0196,
-      "min_ess_bulk": 143.4,
-      "min_ess_tail": 195.9,
+      "max_rhat": 1.0249,
+      "min_ess_bulk": 123.4,
+      "min_ess_tail": 86.7,
       "divergences": 0,
       "chains": 2,
       "draws_per_chain": 500,

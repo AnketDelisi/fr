@@ -1,26 +1,29 @@
 import React, { useEffect, useState } from 'react';
-import { Building2, Info, Landmark, Scale, Users } from 'lucide-react';
+import { Building2, Info, Landmark, Scale, Sliders, Users } from 'lucide-react';
 import {
   CandidatesData,
   HouseEffectsData,
   LegislativeData,
   PollsData,
   PresidentialData,
+  SimulatorData,
   SummaryData,
 } from './types';
 import { PresidentialView } from './components/PresidentialView';
 import { CandidatesView } from './components/CandidatesView';
+import { WhatIfSimulator } from './components/WhatIfSimulator';
 import { LegislativeView } from './components/LegislativeView';
 import { HouseEffectsView } from './components/HouseEffectsView';
 import { MethodologyView } from './components/MethodologyView';
 
-type TabId = 'presidential' | 'candidates' | 'legislative' | 'house_effects' | 'methodology';
+type TabId = 'presidential' | 'candidates' | 'simulator' | 'legislative' | 'house_effects' | 'methodology';
 
 export const App: React.FC = () => {
   const [tab, setTab] = useState<TabId>('presidential');
   const [summary, setSummary] = useState<SummaryData | null>(null);
   const [presidential, setPresidential] = useState<PresidentialData | null>(null);
   const [candidates, setCandidates] = useState<CandidatesData | null>(null);
+  const [simulator, setSimulator] = useState<SimulatorData | null>(null);
   const [legislative, setLegislative] = useState<LegislativeData | null>(null);
   const [houseEffects, setHouseEffects] = useState<HouseEffectsData | null>(null);
   const [polls, setPolls] = useState<PollsData | null>(null);
@@ -30,21 +33,23 @@ export const App: React.FC = () => {
     let cancelled = false;
     async function loadAll() {
       try {
-        const [sRes, pRes, cRes, lRes, hRes, pollsRes] = await Promise.all([
+        const [sRes, pRes, cRes, simRes, lRes, hRes, pollsRes] = await Promise.all([
           fetch('./data/summary.json'),
           fetch('./data/presidential.json'),
           fetch('./data/candidates.json'),
+          fetch('./data/simulator.json'),
           fetch('./data/legislative.json'),
           fetch('./data/house_effects.json'),
           fetch('./data/polls.json'),
         ]);
-        if (!sRes.ok || !pRes.ok || !cRes.ok || !lRes.ok || !hRes.ok || !pollsRes.ok) {
+        if (!sRes.ok || !pRes.ok || !cRes.ok || !simRes.ok || !lRes.ok || !hRes.ok || !pollsRes.ok) {
           throw new Error('Forecast JSON artifacts not found. Run python -m model.pipeline first.');
         }
-        const [s, p, c, l, h, pl] = await Promise.all([
+        const [s, p, c, sim, l, h, pl] = await Promise.all([
           sRes.json(),
           pRes.json(),
           cRes.json(),
+          simRes.json(),
           lRes.json(),
           hRes.json(),
           pollsRes.json(),
@@ -53,6 +58,7 @@ export const App: React.FC = () => {
           setSummary(s);
           setPresidential(p);
           setCandidates(c);
+          setSimulator(sim);
           setLegislative(l);
           setHouseEffects(h);
           setPolls(pl);
@@ -83,7 +89,7 @@ export const App: React.FC = () => {
     );
   }
 
-  if (!summary || !presidential || !candidates || !legislative || !houseEffects || !polls) {
+  if (!summary || !presidential || !candidates || !simulator || !legislative || !houseEffects || !polls) {
     return (
       <div>
         <div className="tricolor-bar" />
@@ -132,20 +138,25 @@ export const App: React.FC = () => {
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-                <span className={`badge ${summary.data_provenance?.polls_source === 'live_wikipedia' ? 'badge-pass' : ''}`}>
-                  {summary.data_provenance?.polls_source === 'live_wikipedia'
-                    ? `${summary.data_provenance.n_live_polls} Live Polls`
+                <span className={`badge ${summary.data_provenance?.n_live_polls ? 'badge-pass' : ''}`}>
+                  {summary.data_provenance?.n_live_polls
+                    ? `${summary.data_provenance.n_live_polls} Live Polls (EN+FR)`
                     : `${summary.headline.total_polls_used} Polls`}
+                </span>
+                <span className="badge">
+                  {summary.data_provenance?.ei_commune_calibrated
+                    ? `${summary.data_provenance.ei_n_communes?.toLocaleString()}-Commune EI`
+                    : 'EI Calibrated'}
                 </span>
                 <span className="badge">
                   {summary.data_provenance?.constituencies_source === 'datagouv_official_2024'
                     ? 'data.gouv.fr 577 Seats'
                     : '577 Seats'}
                 </span>
-                <span className="badge">{summary.mode} MCMC</span>
               </div>
               <span style={{ fontSize: 12, color: 'var(--text-subtle)' }}>
-                Updated {new Date(summary.generated_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                {summary.model_version ?? 'v3'} · Updated{' '}
+                {new Date(summary.generated_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
               </span>
             </div>
           </div>
@@ -224,6 +235,13 @@ export const App: React.FC = () => {
           </button>
           <button
             type="button"
+            className={`tab-btn ${tab === 'simulator' ? 'active' : ''}`}
+            onClick={() => setTab('simulator')}
+          >
+            <Sliders size={16} /> What-If Simulator
+          </button>
+          <button
+            type="button"
             className={`tab-btn ${tab === 'legislative' ? 'active' : ''}`}
             onClick={() => setTab('legislative')}
           >
@@ -253,7 +271,10 @@ export const App: React.FC = () => {
           />
         )}
         {tab === 'candidates' && (
-          <CandidatesView data={candidates} blocs={summary.blocs} />
+          <CandidatesView data={candidates} blocs={summary.blocs} simulator={simulator} />
+        )}
+        {tab === 'simulator' && (
+          <WhatIfSimulator simData={simulator} />
         )}
         {tab === 'legislative' && (
           <LegislativeView

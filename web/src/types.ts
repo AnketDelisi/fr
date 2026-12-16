@@ -41,10 +41,61 @@ export interface CohabitationProbs {
 export interface DataProvenance {
   polls_source: string;
   n_live_polls: number;
+  n_live_en?: number;
+  n_live_fr?: number;
   n_seed_polls: number;
   constituencies_source: string;
   house_priors_source: string;
   ei_commune_calibrated: boolean;
+  ei_n_communes?: number;
+}
+
+export interface CandidateMetaItem {
+  id: string;
+  name: string;
+  party: string;
+  bloc: string;
+  color: string;
+}
+
+export interface CandidateTrajectoryPoint {
+  date: string;
+  is_forecast?: boolean;
+  candidates: Record<string, { median: number; q05: number; q95: number }>;
+}
+
+export interface CandidatePollDot {
+  poll_id: string;
+  pollster: string;
+  mid_date: string;
+  fieldwork_end: string;
+  sample_size: number;
+  shares: Record<string, number>;
+}
+
+export interface SimulatorCandidate {
+  id: string;
+  name: string;
+  party: string;
+  bloc: string;
+  color: string;
+  u_mean: number;
+  u_sd: number;
+  default_active: boolean;
+}
+
+export interface SimulatorPairEntry {
+  c1: string;
+  c2: string;
+  n_polls: number;
+  mean_share_c1: number;
+  sd_share_c1: number;
+}
+
+export interface SimulatorData {
+  generated_at: string;
+  candidates: SimulatorCandidate[];
+  r2_pairs: Record<string, SimulatorPairEntry>;
 }
 
 export interface CandidateForecast {
@@ -124,8 +175,11 @@ export interface PresidentialR1Summary extends QuantileBand {
 }
 
 export interface PresidentialR2Matchup {
+  candidate_a?: string;
+  candidate_b?: string;
   bloc_a: string;
   bloc_b: string;
+  n_r2_polls?: number;
   prob_matchup: number;
   prob_a_wins: number;
   prob_b_wins: number;
@@ -160,6 +214,9 @@ export interface PresidentialData {
   n_r2_polls?: number;
   latest_latent: TrajectoryPoint;
   trajectory: TrajectoryPoint[];
+  candidate_meta?: CandidateMetaItem[];
+  candidate_trajectory?: CandidateTrajectoryPoint[];
+  candidate_polls?: CandidatePollDot[];
   fundamentals?: {
     shares: Record<string, number>;
     breakdown: Record<string, number>;

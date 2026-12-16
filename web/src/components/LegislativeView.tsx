@@ -10,6 +10,7 @@ import {
   YAxis,
 } from 'recharts';
 import { BlocMeta, LegislativeData, PollRecord } from '../types';
+import { FranceMap } from './FranceMap';
 import { Hemicycle } from './Hemicycle';
 import { PollingChart } from './PollingChart';
 
@@ -316,6 +317,13 @@ export const LegislativeView: React.FC<LegislativeViewProps> = ({ data, polls, b
           </div>
         </div>
       </div>
+
+      {/* Interactive France Département Map */}
+      <FranceMap
+        departements={data.departements}
+        blocs={blocs}
+        onSelectDept={(name) => setDeptSearch(name)}
+      />
 
       {/* Legislative Polling Trend */}
       <PollingChart

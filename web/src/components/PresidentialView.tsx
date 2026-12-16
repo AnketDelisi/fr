@@ -1,5 +1,6 @@
 import React from 'react';
 import { BlocMeta, PollRecord, PresidentialData } from '../types';
+import { CandidatePollingChart } from './CandidatePollingChart';
 import { PollingChart } from './PollingChart';
 
 interface PresidentialViewProps {
@@ -23,12 +24,21 @@ export const PresidentialView: React.FC<PresidentialViewProps> = ({ data, polls,
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <PollingChart
-        title="2027 Presidential Round 1 — Reverse Random Walk & Polling Nowcast"
-        trajectory={data.trajectory}
-        polls={polls}
-        blocs={blocs}
-      />
+      {data.candidate_meta && data.candidate_trajectory && data.candidate_polls ? (
+        <CandidatePollingChart
+          title="2027 Presidential Round 1 — Candidate Polling & Luce Latent Trajectories"
+          candidates={data.candidate_meta}
+          trajectory={data.candidate_trajectory}
+          polls={data.candidate_polls}
+        />
+      ) : (
+        <PollingChart
+          title="2027 Presidential Round 1 — Reverse Random Walk & Polling Nowcast"
+          trajectory={data.trajectory}
+          polls={polls}
+          blocs={blocs}
+        />
+      )}
 
       <div className="grid-2">
         {/* Round 1 & Overall Win Probabilities */}
@@ -114,11 +124,12 @@ export const PresidentialView: React.FC<PresidentialViewProps> = ({ data, polls,
                     }}
                   >
                     <span style={{ fontWeight: 600 }}>
-                      <span style={{ color: a?.color }}>{a?.short_name ?? m.bloc_a}</span> vs{' '}
-                      <span style={{ color: b?.color }}>{b?.short_name ?? m.bloc_b}</span>
+                      <span style={{ color: a?.color }}>{m.candidate_a ?? a?.short_name ?? m.bloc_a}</span> vs{' '}
+                      <span style={{ color: b?.color }}>{m.candidate_b ?? b?.short_name ?? m.bloc_b}</span>
                     </span>
                     <span className="badge mono">
-                      Matchup likelihood: {(m.prob_matchup * 100).toFixed(1)}%
+                      Matchup {(m.prob_matchup * 100).toFixed(1)}%
+                      {m.n_r2_polls ? ` · ${m.n_r2_polls} R2 polls` : ''}
                     </span>
                   </div>
 
@@ -146,10 +157,10 @@ export const PresidentialView: React.FC<PresidentialViewProps> = ({ data, polls,
                     }}
                   >
                     <span>
-                      {a?.short_name}: <strong>{aPct}%</strong> ({(m.prob_a_wins * 100).toFixed(0)}% win)
+                      {m.candidate_a?.split(' ').slice(-1)[0] ?? a?.short_name}: <strong>{aPct}%</strong> ({(m.prob_a_wins * 100).toFixed(0)}% win)
                     </span>
                     <span>
-                      ({(m.prob_b_wins * 100).toFixed(0)}% win) <strong>{bPct}%</strong> :{b?.short_name}
+                      ({(m.prob_b_wins * 100).toFixed(0)}% win) <strong>{bPct}%</strong> :{m.candidate_b?.split(' ').slice(-1)[0] ?? b?.short_name}
                     </span>
                   </div>
                 </div>

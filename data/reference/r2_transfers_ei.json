@@ -3,24 +3,24 @@
   "duel_anti_rn": {
     "description": "2-way duel where RN or REC faces a non-far-right finalist",
     "abstention_rate_non_finalist": {
-      "EXG": 0.42,
-      "LFI": 0.36,
-      "SOC_ECO": 0.24,
-      "CEN": 0.22,
-      "LR": 0.30,
-      "RN": 0.14,
-      "REC": 0.18,
-      "DIV": 0.35
+      "EXG": 0.397,
+      "LFI": 0.377,
+      "SOC_ECO": 0.2,
+      "CEN": 0.08,
+      "LR": 0.189,
+      "RN": 0.08,
+      "REC": 0.08,
+      "DIV": 0.334
     },
     "anti_rn_share_among_voters": {
-      "EXG": 0.78,
-      "LFI": 0.80,
-      "SOC_ECO": 0.88,
-      "CEN": 0.86,
-      "LR": 0.62,
-      "RN": 0.08,
-      "REC": 0.16,
-      "DIV": 0.65
+      "EXG": 0.742,
+      "LFI": 0.726,
+      "SOC_ECO": 0.908,
+      "CEN": 0.96,
+      "LR": 0.654,
+      "RN": 0.04,
+      "REC": 0.158,
+      "DIV": 0.519
     }
   },
   "duel_general": {
@@ -30,7 +30,8 @@
   },
   "triangulaire": {
     "description": "3+ candidate Round 2 race (lower abstention due to broader ideological representation)",
-    "abstention_rate_non_finalist": 0.20,
+    "abstention_rate_non_finalist": 0.2,
     "own_candidate_retention": 0.96
-  }
+  },
+  "calibrated_n_communes": 35245
 }

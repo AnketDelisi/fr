@@ -54,9 +54,10 @@ DATAGOUV_DATASETS: dict[tuple[str, int, int], dict[str, Any]] = {
     },
     ("presidential", 2022, 2): {
         "api_urls": [
-            "https://www.data.gouv.fr/api/1/datasets/election-presidentielle-des-10-et-24-avril-2022-resultats-definitifs-du-2eme-tour/",
+            "https://www.data.gouv.fr/api/1/datasets/election-presidentielle-des-10-et-24-avril-2022-resultats-definitifs-du-2nd-tour/",
+            "https://www.data.gouv.fr/api/1/datasets/elections-presidentielles-2022-2eme-tour/",
         ],
-        "search_query": "election presidentielle 2022 resultats definitifs 2eme tour",
+        "search_query": "election presidentielle 2022 resultats definitifs 2nd tour",
     },
     ("legislative", 2022, 1): {
         "api_urls": [

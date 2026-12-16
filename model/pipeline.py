@@ -1,4 +1,11 @@
-"""End-to-end Phase 2-4 forecasting pipeline CLI for France 2027 Presidential & Legislative models."""
+"""End-to-end v3 forecasting pipeline CLI for France 2027 Presidential & Legislative models.
+
+Combines:
+- FR + EN Wikipedia live polls (R1 + R2 + Legislative) & official data.gouv.fr 2022/2024 data
+- Direct Candidate-Level PyMC Luce / Masked-Softmax State-Space Model (14 candidates + Other)
+- Direct Hierarchical Candidate-Pair R2 Model + 35,245-commune EI transfer calibration
+- Coupled 577-seat Legislative simulation with Presidential coattails & Dynamic MRP
+"""
 
 from __future__ import annotations
 
@@ -8,13 +15,15 @@ import logging
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+import numpy as np
 
 from model.backtest import compute_2022_backtest
-from model.bayesian.candidates import simulate_candidates
+from model.bayesian.candidate_state_space import fit_candidate_luce_model
+from model.bayesian.candidates import load_candidates_registry, simulate_candidates_from_luce
 from model.bayesian.ei_calibration import calibrate_ei_from_communes
 from model.bayesian.joint import simulate_joint_coattails
 from model.bayesian.mrp import compute_dynamic_mrp_offsets
-from model.bayesian.presidential import simulate_presidential
+from model.bayesian.r2_model import fit_r2_pair_model
 from model.bayesian.state_space import fit_state_space_model
 from model.config import HISTORICAL_DIR, WEB_PUBLIC_DATA_DIR, ModelConfig, load_config
 from model.ingest.datagouv import load_577_constituencies
@@ -35,7 +44,7 @@ def run_pipeline(
     output_dir: Path | None = None,
     config: ModelConfig | None = None,
 ) -> dict[str, Any]:
-    """Run full ingestion -> PyMC (Reverse RW + LKJ + Joint R1/R2) -> Candidate & 577-seat Coupled Sim."""
+    """Run full v3 ingestion -> Luce Candidate PyMC -> R2 Pair PyMC -> Coupled 577-seat."""
     cfg = config or load_config()
     out_dir = output_dir or WEB_PUBLIC_DATA_DIR
 
@@ -51,27 +60,40 @@ def run_pipeline(
     pres_r2_polls = polls_df[polls_df["election"] == "presidential_r2"].copy()
     leg_polls = polls_df[polls_df["election"] == "legislative_r1"].copy()
 
-    # Run commune-level EI calibration if historical commune tables are available
+    # Run 35,245-commune EI calibration if historical commune tables are available
     ei_cal = calibrate_ei_from_communes(config=cfg)
 
-    logger.info(
-        "Fitting Phase 2 PyMC model for Presidential R1 (%d polls) + R2 (%d polls)...",
-        len(pres_r1_polls),
-        len(pres_r2_polls),
-    )
-    pres_fit = fit_state_space_model(
+    logger.info("Fitting PyMC Luce / Masked-Softmax Candidate State-Space model (%d R1 polls)...", len(pres_r1_polls))
+    luce_fit = fit_candidate_luce_model(
         pres_r1_polls,
         election_date=cfg.presidential_r1_date,
-        election_type="presidential_r1",
-        r2_polls_df=pres_r2_polls,
         config=cfg,
         draws=draws,
         tune=tune,
         chains=chains,
-        random_seed=202704,
+        random_seed=202703,
     )
 
-    logger.info("Fitting Phase 2 PyMC model for Legislative R1 (%d polls)...", len(leg_polls))
+    logger.info("Fitting Hierarchical Candidate-Pair R2 model (%d R2 polls)...", len(pres_r2_polls))
+    r2_fit = fit_r2_pair_model(
+        pres_r2_polls,
+        config=cfg,
+        draws=max(300, draws),
+        tune=max(300, tune),
+        chains=chains,
+        random_seed=202708,
+    )
+
+    logger.info("Simulating Presidential R1 & R2 from Luce utilities + R2 Pair posterior...")
+    cand_sim = simulate_candidates_from_luce(
+        u_elec_draws=luce_fit["u_elec_draws"],
+        tracked_ids=luce_fit["tracked_ids"],
+        r2_pair_summary=r2_fit["pair_summary"],
+        polls_df=pres_r1_polls,
+        config=cfg,
+    )
+
+    logger.info("Fitting Legislative R1 state-space model (%d polls)...", len(leg_polls))
     leg_fit = fit_state_space_model(
         leg_polls,
         election_date=cfg.legislative_r1_date,
@@ -84,18 +106,14 @@ def run_pipeline(
         random_seed=202706,
     )
 
-    logger.info("Simulating Presidential R1 & R2 (bloc + individual 2027 candidates)...")
-    pres_sim = simulate_presidential(
-        pres_fit["election_day_draws"],
-        r2_posterior_params=pres_fit["r2_posterior_params"],
-        config=cfg,
-    )
-    cand_sim = simulate_candidates(
-        r1_draws=pres_fit["election_day_draws"],
-        polls_df=pres_r1_polls,
-        r2_posterior_params=pres_fit["r2_posterior_params"],
-        config=cfg,
-    )
+    # Blend sparse Legislative R1 draws with 25% Presidential bloc momentum
+    leg_ed_draws = leg_fit["election_day_draws"]
+    pres_bloc_draws = cand_sim["bloc_r1_draws"]
+    if len(pres_bloc_draws) != len(leg_ed_draws):
+        rng_b = np.random.default_rng(202709)
+        pres_bloc_draws = pres_bloc_draws[rng_b.integers(0, len(pres_bloc_draws), size=len(leg_ed_draws))]
+    blended_leg_draws = np.clip(0.75 * leg_ed_draws + 0.25 * pres_bloc_draws, 1e-4, 0.85)
+    blended_leg_draws /= blended_leg_draws.sum(axis=1, keepdims=True)
 
     logger.info("Loading 577 constituencies & Dynamic MRP adjustments...")
     const_data = load_577_constituencies(fetch_online=fetch_online)
@@ -103,8 +121,8 @@ def run_pipeline(
 
     logger.info("Simulating Joint Presidential -> Legislative Coattails across 577 constituencies...")
     joint_res = simulate_joint_coattails(
-        pres_winner_draws=pres_sim["winner_draws"],
-        leg_r1_draws=leg_fit["election_day_draws"],
+        pres_winner_draws=cand_sim["winner_draws"],
+        leg_r1_draws=blended_leg_draws,
         config=cfg,
         constituency_data=const_data,
         mrp_alr_offsets=mrp_info["alr_offsets"] if mrp_info["mrp_active"] else None,
@@ -122,12 +140,16 @@ def run_pipeline(
     }
 
     n_live_polls = int(polls_df["source"].astype(str).str.startswith("wikipedia").sum())
+    n_live_en = int((polls_df["source"].astype(str) == "wikipedia_en").sum())
+    n_live_fr = int((polls_df["source"].astype(str) == "wikipedia_fr").sum())
     n_seed_polls = int((polls_df["source"].astype(str) == "seed").sum())
     data_provenance = {
-        "polls_source": "live_wikipedia" if n_live_polls > 0 and n_seed_polls == 0 else (
-            "mixed_live_and_seed" if n_live_polls > 0 else "seed_fallback"
+        "polls_source": "live_wikipedia_en_fr" if (n_live_en > 0 and n_live_fr > 0 and n_seed_polls == 0) else (
+            "live_wikipedia" if n_live_polls > 0 and n_seed_polls == 0 else "seed_fallback"
         ),
         "n_live_polls": n_live_polls,
+        "n_live_en": n_live_en,
+        "n_live_fr": n_live_fr,
         "n_seed_polls": n_seed_polls,
         "constituencies_source": const_data.get("source", "archetype_reference"),
         "house_priors_source": (
@@ -136,6 +158,7 @@ def run_pipeline(
             else "reference_priors"
         ),
         "ei_commune_calibrated": ei_cal["calibrated_from_communes"],
+        "ei_n_communes": ei_cal["n_communes"],
     }
 
     backtest = compute_2022_backtest(cfg)
@@ -153,32 +176,52 @@ def run_pipeline(
         for b in cfg.blocs
     ]
 
+    reg = load_candidates_registry()
+    cand_meta = [
+        {
+            "id": c["id"],
+            "name": c["name"],
+            "party": c["party"],
+            "bloc": c["bloc"],
+            "color": next((b.color for b in cfg.blocs if b.id == c["bloc"]), "#64748b"),
+        }
+        for c in reg["candidates"]
+        if c["id"] in luce_fit["tracked_ids"]
+    ]
+
     presidential_payload = {
         "generated_at": generated_at,
         "election_r1_date": cfg.presidential_r1_date,
         "election_r2_date": cfg.presidential_r2_date,
         "n_polls": len(pres_r1_polls),
         "n_r2_polls": len(pres_r2_polls),
-        "latest_latent": pres_fit["latest_latent"],
-        "trajectory": pres_fit["trajectory"],
+        "latest_latent": luce_fit["latest_latent"],
+        "trajectory": luce_fit["trajectory"],
+        "candidate_meta": cand_meta,
+        "candidate_trajectory": luce_fit["candidate_trajectory"],
+        "candidate_polls": luce_fit["candidate_polls"],
         "fundamentals": {
-            "shares": pres_fit["fundamentals"]["shares"],
-            "breakdown": pres_fit["fundamentals"]["breakdown"],
+            "shares": luce_fit["fundamentals"]["shares"],
+            "breakdown": luce_fit["fundamentals"]["breakdown"],
         },
-        "cross_bloc_correlations": pres_fit["cross_bloc_correlations"],
-        "scenario_effects": pres_fit["scenario_effects"],
-        "mode_effects": pres_fit["mode_effects"],
-        "transfer_summary": pres_sim["transfer_summary"],
-        "r1_summary": pres_sim["r1_summary"],
-        "r2_matchups": pres_sim["r2_matchups"],
+        "r1_summary": cand_sim["r1_summary"],
+        "r2_matchups": cand_sim["r2_matchups"],
         "candidates_top": cand_sim["candidates"][:10],
-        "diagnostics": pres_fit["diagnostics"],
+        "diagnostics": luce_fit["diagnostics"],
+        "r2_diagnostics": r2_fit["diagnostics"],
     }
 
     candidates_payload = {
         "generated_at": generated_at,
         "election_r1_date": cfg.presidential_r1_date,
-        **cand_sim,
+        "n_candidates": cand_sim["n_candidates"],
+        "n_draws": cand_sim["n_draws"],
+        "candidates": cand_sim["candidates"],
+    }
+
+    simulator_payload = {
+        "generated_at": generated_at,
+        **cand_sim["simulator"],
     }
 
     legislative_payload = {
@@ -211,15 +254,12 @@ def run_pipeline(
     house_effects_payload = {
         "generated_at": generated_at,
         "presidential": {
-            "house_effects": pres_fit["house_effects"],
-            "pollster_tau": pres_fit["pollster_tau"],
-            "scenario_effects": pres_fit["scenario_effects"],
-            "mode_effects": pres_fit["mode_effects"],
+            "house_effects": luce_fit["house_effects"],
+            "pollster_tau": luce_fit["pollster_tau"],
         },
         "legislative": {
             "house_effects": leg_fit["house_effects"],
             "pollster_tau": leg_fit["pollster_tau"],
-            "mode_effects": leg_fit["mode_effects"],
         },
         "backtest_2022": backtest,
     }
@@ -243,12 +283,12 @@ def run_pipeline(
 
     polls_payload = {
         "generated_at": generated_at,
-        "presidential_r1": pres_fit["adjusted_polls"],
+        "presidential_r1": luce_fit["adjusted_polls"],
         "presidential_r2": r2_records,
         "legislative_r1": leg_fit["adjusted_polls"],
     }
 
-    top_pres_winner = max(pres_sim["r1_summary"], key=lambda x: x["prob_win"])
+    top_pres_winner = max(cand_sim["r1_summary"], key=lambda x: x["prob_win"])
     top_cand = cand_sim["candidates"][0] if cand_sim["candidates"] else None
     top_leg_bloc = max(leg_sim["seat_summary"], key=lambda x: x["median"])
     hung_coalition = next(c for c in leg_sim["coalitions"] if c["id"] == "hung_parliament")
@@ -256,7 +296,7 @@ def run_pipeline(
     summary_payload = {
         "generated_at": generated_at,
         "mode": mode,
-        "model_version": "v2.1-candidates",
+        "model_version": "v3.0-luce",
         "cycle": cfg.cycle,
         "presidential_r1_date": cfg.presidential_r1_date,
         "legislative_r1_date": cfg.legislative_r1_date,
@@ -286,7 +326,8 @@ def run_pipeline(
             "total_polls_used": len(pres_r1_polls) + len(pres_r2_polls) + len(leg_polls),
         },
         "diagnostics": {
-            "presidential": pres_fit["diagnostics"],
+            "presidential": luce_fit["diagnostics"],
+            "r2_pair_model": r2_fit["diagnostics"],
             "legislative": leg_fit["diagnostics"],
         },
     }
@@ -294,12 +335,13 @@ def run_pipeline(
     _write_json(out_dir / "summary.json", summary_payload)
     _write_json(out_dir / "presidential.json", presidential_payload)
     _write_json(out_dir / "candidates.json", candidates_payload)
+    _write_json(out_dir / "simulator.json", simulator_payload)
     _write_json(out_dir / "legislative.json", legislative_payload)
     _write_json(out_dir / "joint.json", joint_payload)
     _write_json(out_dir / "house_effects.json", house_effects_payload)
     _write_json(out_dir / "polls.json", polls_payload)
 
-    logger.info("Exported all forecast JSON artifacts to %s", out_dir)
+    logger.info("Exported all v3 forecast JSON artifacts to %s", out_dir)
     return summary_payload
 
 

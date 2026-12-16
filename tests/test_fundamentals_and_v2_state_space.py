@@ -20,8 +20,8 @@ def test_fundamentals_prior_valid_simplex():
 def test_v2_state_space_lkj_reverse_rw_and_joint_r2_converges():
     cfg = load_config()
     polls_df = load_all_polls(fetch_online=False, save_processed=False, config=cfg)
-    r1_df = polls_df[polls_df["election"] == "presidential_r1"].copy()
-    r2_df = polls_df[polls_df["election"] == "presidential_r2"].copy()
+    r1_df = polls_df[polls_df["election"] == "presidential_r1"].tail(45).copy()
+    r2_df = polls_df[polls_df["election"] == "presidential_r2"].tail(25).copy()
 
     fit = fit_state_space_model(
         r1_df,

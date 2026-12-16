@@ -234,7 +234,7 @@ def _classify_table_cols(columns: list[str]) -> tuple[str | None, str | None, st
     mode_col = None
     for c in columns:
         low = strip_accents_lower(c)
-        if pollster_col is None and any(k in low for k in ("poll", "institut", "firm", "source")):
+        if pollster_col is None and any(k in low for k in ("poll", "institut", "sondeur", "firm", "source")):
             pollster_col = c
         elif date_col is None and any(k in low for k in ("date", "fieldwork")):
             date_col = c
@@ -308,7 +308,10 @@ def _parse_html_tables(
         ctx, ctx_year = _extract_table_context(tbl)
         default_year = ctx_year or (target_cycle - 1 if target_cycle == 2027 else target_cycle)
         try:
-            parsed_list = pd.read_html(StringIO(str(tbl)))
+            if source_tag.endswith("_fr") or "fr.wikipedia.org" in source_tag:
+                parsed_list = pd.read_html(StringIO(str(tbl)), decimal=",", thousands="\xa0")
+            else:
+                parsed_list = pd.read_html(StringIO(str(tbl)))
             if not parsed_list:
                 continue
             df = parsed_list[0]
@@ -350,7 +353,7 @@ def _parse_html_tables(
             row_series = df_flat.iloc[row_pos]
             raw_pollster = re.sub(r"\[[^\]]*\]", "", str(row_series[pollster_col])).strip()
             p_low = strip_accents_lower(raw_pollster)
-            if not raw_pollster or p_low in {"nan", "polling firm", "institut"}:
+            if not raw_pollster or p_low in {"nan", "polling firm", "institut", "sondeur"}:
                 continue
             if any(k in p_low for k in _SKIP_POLLSTER_KEYWORDS):
                 continue

@@ -1,12 +1,14 @@
 import React, { useMemo, useState } from 'react';
-import { BlocMeta, CandidatesData } from '../types';
+import { BlocMeta, CandidatesData, SimulatorData } from '../types';
+import { WhatIfSimulator } from './WhatIfSimulator';
 
 interface CandidatesViewProps {
   data: CandidatesData;
   blocs: BlocMeta[];
+  simulator?: SimulatorData | null;
 }
 
-export const CandidatesView: React.FC<CandidatesViewProps> = ({ data, blocs }) => {
+export const CandidatesView: React.FC<CandidatesViewProps> = ({ data, blocs, simulator }) => {
   const [selectedBloc, setSelectedBloc] = useState<string>('ALL');
   const [search, setSearch] = useState<string>('');
 
@@ -130,6 +132,8 @@ export const CandidatesView: React.FC<CandidatesViewProps> = ({ data, blocs }) =
           </table>
         </div>
       </div>
+
+      {simulator && <WhatIfSimulator simData={simulator} />}
     </div>
   );
 };

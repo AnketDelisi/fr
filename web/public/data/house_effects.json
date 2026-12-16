@@ -1,678 +1,1448 @@
 {
-  "generated_at": "2026-12-16T21:07:40Z",
+  "generated_at": "2026-12-16T21:31:13Z",
   "presidential": {
     "house_effects": [
       {
-        "pollster": "Cluster17",
-        "n_polls": 20,
-        "tau_mean_pp": 0.89,
+        "pollster": "Bruno Retailleau est désigné candidat des Républicains (LR) par les adhérents du parti (19 avril 2026).",
+        "n_polls": 1,
+        "tau_mean_pp": 3.32,
         "effects": {
           "EXG": {
-            "mean_pp": 0.01,
-            "median_pp": 0.01,
-            "q05_pp": -0.11,
-            "q95_pp": 0.14
+            "mean_pp": 0.09,
+            "median_pp": 0.09,
+            "q05_pp": -0.02,
+            "q95_pp": 0.19
           },
           "LFI": {
-            "mean_pp": 4.23,
-            "median_pp": 4.23,
-            "q05_pp": 3.44,
-            "q95_pp": 4.98
+            "mean_pp": -0.55,
+            "median_pp": -0.57,
+            "q05_pp": -2.47,
+            "q95_pp": 1.48
           },
           "SOC_ECO": {
-            "mean_pp": -0.97,
-            "median_pp": -0.96,
-            "q05_pp": -1.56,
-            "q95_pp": -0.39
+            "mean_pp": 0.31,
+            "median_pp": 0.23,
+            "q05_pp": -1.9,
+            "q95_pp": 2.81
           },
           "CEN": {
-            "mean_pp": -0.42,
-            "median_pp": -0.43,
-            "q05_pp": -0.75,
-            "q95_pp": -0.09
+            "mean_pp": -0.48,
+            "median_pp": -0.49,
+            "q05_pp": -1.58,
+            "q95_pp": 0.71
           },
           "LR": {
-            "mean_pp": 0.51,
-            "median_pp": 0.48,
-            "q05_pp": -0.44,
-            "q95_pp": 1.42
+            "mean_pp": -0.39,
+            "median_pp": -0.46,
+            "q05_pp": -3.22,
+            "q95_pp": 2.73
           },
           "RN": {
-            "mean_pp": -3.64,
-            "median_pp": -3.63,
-            "q05_pp": -4.34,
-            "q95_pp": -2.96
+            "mean_pp": 0.63,
+            "median_pp": 0.52,
+            "q05_pp": -3.03,
+            "q95_pp": 4.64
           },
           "REC": {
-            "mean_pp": 0.44,
-            "median_pp": 0.45,
-            "q05_pp": 0.07,
-            "q95_pp": 0.83
+            "mean_pp": 0.14,
+            "median_pp": 0.12,
+            "q05_pp": -0.38,
+            "q95_pp": 0.74
           },
           "DIV": {
-            "mean_pp": -0.16,
-            "median_pp": -0.16,
-            "q05_pp": -0.29,
-            "q95_pp": -0.02
+            "mean_pp": 0.26,
+            "median_pp": 0.26,
+            "q05_pp": -0.05,
+            "q95_pp": 0.58
+          }
+        }
+      },
+      {
+        "pollster": "Bruno Retailleau est élu président des Républicains (18 mai 2025).",
+        "n_polls": 1,
+        "tau_mean_pp": 0.36,
+        "effects": {
+          "EXG": {
+            "mean_pp": 0.06,
+            "median_pp": 0.06,
+            "q05_pp": -0.04,
+            "q95_pp": 0.16
+          },
+          "LFI": {
+            "mean_pp": -2.14,
+            "median_pp": -2.23,
+            "q05_pp": -3.64,
+            "q95_pp": -0.28
+          },
+          "SOC_ECO": {
+            "mean_pp": 1.69,
+            "median_pp": 1.66,
+            "q05_pp": -0.24,
+            "q95_pp": 3.73
+          },
+          "CEN": {
+            "mean_pp": -0.0,
+            "median_pp": -0.04,
+            "q05_pp": -1.2,
+            "q95_pp": 1.37
+          },
+          "LR": {
+            "mean_pp": -0.21,
+            "median_pp": -0.25,
+            "q05_pp": -2.99,
+            "q95_pp": 2.8
+          },
+          "RN": {
+            "mean_pp": 0.14,
+            "median_pp": 0.14,
+            "q05_pp": -3.59,
+            "q95_pp": 3.99
+          },
+          "REC": {
+            "mean_pp": 0.27,
+            "median_pp": 0.25,
+            "q05_pp": -0.17,
+            "q95_pp": 0.74
+          },
+          "DIV": {
+            "mean_pp": 0.19,
+            "median_pp": 0.19,
+            "q05_pp": -0.12,
+            "q95_pp": 0.5
+          }
+        }
+      },
+      {
+        "pollster": "Cluster17",
+        "n_polls": 25,
+        "tau_mean_pp": 0.49,
+        "effects": {
+          "EXG": {
+            "mean_pp": -0.24,
+            "median_pp": -0.24,
+            "q05_pp": -0.31,
+            "q95_pp": -0.16
+          },
+          "LFI": {
+            "mean_pp": 3.98,
+            "median_pp": 3.97,
+            "q05_pp": 3.14,
+            "q95_pp": 4.85
+          },
+          "SOC_ECO": {
+            "mean_pp": -1.13,
+            "median_pp": -1.12,
+            "q05_pp": -1.92,
+            "q95_pp": -0.44
+          },
+          "CEN": {
+            "mean_pp": 1.29,
+            "median_pp": 1.29,
+            "q05_pp": 0.82,
+            "q95_pp": 1.77
+          },
+          "LR": {
+            "mean_pp": 1.34,
+            "median_pp": 1.33,
+            "q05_pp": 0.15,
+            "q95_pp": 2.59
+          },
+          "RN": {
+            "mean_pp": -4.44,
+            "median_pp": -4.43,
+            "q05_pp": -5.56,
+            "q95_pp": -3.34
+          },
+          "REC": {
+            "mean_pp": -0.07,
+            "median_pp": -0.08,
+            "q05_pp": -0.37,
+            "q95_pp": 0.23
+          },
+          "DIV": {
+            "mean_pp": -0.72,
+            "median_pp": -0.71,
+            "q05_pp": -0.98,
+            "q95_pp": -0.5
+          }
+        }
+      },
+      {
+        "pollster": "David Lisnard quitte Les Républicains (LR) et se déclare candidat pour Nouvelle Énergie (NE) (31 mars 2026).",
+        "n_polls": 1,
+        "tau_mean_pp": 3.27,
+        "effects": {
+          "EXG": {
+            "mean_pp": 0.08,
+            "median_pp": 0.08,
+            "q05_pp": -0.02,
+            "q95_pp": 0.2
+          },
+          "LFI": {
+            "mean_pp": -0.5,
+            "median_pp": -0.51,
+            "q05_pp": -2.47,
+            "q95_pp": 1.59
+          },
+          "SOC_ECO": {
+            "mean_pp": 0.19,
+            "median_pp": 0.13,
+            "q05_pp": -2.23,
+            "q95_pp": 2.75
+          },
+          "CEN": {
+            "mean_pp": -0.57,
+            "median_pp": -0.6,
+            "q05_pp": -1.7,
+            "q95_pp": 0.6
+          },
+          "LR": {
+            "mean_pp": -0.37,
+            "median_pp": -0.44,
+            "q05_pp": -3.23,
+            "q95_pp": 2.63
+          },
+          "RN": {
+            "mean_pp": 0.78,
+            "median_pp": 0.66,
+            "q05_pp": -3.23,
+            "q95_pp": 4.88
+          },
+          "REC": {
+            "mean_pp": 0.13,
+            "median_pp": 0.12,
+            "q05_pp": -0.38,
+            "q95_pp": 0.72
+          },
+          "DIV": {
+            "mean_pp": 0.26,
+            "median_pp": 0.25,
+            "q05_pp": -0.06,
+            "q95_pp": 0.6
           }
         }
       },
       {
         "pollster": "Elabe",
-        "n_polls": 23,
-        "tau_mean_pp": 1.14,
+        "n_polls": 29,
+        "tau_mean_pp": 1.89,
         "effects": {
           "EXG": {
-            "mean_pp": 0.04,
-            "median_pp": 0.03,
-            "q05_pp": -0.09,
-            "q95_pp": 0.18
+            "mean_pp": -0.21,
+            "median_pp": -0.21,
+            "q05_pp": -0.28,
+            "q95_pp": -0.14
           },
           "LFI": {
-            "mean_pp": 1.11,
-            "median_pp": 1.11,
-            "q05_pp": 0.32,
-            "q95_pp": 1.92
+            "mean_pp": 1.32,
+            "median_pp": 1.33,
+            "q05_pp": 0.39,
+            "q95_pp": 2.23
           },
           "SOC_ECO": {
-            "mean_pp": 1.35,
-            "median_pp": 1.36,
-            "q05_pp": 0.69,
-            "q95_pp": 1.97
+            "mean_pp": 0.89,
+            "median_pp": 0.9,
+            "q05_pp": -0.0,
+            "q95_pp": 1.82
           },
           "CEN": {
-            "mean_pp": -0.43,
-            "median_pp": -0.43,
-            "q05_pp": -0.79,
-            "q95_pp": -0.08
+            "mean_pp": 1.23,
+            "median_pp": 1.2,
+            "q05_pp": 0.65,
+            "q95_pp": 1.82
           },
           "LR": {
-            "mean_pp": -1.65,
-            "median_pp": -1.65,
-            "q05_pp": -2.64,
-            "q95_pp": -0.6
+            "mean_pp": -0.03,
+            "median_pp": 0.0,
+            "q05_pp": -1.47,
+            "q95_pp": 1.39
           },
           "RN": {
-            "mean_pp": -0.56,
-            "median_pp": -0.56,
-            "q05_pp": -1.31,
-            "q95_pp": 0.2
+            "mean_pp": -2.31,
+            "median_pp": -2.32,
+            "q05_pp": -3.47,
+            "q95_pp": -1.07
           },
           "REC": {
-            "mean_pp": 0.26,
-            "median_pp": 0.26,
-            "q05_pp": -0.11,
-            "q95_pp": 0.65
+            "mean_pp": -0.25,
+            "median_pp": -0.25,
+            "q05_pp": -0.56,
+            "q95_pp": 0.06
           },
           "DIV": {
-            "mean_pp": -0.12,
-            "median_pp": -0.12,
-            "q05_pp": -0.25,
-            "q95_pp": 0.01
+            "mean_pp": -0.64,
+            "median_pp": -0.64,
+            "q05_pp": -0.89,
+            "q95_pp": -0.42
+          }
+        }
+      },
+      {
+        "pollster": "François Ruffin, président de Debout ! (D!), retire sa candidature (21 novembre 2026).",
+        "n_polls": 1,
+        "tau_mean_pp": 4.14,
+        "effects": {
+          "EXG": {
+            "mean_pp": 0.09,
+            "median_pp": 0.08,
+            "q05_pp": -0.02,
+            "q95_pp": 0.2
+          },
+          "LFI": {
+            "mean_pp": -0.6,
+            "median_pp": -0.67,
+            "q05_pp": -2.57,
+            "q95_pp": 1.44
+          },
+          "SOC_ECO": {
+            "mean_pp": 0.39,
+            "median_pp": 0.36,
+            "q05_pp": -1.95,
+            "q95_pp": 2.98
+          },
+          "CEN": {
+            "mean_pp": 0.25,
+            "median_pp": 0.24,
+            "q05_pp": -1.03,
+            "q95_pp": 1.63
+          },
+          "LR": {
+            "mean_pp": 0.07,
+            "median_pp": 0.02,
+            "q05_pp": -2.78,
+            "q95_pp": 3.01
+          },
+          "RN": {
+            "mean_pp": -0.59,
+            "median_pp": -0.7,
+            "q05_pp": -4.15,
+            "q95_pp": 3.37
+          },
+          "REC": {
+            "mean_pp": 0.12,
+            "median_pp": 0.1,
+            "q05_pp": -0.41,
+            "q95_pp": 0.73
+          },
+          "DIV": {
+            "mean_pp": 0.27,
+            "median_pp": 0.26,
+            "q05_pp": -0.06,
+            "q95_pp": 0.6
+          }
+        }
+      },
+      {
+        "pollster": "Gabriel Attal, secrétaire général de Renaissance (RE), se déclare candidat (22 mai 2026).",
+        "n_polls": 1,
+        "tau_mean_pp": 3.49,
+        "effects": {
+          "EXG": {
+            "mean_pp": 0.08,
+            "median_pp": 0.08,
+            "q05_pp": -0.02,
+            "q95_pp": 0.2
+          },
+          "LFI": {
+            "mean_pp": -0.64,
+            "median_pp": -0.67,
+            "q05_pp": -2.54,
+            "q95_pp": 1.5
+          },
+          "SOC_ECO": {
+            "mean_pp": 0.36,
+            "median_pp": 0.24,
+            "q05_pp": -1.83,
+            "q95_pp": 2.86
+          },
+          "CEN": {
+            "mean_pp": -0.51,
+            "median_pp": -0.54,
+            "q05_pp": -1.69,
+            "q95_pp": 0.82
+          },
+          "LR": {
+            "mean_pp": -0.17,
+            "median_pp": -0.11,
+            "q05_pp": -3.2,
+            "q95_pp": 2.82
+          },
+          "RN": {
+            "mean_pp": 0.48,
+            "median_pp": 0.42,
+            "q05_pp": -3.6,
+            "q95_pp": 4.72
+          },
+          "REC": {
+            "mean_pp": 0.14,
+            "median_pp": 0.14,
+            "q05_pp": -0.39,
+            "q95_pp": 0.72
+          },
+          "DIV": {
+            "mean_pp": 0.25,
+            "median_pp": 0.24,
+            "q05_pp": -0.07,
+            "q95_pp": 0.6
           }
         }
       },
       {
         "pollster": "Harris Interactive",
-        "n_polls": 40,
-        "tau_mean_pp": 0.37,
+        "n_polls": 52,
+        "tau_mean_pp": 2.35,
         "effects": {
           "EXG": {
-            "mean_pp": -0.06,
-            "median_pp": -0.06,
-            "q05_pp": -0.17,
-            "q95_pp": 0.05
-          },
-          "LFI": {
-            "mean_pp": 2.78,
-            "median_pp": 2.78,
-            "q05_pp": 2.14,
-            "q95_pp": 3.44
-          },
-          "SOC_ECO": {
-            "mean_pp": -0.84,
-            "median_pp": -0.83,
-            "q05_pp": -1.32,
+            "mean_pp": -0.42,
+            "median_pp": -0.42,
+            "q05_pp": -0.49,
             "q95_pp": -0.36
           },
+          "LFI": {
+            "mean_pp": 3.59,
+            "median_pp": 3.6,
+            "q05_pp": 2.69,
+            "q95_pp": 4.46
+          },
+          "SOC_ECO": {
+            "mean_pp": -2.59,
+            "median_pp": -2.59,
+            "q05_pp": -3.47,
+            "q95_pp": -1.72
+          },
           "CEN": {
-            "mean_pp": -0.3,
-            "median_pp": -0.29,
-            "q05_pp": -0.57,
-            "q95_pp": -0.06
+            "mean_pp": 0.81,
+            "median_pp": 0.81,
+            "q05_pp": 0.31,
+            "q95_pp": 1.34
           },
           "LR": {
-            "mean_pp": 0.29,
-            "median_pp": 0.28,
-            "q05_pp": -0.44,
-            "q95_pp": 1.03
+            "mean_pp": 0.81,
+            "median_pp": 0.83,
+            "q05_pp": -0.47,
+            "q95_pp": 2.13
           },
           "RN": {
-            "mean_pp": -1.2,
-            "median_pp": -1.19,
-            "q05_pp": -1.77,
-            "q95_pp": -0.64
+            "mean_pp": -1.0,
+            "median_pp": -0.98,
+            "q05_pp": -2.19,
+            "q95_pp": 0.17
           },
           "REC": {
-            "mean_pp": -0.01,
-            "median_pp": -0.01,
-            "q05_pp": -0.26,
-            "q95_pp": 0.23
+            "mean_pp": 0.11,
+            "median_pp": 0.1,
+            "q05_pp": -0.24,
+            "q95_pp": 0.48
           },
           "DIV": {
-            "mean_pp": -0.67,
-            "median_pp": -0.66,
-            "q05_pp": -0.79,
-            "q95_pp": -0.54
+            "mean_pp": -1.3,
+            "median_pp": -1.3,
+            "q05_pp": -1.55,
+            "q95_pp": -1.05
           }
         }
       },
       {
         "pollster": "Ifop",
-        "n_polls": 56,
-        "tau_mean_pp": 1.05,
+        "n_polls": 88,
+        "tau_mean_pp": 2.07,
         "effects": {
           "EXG": {
-            "mean_pp": -0.03,
-            "median_pp": -0.04,
-            "q05_pp": -0.14,
-            "q95_pp": 0.08
+            "mean_pp": -0.31,
+            "median_pp": -0.31,
+            "q05_pp": -0.38,
+            "q95_pp": -0.25
           },
           "LFI": {
-            "mean_pp": 1.68,
-            "median_pp": 1.67,
-            "q05_pp": 1.02,
-            "q95_pp": 2.36
+            "mean_pp": 2.1,
+            "median_pp": 2.1,
+            "q05_pp": 1.28,
+            "q95_pp": 2.89
           },
           "SOC_ECO": {
-            "mean_pp": -0.26,
-            "median_pp": -0.26,
-            "q05_pp": -0.77,
-            "q95_pp": 0.25
+            "mean_pp": -0.96,
+            "median_pp": -0.96,
+            "q05_pp": -1.74,
+            "q95_pp": -0.21
           },
           "CEN": {
-            "mean_pp": 0.2,
-            "median_pp": 0.2,
-            "q05_pp": -0.07,
-            "q95_pp": 0.45
+            "mean_pp": 0.32,
+            "median_pp": 0.32,
+            "q05_pp": -0.19,
+            "q95_pp": 0.8
           },
           "LR": {
-            "mean_pp": -0.67,
-            "median_pp": -0.67,
-            "q05_pp": -1.43,
-            "q95_pp": 0.11
+            "mean_pp": 1.57,
+            "median_pp": 1.58,
+            "q05_pp": 0.34,
+            "q95_pp": 2.76
           },
           "RN": {
-            "mean_pp": -0.11,
-            "median_pp": -0.12,
-            "q05_pp": -0.7,
-            "q95_pp": 0.5
+            "mean_pp": -1.44,
+            "median_pp": -1.42,
+            "q05_pp": -2.55,
+            "q95_pp": -0.33
           },
           "REC": {
-            "mean_pp": -0.37,
-            "median_pp": -0.37,
-            "q05_pp": -0.64,
-            "q95_pp": -0.1
+            "mean_pp": -0.33,
+            "median_pp": -0.33,
+            "q05_pp": -0.62,
+            "q95_pp": -0.05
           },
           "DIV": {
-            "mean_pp": -0.43,
-            "median_pp": -0.43,
-            "q05_pp": -0.57,
-            "q95_pp": -0.31
+            "mean_pp": -0.95,
+            "median_pp": -0.95,
+            "q05_pp": -1.18,
+            "q95_pp": -0.73
           }
         }
       },
       {
         "pollster": "Ipsos",
-        "n_polls": 11,
-        "tau_mean_pp": 0.66,
+        "n_polls": 13,
+        "tau_mean_pp": 1.12,
         "effects": {
           "EXG": {
-            "mean_pp": -0.02,
-            "median_pp": -0.03,
-            "q05_pp": -0.14,
-            "q95_pp": 0.11
+            "mean_pp": 0.06,
+            "median_pp": 0.06,
+            "q05_pp": -0.01,
+            "q95_pp": 0.15
           },
           "LFI": {
-            "mean_pp": 1.33,
-            "median_pp": 1.33,
-            "q05_pp": 0.66,
-            "q95_pp": 2.06
+            "mean_pp": 1.8,
+            "median_pp": 1.81,
+            "q05_pp": 0.87,
+            "q95_pp": 2.71
           },
           "SOC_ECO": {
-            "mean_pp": 1.07,
-            "median_pp": 1.08,
-            "q05_pp": 0.4,
-            "q95_pp": 1.73
+            "mean_pp": 0.42,
+            "median_pp": 0.42,
+            "q05_pp": -0.48,
+            "q95_pp": 1.31
           },
           "CEN": {
-            "mean_pp": 0.38,
-            "median_pp": 0.38,
-            "q05_pp": 0.01,
-            "q95_pp": 0.79
+            "mean_pp": -0.51,
+            "median_pp": -0.51,
+            "q05_pp": -1.02,
+            "q95_pp": 0.0
           },
           "LR": {
-            "mean_pp": -1.65,
-            "median_pp": -1.63,
-            "q05_pp": -2.58,
-            "q95_pp": -0.82
+            "mean_pp": -0.47,
+            "median_pp": -0.48,
+            "q05_pp": -1.77,
+            "q95_pp": 0.83
           },
           "RN": {
-            "mean_pp": -1.23,
-            "median_pp": -1.24,
-            "q05_pp": -1.89,
-            "q95_pp": -0.53
+            "mean_pp": -1.46,
+            "median_pp": -1.43,
+            "q05_pp": -2.8,
+            "q95_pp": -0.26
           },
           "REC": {
-            "mean_pp": -0.29,
-            "median_pp": -0.3,
-            "q05_pp": -0.65,
-            "q95_pp": 0.08
+            "mean_pp": -0.05,
+            "median_pp": -0.05,
+            "q05_pp": -0.41,
+            "q95_pp": 0.3
           },
           "DIV": {
-            "mean_pp": 0.39,
-            "median_pp": 0.38,
-            "q05_pp": 0.23,
-            "q95_pp": 0.57
+            "mean_pp": 0.2,
+            "median_pp": 0.19,
+            "q05_pp": -0.04,
+            "q95_pp": 0.46
+          }
+        }
+      },
+      {
+        "pollster": "Le gouvernement Bayrou tombe après la non-confiance de l'Assemblée Nationale (8 septembre 2025).",
+        "n_polls": 1,
+        "tau_mean_pp": 0.17,
+        "effects": {
+          "EXG": {
+            "mean_pp": 0.08,
+            "median_pp": 0.08,
+            "q05_pp": -0.01,
+            "q95_pp": 0.17
+          },
+          "LFI": {
+            "mean_pp": -1.44,
+            "median_pp": -1.47,
+            "q05_pp": -2.94,
+            "q95_pp": 0.23
+          },
+          "SOC_ECO": {
+            "mean_pp": 0.47,
+            "median_pp": 0.44,
+            "q05_pp": -0.98,
+            "q95_pp": 2.07
+          },
+          "CEN": {
+            "mean_pp": 0.06,
+            "median_pp": 0.02,
+            "q05_pp": -1.14,
+            "q95_pp": 1.45
+          },
+          "LR": {
+            "mean_pp": -0.0,
+            "median_pp": -0.07,
+            "q05_pp": -2.92,
+            "q95_pp": 2.98
+          },
+          "RN": {
+            "mean_pp": 0.65,
+            "median_pp": 0.7,
+            "q05_pp": -2.95,
+            "q95_pp": 4.36
+          },
+          "REC": {
+            "mean_pp": -0.05,
+            "median_pp": -0.06,
+            "q05_pp": -0.39,
+            "q95_pp": 0.32
+          },
+          "DIV": {
+            "mean_pp": 0.24,
+            "median_pp": 0.23,
+            "q05_pp": -0.04,
+            "q95_pp": 0.54
+          }
+        }
+      },
+      {
+        "pollster": "Marine Tondelier, secrétaire nationale des Écologistes (LE), retire sa candidature en faveur de Jean-Luc Mélenchon, suite à l'accord avec La France insoumise (LFI), approuvé par les militants écologistes (13 décembre 2026).",
+        "n_polls": 1,
+        "tau_mean_pp": 4.37,
+        "effects": {
+          "EXG": {
+            "mean_pp": 0.09,
+            "median_pp": 0.09,
+            "q05_pp": -0.01,
+            "q95_pp": 0.19
+          },
+          "LFI": {
+            "mean_pp": -0.63,
+            "median_pp": -0.71,
+            "q05_pp": -2.62,
+            "q95_pp": 1.59
+          },
+          "SOC_ECO": {
+            "mean_pp": 0.38,
+            "median_pp": 0.36,
+            "q05_pp": -1.92,
+            "q95_pp": 2.73
+          },
+          "CEN": {
+            "mean_pp": 0.33,
+            "median_pp": 0.25,
+            "q05_pp": -1.01,
+            "q95_pp": 1.77
+          },
+          "LR": {
+            "mean_pp": -0.26,
+            "median_pp": -0.33,
+            "q05_pp": -3.04,
+            "q95_pp": 2.74
+          },
+          "RN": {
+            "mean_pp": -0.3,
+            "median_pp": -0.41,
+            "q05_pp": -3.76,
+            "q95_pp": 3.42
+          },
+          "REC": {
+            "mean_pp": 0.14,
+            "median_pp": 0.12,
+            "q05_pp": -0.43,
+            "q95_pp": 0.75
+          },
+          "DIV": {
+            "mean_pp": 0.26,
+            "median_pp": 0.26,
+            "q05_pp": -0.03,
+            "q95_pp": 0.56
+          }
+        }
+      },
+      {
+        "pollster": "Nathalie Arthaud, porte-parole de Lutte ouvrière (LO), déclare sa candidature (8 décembre 2025).",
+        "n_polls": 1,
+        "tau_mean_pp": 0.92,
+        "effects": {
+          "EXG": {
+            "mean_pp": 0.1,
+            "median_pp": 0.1,
+            "q05_pp": -0.01,
+            "q95_pp": 0.21
+          },
+          "LFI": {
+            "mean_pp": -1.96,
+            "median_pp": -2.01,
+            "q05_pp": -3.69,
+            "q95_pp": 0.05
+          },
+          "SOC_ECO": {
+            "mean_pp": -0.07,
+            "median_pp": -0.16,
+            "q05_pp": -2.01,
+            "q95_pp": 1.97
+          },
+          "CEN": {
+            "mean_pp": 0.23,
+            "median_pp": 0.17,
+            "q05_pp": -0.98,
+            "q95_pp": 1.71
+          },
+          "LR": {
+            "mean_pp": 0.17,
+            "median_pp": 0.08,
+            "q05_pp": -2.82,
+            "q95_pp": 3.38
+          },
+          "RN": {
+            "mean_pp": 1.21,
+            "median_pp": 1.35,
+            "q05_pp": -2.94,
+            "q95_pp": 5.27
+          },
+          "REC": {
+            "mean_pp": 0.01,
+            "median_pp": -0.02,
+            "q05_pp": -0.43,
+            "q95_pp": 0.54
+          },
+          "DIV": {
+            "mean_pp": 0.31,
+            "median_pp": 0.3,
+            "q05_pp": -0.04,
+            "q95_pp": 0.65
           }
         }
       },
       {
         "pollster": "Odoxa",
-        "n_polls": 10,
-        "tau_mean_pp": 0.9,
+        "n_polls": 16,
+        "tau_mean_pp": 3.09,
         "effects": {
           "EXG": {
-            "mean_pp": -0.14,
-            "median_pp": -0.14,
-            "q05_pp": -0.25,
-            "q95_pp": -0.03
+            "mean_pp": -0.51,
+            "median_pp": -0.51,
+            "q05_pp": -0.59,
+            "q95_pp": -0.44
           },
           "LFI": {
-            "mean_pp": 4.02,
-            "median_pp": 4.01,
-            "q05_pp": 3.06,
-            "q95_pp": 5.05
+            "mean_pp": 6.92,
+            "median_pp": 6.88,
+            "q05_pp": 5.41,
+            "q95_pp": 8.51
           },
           "SOC_ECO": {
-            "mean_pp": 0.42,
-            "median_pp": 0.41,
-            "q05_pp": -0.28,
-            "q95_pp": 1.17
+            "mean_pp": -0.2,
+            "median_pp": -0.23,
+            "q05_pp": -1.56,
+            "q95_pp": 1.2
           },
           "CEN": {
-            "mean_pp": -1.2,
-            "median_pp": -1.18,
-            "q05_pp": -1.64,
-            "q95_pp": -0.81
+            "mean_pp": -1.04,
+            "median_pp": -1.01,
+            "q05_pp": -1.79,
+            "q95_pp": -0.34
           },
           "LR": {
-            "mean_pp": -1.55,
-            "median_pp": -1.5,
-            "q05_pp": -2.78,
-            "q95_pp": -0.36
+            "mean_pp": -2.26,
+            "median_pp": -2.21,
+            "q05_pp": -4.26,
+            "q95_pp": -0.35
           },
           "RN": {
-            "mean_pp": -0.32,
-            "median_pp": -0.31,
-            "q05_pp": -1.23,
-            "q95_pp": 0.58
+            "mean_pp": -0.94,
+            "median_pp": -0.93,
+            "q05_pp": -2.65,
+            "q95_pp": 0.82
           },
           "REC": {
-            "mean_pp": -0.38,
-            "median_pp": -0.38,
+            "mean_pp": -0.4,
+            "median_pp": -0.41,
             "q05_pp": -0.81,
-            "q95_pp": 0.07
+            "q95_pp": 0.02
           },
           "DIV": {
-            "mean_pp": -0.86,
-            "median_pp": -0.86,
-            "q05_pp": -1.0,
-            "q95_pp": -0.74
+            "mean_pp": -1.56,
+            "median_pp": -1.56,
+            "q05_pp": -1.83,
+            "q95_pp": -1.3
+          }
+        }
+      },
+      {
+        "pollster": "Olivier Faure est réélu premier secrétaire du Parti socialiste (6 juin 2025).",
+        "n_polls": 1,
+        "tau_mean_pp": 0.3,
+        "effects": {
+          "EXG": {
+            "mean_pp": 0.05,
+            "median_pp": 0.05,
+            "q05_pp": -0.05,
+            "q95_pp": 0.15
+          },
+          "LFI": {
+            "mean_pp": -1.26,
+            "median_pp": -1.29,
+            "q05_pp": -3.02,
+            "q95_pp": 0.53
+          },
+          "SOC_ECO": {
+            "mean_pp": 1.07,
+            "median_pp": 1.05,
+            "q05_pp": -0.78,
+            "q95_pp": 2.92
+          },
+          "CEN": {
+            "mean_pp": -0.03,
+            "median_pp": -0.08,
+            "q05_pp": -1.26,
+            "q95_pp": 1.25
+          },
+          "LR": {
+            "mean_pp": -0.36,
+            "median_pp": -0.38,
+            "q05_pp": -3.31,
+            "q95_pp": 2.68
+          },
+          "RN": {
+            "mean_pp": 0.25,
+            "median_pp": 0.2,
+            "q05_pp": -3.35,
+            "q95_pp": 3.99
+          },
+          "REC": {
+            "mean_pp": 0.12,
+            "median_pp": 0.1,
+            "q05_pp": -0.28,
+            "q95_pp": 0.59
+          },
+          "DIV": {
+            "mean_pp": 0.16,
+            "median_pp": 0.15,
+            "q05_pp": -0.13,
+            "q95_pp": 0.47
           }
         }
       },
       {
         "pollster": "OpinionWay",
-        "n_polls": 24,
-        "tau_mean_pp": 0.15,
+        "n_polls": 30,
+        "tau_mean_pp": 1.28,
         "effects": {
           "EXG": {
-            "mean_pp": 0.04,
-            "median_pp": 0.04,
-            "q05_pp": -0.06,
-            "q95_pp": 0.14
+            "mean_pp": -0.11,
+            "median_pp": -0.11,
+            "q05_pp": -0.18,
+            "q95_pp": -0.04
           },
           "LFI": {
-            "mean_pp": 0.85,
-            "median_pp": 0.85,
-            "q05_pp": 0.18,
-            "q95_pp": 1.51
+            "mean_pp": 1.73,
+            "median_pp": 1.73,
+            "q05_pp": 0.84,
+            "q95_pp": 2.6
           },
           "SOC_ECO": {
-            "mean_pp": -0.65,
-            "median_pp": -0.65,
-            "q05_pp": -1.17,
-            "q95_pp": -0.1
+            "mean_pp": -0.26,
+            "median_pp": -0.25,
+            "q05_pp": -1.11,
+            "q95_pp": 0.54
           },
           "CEN": {
-            "mean_pp": 0.26,
-            "median_pp": 0.27,
-            "q05_pp": -0.03,
-            "q95_pp": 0.55
+            "mean_pp": -0.05,
+            "median_pp": -0.04,
+            "q05_pp": -0.54,
+            "q95_pp": 0.43
           },
           "LR": {
-            "mean_pp": 0.77,
-            "median_pp": 0.75,
-            "q05_pp": -0.05,
-            "q95_pp": 1.64
+            "mean_pp": -0.65,
+            "median_pp": -0.61,
+            "q05_pp": -1.92,
+            "q95_pp": 0.6
           },
           "RN": {
-            "mean_pp": -0.39,
-            "median_pp": -0.39,
-            "q05_pp": -1.05,
-            "q95_pp": 0.27
+            "mean_pp": -0.01,
+            "median_pp": 0.0,
+            "q05_pp": -1.16,
+            "q95_pp": 1.23
           },
           "REC": {
-            "mean_pp": -1.04,
-            "median_pp": -1.04,
-            "q05_pp": -1.33,
-            "q95_pp": -0.74
+            "mean_pp": -0.32,
+            "median_pp": -0.32,
+            "q05_pp": -0.63,
+            "q95_pp": -0.02
           },
           "DIV": {
-            "mean_pp": 0.15,
-            "median_pp": 0.15,
+            "mean_pp": -0.34,
+            "median_pp": -0.34,
+            "q05_pp": -0.57,
+            "q95_pp": -0.11
+          }
+        }
+      },
+      {
+        "pollster": "Raphaël Glucksmann, président de Place publique (PP), remporte la primaire socialiste (11 octobre 2026).",
+        "n_polls": 1,
+        "tau_mean_pp": 3.98,
+        "effects": {
+          "EXG": {
+            "mean_pp": 0.08,
+            "median_pp": 0.08,
+            "q05_pp": -0.02,
+            "q95_pp": 0.18
+          },
+          "LFI": {
+            "mean_pp": -0.52,
+            "median_pp": -0.56,
+            "q05_pp": -2.63,
+            "q95_pp": 1.79
+          },
+          "SOC_ECO": {
+            "mean_pp": 0.31,
+            "median_pp": 0.29,
+            "q05_pp": -2.04,
+            "q95_pp": 2.73
+          },
+          "CEN": {
+            "mean_pp": -0.01,
+            "median_pp": -0.05,
+            "q05_pp": -1.2,
+            "q95_pp": 1.35
+          },
+          "LR": {
+            "mean_pp": 0.52,
+            "median_pp": 0.54,
+            "q05_pp": -2.21,
+            "q95_pp": 3.39
+          },
+          "RN": {
+            "mean_pp": -0.74,
+            "median_pp": -0.85,
+            "q05_pp": -4.03,
+            "q95_pp": 2.76
+          },
+          "REC": {
+            "mean_pp": 0.1,
+            "median_pp": 0.08,
+            "q05_pp": -0.41,
+            "q95_pp": 0.67
+          },
+          "DIV": {
+            "mean_pp": 0.25,
+            "median_pp": 0.25,
+            "q05_pp": -0.05,
+            "q95_pp": 0.55
+          }
+        }
+      },
+      {
+        "pollster": "Sébastien Lecornu est nommé Premier ministre (9 septembre 2025).",
+        "n_polls": 1,
+        "tau_mean_pp": 0.17,
+        "effects": {
+          "EXG": {
+            "mean_pp": 0.08,
+            "median_pp": 0.08,
+            "q05_pp": -0.01,
+            "q95_pp": 0.18
+          },
+          "LFI": {
+            "mean_pp": -1.58,
+            "median_pp": -1.62,
+            "q05_pp": -2.98,
+            "q95_pp": -0.01
+          },
+          "SOC_ECO": {
+            "mean_pp": 0.54,
+            "median_pp": 0.53,
+            "q05_pp": -0.98,
+            "q95_pp": 2.17
+          },
+          "CEN": {
+            "mean_pp": 0.1,
+            "median_pp": 0.07,
+            "q05_pp": -1.15,
+            "q95_pp": 1.42
+          },
+          "LR": {
+            "mean_pp": -0.01,
+            "median_pp": -0.02,
+            "q05_pp": -2.84,
+            "q95_pp": 2.81
+          },
+          "RN": {
+            "mean_pp": 0.67,
+            "median_pp": 0.6,
+            "q05_pp": -3.0,
+            "q95_pp": 4.29
+          },
+          "REC": {
+            "mean_pp": -0.05,
+            "median_pp": -0.05,
+            "q05_pp": -0.41,
+            "q95_pp": 0.31
+          },
+          "DIV": {
+            "mean_pp": 0.25,
+            "median_pp": 0.25,
+            "q05_pp": -0.03,
+            "q95_pp": 0.56
+          }
+        }
+      },
+      {
+        "pollster": "Sébastien Lecornu est à nouveau nommé Premier ministre (10 octobre 2025).",
+        "n_polls": 1,
+        "tau_mean_pp": 0.24,
+        "effects": {
+          "EXG": {
+            "mean_pp": 0.09,
+            "median_pp": 0.09,
+            "q05_pp": -0.0,
+            "q95_pp": 0.19
+          },
+          "LFI": {
+            "mean_pp": -2.34,
+            "median_pp": -2.38,
+            "q05_pp": -3.77,
+            "q95_pp": -0.78
+          },
+          "SOC_ECO": {
+            "mean_pp": 0.77,
+            "median_pp": 0.73,
+            "q05_pp": -0.78,
+            "q95_pp": 2.39
+          },
+          "CEN": {
+            "mean_pp": 0.17,
+            "median_pp": 0.12,
+            "q05_pp": -1.08,
+            "q95_pp": 1.57
+          },
+          "LR": {
+            "mean_pp": 0.28,
+            "median_pp": 0.21,
+            "q05_pp": -2.74,
+            "q95_pp": 3.61
+          },
+          "RN": {
+            "mean_pp": 0.78,
+            "median_pp": 0.74,
+            "q05_pp": -3.08,
+            "q95_pp": 4.83
+          },
+          "REC": {
+            "mean_pp": -0.04,
+            "median_pp": -0.05,
+            "q05_pp": -0.38,
+            "q95_pp": 0.35
+          },
+          "DIV": {
+            "mean_pp": 0.29,
+            "median_pp": 0.28,
+            "q05_pp": -0.02,
+            "q95_pp": 0.6
+          }
+        }
+      },
+      {
+        "pollster": "Sébastien Lecornu remet sa démission à Emmanuel Macron qui l'accepte (6 octobre 2025).",
+        "n_polls": 1,
+        "tau_mean_pp": 0.23,
+        "effects": {
+          "EXG": {
+            "mean_pp": 0.1,
+            "median_pp": 0.09,
             "q05_pp": 0.01,
-            "q95_pp": 0.3
+            "q95_pp": 0.2
+          },
+          "LFI": {
+            "mean_pp": -2.51,
+            "median_pp": -2.55,
+            "q05_pp": -3.82,
+            "q95_pp": -1.0
+          },
+          "SOC_ECO": {
+            "mean_pp": 0.77,
+            "median_pp": 0.76,
+            "q05_pp": -0.65,
+            "q95_pp": 2.24
+          },
+          "CEN": {
+            "mean_pp": 0.15,
+            "median_pp": 0.1,
+            "q05_pp": -1.01,
+            "q95_pp": 1.47
+          },
+          "LR": {
+            "mean_pp": 0.35,
+            "median_pp": 0.23,
+            "q05_pp": -2.45,
+            "q95_pp": 3.45
+          },
+          "RN": {
+            "mean_pp": 0.89,
+            "median_pp": 0.8,
+            "q05_pp": -2.66,
+            "q95_pp": 4.78
+          },
+          "REC": {
+            "mean_pp": -0.05,
+            "median_pp": -0.05,
+            "q05_pp": -0.39,
+            "q95_pp": 0.31
+          },
+          "DIV": {
+            "mean_pp": 0.3,
+            "median_pp": 0.28,
+            "q05_pp": 0.02,
+            "q95_pp": 0.6
           }
         }
       },
       {
         "pollster": "Verian",
         "n_polls": 2,
-        "tau_mean_pp": 2.07,
+        "tau_mean_pp": 2.62,
         "effects": {
           "EXG": {
-            "mean_pp": 0.01,
-            "median_pp": 0.0,
-            "q05_pp": -0.12,
-            "q95_pp": 0.16
+            "mean_pp": 0.03,
+            "median_pp": 0.02,
+            "q05_pp": -0.07,
+            "q95_pp": 0.12
           },
           "LFI": {
-            "mean_pp": -2.51,
-            "median_pp": -2.57,
-            "q05_pp": -4.68,
-            "q95_pp": -0.38
+            "mean_pp": -0.09,
+            "median_pp": -0.11,
+            "q05_pp": -2.29,
+            "q95_pp": 2.21
           },
           "SOC_ECO": {
-            "mean_pp": -1.35,
-            "median_pp": -1.39,
-            "q05_pp": -2.97,
-            "q95_pp": 0.39
+            "mean_pp": -1.11,
+            "median_pp": -1.19,
+            "q05_pp": -2.92,
+            "q95_pp": 0.93
           },
           "CEN": {
-            "mean_pp": 0.62,
-            "median_pp": 0.59,
-            "q05_pp": -0.24,
-            "q95_pp": 1.59
+            "mean_pp": 0.01,
+            "median_pp": 0.01,
+            "q05_pp": -0.97,
+            "q95_pp": 1.05
           },
           "LR": {
-            "mean_pp": 0.16,
-            "median_pp": 0.13,
-            "q05_pp": -2.33,
-            "q95_pp": 2.82
+            "mean_pp": -1.1,
+            "median_pp": -1.15,
+            "q05_pp": -3.63,
+            "q95_pp": 1.62
           },
           "RN": {
-            "mean_pp": 2.74,
-            "median_pp": 2.66,
-            "q05_pp": 0.39,
-            "q95_pp": 5.09
+            "mean_pp": 2.24,
+            "median_pp": 2.3,
+            "q05_pp": -0.75,
+            "q95_pp": 5.04
           },
           "REC": {
-            "mean_pp": -0.01,
-            "median_pp": -0.06,
-            "q05_pp": -0.77,
-            "q95_pp": 0.85
+            "mean_pp": -0.06,
+            "median_pp": -0.08,
+            "q05_pp": -0.56,
+            "q95_pp": 0.47
           },
           "DIV": {
-            "mean_pp": 0.35,
-            "median_pp": 0.34,
-            "q05_pp": 0.15,
-            "q95_pp": 0.54
+            "mean_pp": 0.08,
+            "median_pp": 0.07,
+            "q05_pp": -0.21,
+            "q95_pp": 0.37
+          }
+        }
+      },
+      {
+        "pollster": "Verian pour L'Hémicycle",
+        "n_polls": 2,
+        "tau_mean_pp": 2.57,
+        "effects": {
+          "EXG": {
+            "mean_pp": 0.08,
+            "median_pp": 0.08,
+            "q05_pp": -0.02,
+            "q95_pp": 0.19
+          },
+          "LFI": {
+            "mean_pp": -0.09,
+            "median_pp": -0.12,
+            "q05_pp": -1.93,
+            "q95_pp": 2.04
+          },
+          "SOC_ECO": {
+            "mean_pp": -0.74,
+            "median_pp": -0.79,
+            "q05_pp": -2.74,
+            "q95_pp": 1.27
+          },
+          "CEN": {
+            "mean_pp": -0.14,
+            "median_pp": -0.14,
+            "q05_pp": -1.17,
+            "q95_pp": 0.88
+          },
+          "LR": {
+            "mean_pp": -0.19,
+            "median_pp": -0.35,
+            "q05_pp": -2.9,
+            "q95_pp": 3.01
+          },
+          "RN": {
+            "mean_pp": 0.99,
+            "median_pp": 0.93,
+            "q05_pp": -2.16,
+            "q95_pp": 4.38
+          },
+          "REC": {
+            "mean_pp": -0.15,
+            "median_pp": -0.15,
+            "q05_pp": -0.61,
+            "q95_pp": 0.34
+          },
+          "DIV": {
+            "mean_pp": 0.24,
+            "median_pp": 0.24,
+            "q05_pp": -0.05,
+            "q95_pp": 0.57
           }
         }
       },
       {
         "pollster": "YouGov",
         "n_polls": 6,
-        "tau_mean_pp": 3.18,
+        "tau_mean_pp": 2.2,
         "effects": {
           "EXG": {
-            "mean_pp": 0.16,
-            "median_pp": 0.15,
-            "q05_pp": -0.01,
-            "q95_pp": 0.34
+            "mean_pp": 0.91,
+            "median_pp": 0.91,
+            "q05_pp": 0.76,
+            "q95_pp": 1.08
           },
           "LFI": {
-            "mean_pp": -8.95,
-            "median_pp": -9.0,
-            "q05_pp": -10.26,
-            "q95_pp": -7.53
+            "mean_pp": -3.48,
+            "median_pp": -3.55,
+            "q05_pp": -5.75,
+            "q95_pp": -0.96
           },
           "SOC_ECO": {
-            "mean_pp": 0.17,
-            "median_pp": 0.16,
-            "q05_pp": -1.3,
-            "q95_pp": 1.71
+            "mean_pp": -1.63,
+            "median_pp": -1.66,
+            "q05_pp": -3.03,
+            "q95_pp": 0.04
           },
           "CEN": {
-            "mean_pp": 0.51,
-            "median_pp": 0.51,
-            "q05_pp": -0.24,
-            "q95_pp": 1.3
+            "mean_pp": -0.62,
+            "median_pp": -0.64,
+            "q05_pp": -1.46,
+            "q95_pp": 0.24
           },
           "LR": {
-            "mean_pp": 2.31,
-            "median_pp": 2.25,
-            "q05_pp": -0.06,
-            "q95_pp": 4.76
+            "mean_pp": 0.27,
+            "median_pp": 0.22,
+            "q05_pp": -1.97,
+            "q95_pp": 2.68
           },
           "RN": {
-            "mean_pp": 2.09,
-            "median_pp": 2.06,
-            "q05_pp": 0.11,
-            "q95_pp": 4.23
+            "mean_pp": 1.23,
+            "median_pp": 1.23,
+            "q05_pp": -0.75,
+            "q95_pp": 3.22
           },
           "REC": {
-            "mean_pp": 1.33,
-            "median_pp": 1.3,
-            "q05_pp": 0.45,
-            "q95_pp": 2.32
+            "mean_pp": 0.54,
+            "median_pp": 0.52,
+            "q05_pp": 0.01,
+            "q95_pp": 1.09
           },
           "DIV": {
-            "mean_pp": 2.37,
-            "median_pp": 2.36,
-            "q05_pp": 1.99,
-            "q95_pp": 2.82
+            "mean_pp": 2.78,
+            "median_pp": 2.78,
+            "q05_pp": 2.24,
+            "q95_pp": 3.34
+          }
+        }
+      },
+      {
+        "pollster": "YouGov pour Le HuffPost",
+        "n_polls": 6,
+        "tau_mean_pp": 1.06,
+        "effects": {
+          "EXG": {
+            "mean_pp": 0.02,
+            "median_pp": 0.02,
+            "q05_pp": -0.07,
+            "q95_pp": 0.11
+          },
+          "LFI": {
+            "mean_pp": 2.07,
+            "median_pp": 2.07,
+            "q05_pp": 1.0,
+            "q95_pp": 3.25
+          },
+          "SOC_ECO": {
+            "mean_pp": -0.64,
+            "median_pp": -0.67,
+            "q05_pp": -1.8,
+            "q95_pp": 0.56
+          },
+          "CEN": {
+            "mean_pp": -1.01,
+            "median_pp": -1.02,
+            "q05_pp": -1.56,
+            "q95_pp": -0.43
+          },
+          "LR": {
+            "mean_pp": -0.36,
+            "median_pp": -0.33,
+            "q05_pp": -2.06,
+            "q95_pp": 1.39
+          },
+          "RN": {
+            "mean_pp": -0.14,
+            "median_pp": -0.13,
+            "q05_pp": -1.62,
+            "q95_pp": 1.28
+          },
+          "REC": {
+            "mean_pp": -0.01,
+            "median_pp": -0.02,
+            "q05_pp": -0.43,
+            "q95_pp": 0.45
+          },
+          "DIV": {
+            "mean_pp": 0.06,
+            "median_pp": 0.06,
+            "q05_pp": -0.2,
+            "q95_pp": 0.34
           }
         }
       }
     ],
     "pollster_tau": [
       {
+        "pollster": "Bruno Retailleau est désigné candidat des Républicains (LR) par les adhérents du parti (19 avril 2026).",
+        "tau_mean_pp": 3.32,
+        "n_polls": 1
+      },
+      {
+        "pollster": "Bruno Retailleau est élu président des Républicains (18 mai 2025).",
+        "tau_mean_pp": 0.36,
+        "n_polls": 1
+      },
+      {
         "pollster": "Cluster17",
-        "tau_mean_pp": 0.89,
-        "n_polls": 20
+        "tau_mean_pp": 0.49,
+        "n_polls": 25
+      },
+      {
+        "pollster": "David Lisnard quitte Les Républicains (LR) et se déclare candidat pour Nouvelle Énergie (NE) (31 mars 2026).",
+        "tau_mean_pp": 3.27,
+        "n_polls": 1
       },
       {
         "pollster": "Elabe",
-        "tau_mean_pp": 1.14,
-        "n_polls": 23
+        "tau_mean_pp": 1.89,
+        "n_polls": 29
+      },
+      {
+        "pollster": "François Ruffin, président de Debout ! (D!), retire sa candidature (21 novembre 2026).",
+        "tau_mean_pp": 4.14,
+        "n_polls": 1
+      },
+      {
+        "pollster": "Gabriel Attal, secrétaire général de Renaissance (RE), se déclare candidat (22 mai 2026).",
+        "tau_mean_pp": 3.49,
+        "n_polls": 1
       },
       {
         "pollster": "Harris Interactive",
-        "tau_mean_pp": 0.37,
-        "n_polls": 40
+        "tau_mean_pp": 2.35,
+        "n_polls": 52
       },
       {
         "pollster": "Ifop",
-        "tau_mean_pp": 1.05,
-        "n_polls": 56
+        "tau_mean_pp": 2.07,
+        "n_polls": 88
       },
       {
         "pollster": "Ipsos",
-        "tau_mean_pp": 0.66,
-        "n_polls": 11
+        "tau_mean_pp": 1.12,
+        "n_polls": 13
+      },
+      {
+        "pollster": "Le gouvernement Bayrou tombe après la non-confiance de l'Assemblée Nationale (8 septembre 2025).",
+        "tau_mean_pp": 0.17,
+        "n_polls": 1
+      },
+      {
+        "pollster": "Marine Tondelier, secrétaire nationale des Écologistes (LE), retire sa candidature en faveur de Jean-Luc Mélenchon, suite à l'accord avec La France insoumise (LFI), approuvé par les militants écologistes (13 décembre 2026).",
+        "tau_mean_pp": 4.37,
+        "n_polls": 1
+      },
+      {
+        "pollster": "Nathalie Arthaud, porte-parole de Lutte ouvrière (LO), déclare sa candidature (8 décembre 2025).",
+        "tau_mean_pp": 0.92,
+        "n_polls": 1
       },
       {
         "pollster": "Odoxa",
-        "tau_mean_pp": 0.9,
-        "n_polls": 10
+        "tau_mean_pp": 3.09,
+        "n_polls": 16
+      },
+      {
+        "pollster": "Olivier Faure est réélu premier secrétaire du Parti socialiste (6 juin 2025).",
+        "tau_mean_pp": 0.3,
+        "n_polls": 1
       },
       {
         "pollster": "OpinionWay",
-        "tau_mean_pp": 0.15,
-        "n_polls": 24
+        "tau_mean_pp": 1.28,
+        "n_polls": 30
+      },
+      {
+        "pollster": "Raphaël Glucksmann, président de Place publique (PP), remporte la primaire socialiste (11 octobre 2026).",
+        "tau_mean_pp": 3.98,
+        "n_polls": 1
+      },
+      {
+        "pollster": "Sébastien Lecornu est nommé Premier ministre (9 septembre 2025).",
+        "tau_mean_pp": 0.17,
+        "n_polls": 1
+      },
+      {
+        "pollster": "Sébastien Lecornu est à nouveau nommé Premier ministre (10 octobre 2025).",
+        "tau_mean_pp": 0.24,
+        "n_polls": 1
+      },
+      {
+        "pollster": "Sébastien Lecornu remet sa démission à Emmanuel Macron qui l'accepte (6 octobre 2025).",
+        "tau_mean_pp": 0.23,
+        "n_polls": 1
       },
       {
         "pollster": "Verian",
-        "tau_mean_pp": 2.07,
+        "tau_mean_pp": 2.62,
+        "n_polls": 2
+      },
+      {
+        "pollster": "Verian pour L'Hémicycle",
+        "tau_mean_pp": 2.57,
         "n_polls": 2
       },
       {
         "pollster": "YouGov",
-        "tau_mean_pp": 3.18,
+        "tau_mean_pp": 2.2,
         "n_polls": 6
-      }
-    ],
-    "scenario_effects": [
-      {
-        "scenario": "attal_bardella",
-        "n_polls": 16,
-        "effects_pp": {
-          "EXG": 0.01,
-          "LFI": -0.05,
-          "SOC_ECO": -0.9,
-          "CEN": 1.0,
-          "LR": -0.13,
-          "RN": -0.01,
-          "REC": 0.06,
-          "DIV": 0.04
-        }
       },
       {
-        "scenario": "attal_lepen",
-        "n_polls": 67,
-        "effects_pp": {
-          "EXG": 0.02,
-          "LFI": 0.51,
-          "SOC_ECO": -0.82,
-          "CEN": 2.26,
-          "LR": -0.52,
-          "RN": -1.64,
-          "REC": 0.11,
-          "DIV": 0.07
-        }
-      },
-      {
-        "scenario": "darmanin_bardella",
-        "n_polls": 4,
-        "effects_pp": {
-          "EXG": 0.0,
-          "LFI": -0.53,
-          "SOC_ECO": 0.03,
-          "CEN": -1.69,
-          "LR": 1.18,
-          "RN": 1.55,
-          "REC": -0.53,
-          "DIV": 0.01
-        }
-      },
-      {
-        "scenario": "other_scenarios",
-        "n_polls": 4,
-        "effects_pp": {
-          "EXG": 0.12,
-          "LFI": -2.06,
-          "SOC_ECO": 1.33,
-          "CEN": -1.33,
-          "LR": 0.48,
-          "RN": 1.45,
-          "REC": -0.02,
-          "DIV": 0.02
-        }
-      },
-      {
-        "scenario": "philippe_bardella",
-        "n_polls": 26,
-        "effects_pp": {
-          "EXG": 0.02,
-          "LFI": 0.21,
-          "SOC_ECO": -1.9,
-          "CEN": 3.59,
-          "LR": -2.15,
-          "RN": -0.06,
-          "REC": 0.25,
-          "DIV": 0.04
-        }
-      },
-      {
-        "scenario": "philippe_lepen",
-        "n_polls": 63,
-        "effects_pp": {
-          "EXG": 0.0,
-          "LFI": 0.52,
-          "SOC_ECO": -0.58,
-          "CEN": 2.78,
-          "LR": -1.49,
-          "RN": -1.41,
-          "REC": 0.13,
-          "DIV": 0.03
-        }
-      },
-      {
-        "scenario": "retailleau_lepen",
-        "n_polls": 5,
-        "effects_pp": {
-          "EXG": -0.07,
-          "LFI": 0.6,
-          "SOC_ECO": 1.25,
-          "CEN": -1.93,
-          "LR": 0.5,
-          "RN": -0.08,
-          "REC": -0.13,
-          "DIV": -0.14
-        }
-      },
-      {
-        "scenario": "scenario_lepen",
-        "n_polls": 7,
-        "effects_pp": {
-          "EXG": -0.07,
-          "LFI": 0.39,
-          "SOC_ECO": 1.37,
-          "CEN": -2.1,
-          "LR": 1.6,
-          "RN": -1.08,
-          "REC": 0.03,
-          "DIV": -0.14
-        }
-      }
-    ],
-    "mode_effects": [
-      {
-        "mode": "online",
-        "n_polls": 192,
-        "effects_pp": {
-          "EXG": 0.0,
-          "LFI": 0.0,
-          "SOC_ECO": 0.0,
-          "CEN": 0.0,
-          "LR": 0.0,
-          "RN": 0.0,
-          "REC": 0.0,
-          "DIV": 0.0
-        }
+        "pollster": "YouGov pour Le HuffPost",
+        "tau_mean_pp": 1.06,
+        "n_polls": 6
       }
     ]
   },
@@ -680,276 +1450,551 @@
     "house_effects": [
       {
         "pollster": "Cluster17",
-        "n_polls": 1,
-        "tau_mean_pp": 0.54,
+        "n_polls": 4,
+        "tau_mean_pp": 1.09,
         "effects": {
           "EXG": {
-            "mean_pp": 0.07,
-            "median_pp": 0.07,
-            "q05_pp": -0.04,
-            "q95_pp": 0.2
+            "mean_pp": 0.05,
+            "median_pp": 0.04,
+            "q05_pp": -0.11,
+            "q95_pp": 0.23
           },
           "LFI": {
-            "mean_pp": 0.06,
-            "median_pp": 0.05,
-            "q05_pp": -1.21,
-            "q95_pp": 1.41
+            "mean_pp": 0.43,
+            "median_pp": 0.41,
+            "q05_pp": -0.96,
+            "q95_pp": 1.97
           },
           "SOC_ECO": {
-            "mean_pp": 1.93,
-            "median_pp": 1.95,
-            "q05_pp": 0.04,
-            "q95_pp": 3.94
+            "mean_pp": -0.03,
+            "median_pp": -0.01,
+            "q05_pp": -2.31,
+            "q95_pp": 2.27
           },
           "CEN": {
-            "mean_pp": -0.51,
-            "median_pp": -0.52,
-            "q05_pp": -1.41,
-            "q95_pp": 0.39
+            "mean_pp": -0.91,
+            "median_pp": -0.92,
+            "q05_pp": -1.96,
+            "q95_pp": 0.14
           },
           "LR": {
-            "mean_pp": -0.25,
-            "median_pp": -0.26,
-            "q05_pp": -1.1,
-            "q95_pp": 0.63
+            "mean_pp": -0.09,
+            "median_pp": -0.11,
+            "q05_pp": -1.15,
+            "q95_pp": 0.97
           },
           "RN": {
-            "mean_pp": -1.73,
-            "median_pp": -1.79,
-            "q05_pp": -3.47,
-            "q95_pp": 0.2
+            "mean_pp": 0.58,
+            "median_pp": 0.6,
+            "q05_pp": -1.86,
+            "q95_pp": 3.05
           },
           "REC": {
-            "mean_pp": 0.31,
-            "median_pp": 0.29,
-            "q05_pp": -0.08,
-            "q95_pp": 0.76
+            "mean_pp": 0.27,
+            "median_pp": 0.27,
+            "q05_pp": -0.18,
+            "q95_pp": 0.75
           },
           "DIV": {
-            "mean_pp": 0.12,
-            "median_pp": 0.12,
-            "q05_pp": -0.08,
-            "q95_pp": 0.34
+            "mean_pp": -0.3,
+            "median_pp": -0.3,
+            "q05_pp": -0.53,
+            "q95_pp": -0.09
           }
         }
       },
       {
         "pollster": "Elabe",
-        "n_polls": 2,
-        "tau_mean_pp": 0.45,
+        "n_polls": 3,
+        "tau_mean_pp": 1.06,
         "effects": {
           "EXG": {
-            "mean_pp": 0.02,
-            "median_pp": 0.02,
-            "q05_pp": -0.09,
-            "q95_pp": 0.14
+            "mean_pp": -0.05,
+            "median_pp": -0.05,
+            "q05_pp": -0.21,
+            "q95_pp": 0.1
           },
           "LFI": {
-            "mean_pp": -0.63,
-            "median_pp": -0.62,
-            "q05_pp": -1.63,
-            "q95_pp": 0.33
+            "mean_pp": -0.4,
+            "median_pp": -0.42,
+            "q05_pp": -1.68,
+            "q95_pp": 0.95
           },
           "SOC_ECO": {
-            "mean_pp": -0.62,
-            "median_pp": -0.57,
-            "q05_pp": -2.35,
-            "q95_pp": 1.01
+            "mean_pp": 1.07,
+            "median_pp": 1.01,
+            "q05_pp": -1.96,
+            "q95_pp": 4.35
           },
           "CEN": {
-            "mean_pp": -0.18,
-            "median_pp": -0.19,
-            "q05_pp": -0.96,
-            "q95_pp": 0.63
+            "mean_pp": -0.64,
+            "median_pp": -0.66,
+            "q05_pp": -1.73,
+            "q95_pp": 0.46
           },
           "LR": {
-            "mean_pp": 0.17,
-            "median_pp": 0.17,
-            "q05_pp": -0.53,
-            "q95_pp": 0.88
+            "mean_pp": -0.34,
+            "median_pp": -0.35,
+            "q05_pp": -1.38,
+            "q95_pp": 0.77
           },
           "RN": {
-            "mean_pp": 1.36,
-            "median_pp": 1.3,
-            "q05_pp": -0.31,
-            "q95_pp": 3.16
+            "mean_pp": 1.19,
+            "median_pp": 1.24,
+            "q05_pp": -1.85,
+            "q95_pp": 3.98
           },
           "REC": {
-            "mean_pp": -0.17,
-            "median_pp": -0.18,
-            "q05_pp": -0.5,
-            "q95_pp": 0.17
+            "mean_pp": -0.35,
+            "median_pp": -0.35,
+            "q05_pp": -0.76,
+            "q95_pp": 0.05
           },
           "DIV": {
-            "mean_pp": 0.05,
-            "median_pp": 0.05,
-            "q05_pp": -0.16,
-            "q95_pp": 0.27
+            "mean_pp": -0.47,
+            "median_pp": -0.46,
+            "q05_pp": -0.72,
+            "q95_pp": -0.24
+          }
+        }
+      },
+      {
+        "pollster": "François Bayrou annonce se soumettre à un vote de confiance de l'Assemblée nationale le 8 septembre 2025 (25 août 2025).",
+        "n_polls": 1,
+        "tau_mean_pp": 4.06,
+        "effects": {
+          "EXG": {
+            "mean_pp": 0.04,
+            "median_pp": 0.04,
+            "q05_pp": -0.12,
+            "q95_pp": 0.22
+          },
+          "LFI": {
+            "mean_pp": -0.47,
+            "median_pp": -0.5,
+            "q05_pp": -1.82,
+            "q95_pp": 0.9
+          },
+          "SOC_ECO": {
+            "mean_pp": 0.15,
+            "median_pp": 0.14,
+            "q05_pp": -3.61,
+            "q95_pp": 3.9
+          },
+          "CEN": {
+            "mean_pp": 0.2,
+            "median_pp": 0.15,
+            "q05_pp": -1.22,
+            "q95_pp": 1.87
+          },
+          "LR": {
+            "mean_pp": 0.01,
+            "median_pp": -0.07,
+            "q05_pp": -1.19,
+            "q95_pp": 1.49
+          },
+          "RN": {
+            "mean_pp": -0.55,
+            "median_pp": -0.56,
+            "q05_pp": -4.18,
+            "q95_pp": 2.94
+          },
+          "REC": {
+            "mean_pp": 0.13,
+            "median_pp": 0.11,
+            "q05_pp": -0.29,
+            "q95_pp": 0.65
+          },
+          "DIV": {
+            "mean_pp": 0.49,
+            "median_pp": 0.48,
+            "q05_pp": 0.18,
+            "q95_pp": 0.87
           }
         }
       },
       {
         "pollster": "Harris Interactive",
         "n_polls": 1,
-        "tau_mean_pp": 0.72,
+        "tau_mean_pp": 2.52,
         "effects": {
           "EXG": {
-            "mean_pp": -0.14,
-            "median_pp": -0.13,
-            "q05_pp": -0.23,
-            "q95_pp": -0.05
+            "mean_pp": -0.16,
+            "median_pp": -0.16,
+            "q05_pp": -0.31,
+            "q95_pp": -0.03
           },
           "LFI": {
-            "mean_pp": 1.64,
-            "median_pp": 1.54,
-            "q05_pp": 0.39,
-            "q95_pp": 3.25
+            "mean_pp": 3.56,
+            "median_pp": 3.43,
+            "q05_pp": 1.54,
+            "q95_pp": 5.8
           },
           "SOC_ECO": {
-            "mean_pp": -0.21,
-            "median_pp": -0.05,
-            "q05_pp": -2.82,
-            "q95_pp": 1.85
+            "mean_pp": -3.04,
+            "median_pp": -3.05,
+            "q05_pp": -7.24,
+            "q95_pp": 1.35
           },
           "CEN": {
-            "mean_pp": 1.09,
-            "median_pp": 1.01,
-            "q05_pp": 0.1,
-            "q95_pp": 2.27
+            "mean_pp": 2.47,
+            "median_pp": 2.37,
+            "q05_pp": 0.72,
+            "q95_pp": 4.55
           },
           "LR": {
-            "mean_pp": -0.33,
-            "median_pp": -0.4,
-            "q05_pp": -1.2,
-            "q95_pp": 0.81
+            "mean_pp": 0.91,
+            "median_pp": 0.88,
+            "q05_pp": -0.38,
+            "q95_pp": 2.36
           },
           "RN": {
-            "mean_pp": -1.49,
-            "median_pp": -1.41,
-            "q05_pp": -3.84,
-            "q95_pp": 0.54
+            "mean_pp": -3.04,
+            "median_pp": -3.13,
+            "q05_pp": -6.94,
+            "q95_pp": 0.88
           },
           "REC": {
-            "mean_pp": -0.0,
-            "median_pp": -0.01,
-            "q05_pp": -0.35,
-            "q95_pp": 0.38
+            "mean_pp": 0.09,
+            "median_pp": 0.07,
+            "q05_pp": -0.36,
+            "q95_pp": 0.62
           },
           "DIV": {
-            "mean_pp": -0.55,
-            "median_pp": -0.54,
-            "q05_pp": -0.77,
-            "q95_pp": -0.33
+            "mean_pp": -0.78,
+            "median_pp": -0.77,
+            "q05_pp": -1.05,
+            "q95_pp": -0.54
           }
         }
       },
       {
         "pollster": "Ifop",
-        "n_polls": 5,
-        "tau_mean_pp": 0.22,
+        "n_polls": 6,
+        "tau_mean_pp": 2.71,
         "effects": {
           "EXG": {
-            "mean_pp": 0.0,
+            "mean_pp": 0.01,
             "median_pp": 0.0,
-            "q05_pp": -0.1,
-            "q95_pp": 0.1
+            "q05_pp": -0.14,
+            "q95_pp": 0.16
           },
           "LFI": {
-            "mean_pp": 0.35,
-            "median_pp": 0.36,
-            "q05_pp": -0.49,
-            "q95_pp": 1.15
+            "mean_pp": 1.66,
+            "median_pp": 1.66,
+            "q05_pp": 0.28,
+            "q95_pp": 3.22
           },
           "SOC_ECO": {
-            "mean_pp": -0.65,
-            "median_pp": -0.66,
-            "q05_pp": -1.91,
-            "q95_pp": 0.7
+            "mean_pp": -2.44,
+            "median_pp": -2.4,
+            "q05_pp": -5.13,
+            "q95_pp": 0.17
           },
           "CEN": {
-            "mean_pp": -0.09,
-            "median_pp": -0.1,
-            "q05_pp": -0.75,
-            "q95_pp": 0.58
+            "mean_pp": -0.4,
+            "median_pp": -0.4,
+            "q05_pp": -1.6,
+            "q95_pp": 0.84
           },
           "LR": {
-            "mean_pp": 0.67,
-            "median_pp": 0.69,
-            "q05_pp": -0.0,
-            "q95_pp": 1.33
+            "mean_pp": 0.42,
+            "median_pp": 0.38,
+            "q05_pp": -0.68,
+            "q95_pp": 1.57
           },
           "RN": {
-            "mean_pp": 0.06,
-            "median_pp": 0.06,
-            "q05_pp": -1.31,
-            "q95_pp": 1.4
+            "mean_pp": 1.75,
+            "median_pp": 1.76,
+            "q05_pp": -1.03,
+            "q95_pp": 4.37
           },
           "REC": {
-            "mean_pp": -0.09,
-            "median_pp": -0.09,
-            "q05_pp": -0.39,
-            "q95_pp": 0.22
+            "mean_pp": -0.35,
+            "median_pp": -0.35,
+            "q05_pp": -0.74,
+            "q95_pp": 0.05
           },
           "DIV": {
-            "mean_pp": -0.26,
-            "median_pp": -0.25,
-            "q05_pp": -0.46,
-            "q95_pp": -0.08
+            "mean_pp": -0.66,
+            "median_pp": -0.65,
+            "q05_pp": -0.9,
+            "q95_pp": -0.43
+          }
+        }
+      },
+      {
+        "pollster": "Le gouvernement Bayrou tombe après la non-confiance de l'Assemblée nationale (8 septembre 2025).",
+        "n_polls": 1,
+        "tau_mean_pp": 4.06,
+        "effects": {
+          "EXG": {
+            "mean_pp": 0.04,
+            "median_pp": 0.03,
+            "q05_pp": -0.12,
+            "q95_pp": 0.23
+          },
+          "LFI": {
+            "mean_pp": -0.51,
+            "median_pp": -0.56,
+            "q05_pp": -1.74,
+            "q95_pp": 0.96
+          },
+          "SOC_ECO": {
+            "mean_pp": 0.19,
+            "median_pp": 0.09,
+            "q05_pp": -3.49,
+            "q95_pp": 4.12
+          },
+          "CEN": {
+            "mean_pp": 0.22,
+            "median_pp": 0.15,
+            "q05_pp": -1.33,
+            "q95_pp": 1.94
+          },
+          "LR": {
+            "mean_pp": -0.0,
+            "median_pp": -0.04,
+            "q05_pp": -1.32,
+            "q95_pp": 1.51
+          },
+          "RN": {
+            "mean_pp": -0.55,
+            "median_pp": -0.54,
+            "q05_pp": -4.16,
+            "q95_pp": 3.18
+          },
+          "REC": {
+            "mean_pp": 0.14,
+            "median_pp": 0.12,
+            "q05_pp": -0.34,
+            "q95_pp": 0.67
+          },
+          "DIV": {
+            "mean_pp": 0.49,
+            "median_pp": 0.47,
+            "q05_pp": 0.13,
+            "q95_pp": 0.88
           }
         }
       },
       {
         "pollster": "OpinionWay",
         "n_polls": 1,
-        "tau_mean_pp": 0.51,
+        "tau_mean_pp": 0.74,
         "effects": {
           "EXG": {
-            "mean_pp": 0.08,
-            "median_pp": 0.07,
-            "q05_pp": -0.04,
-            "q95_pp": 0.21
+            "mean_pp": -0.01,
+            "median_pp": -0.01,
+            "q05_pp": -0.16,
+            "q95_pp": 0.17
           },
           "LFI": {
-            "mean_pp": -1.25,
-            "median_pp": -1.28,
-            "q05_pp": -2.49,
-            "q95_pp": 0.04
+            "mean_pp": -1.65,
+            "median_pp": -1.66,
+            "q05_pp": -2.93,
+            "q95_pp": -0.42
           },
           "SOC_ECO": {
-            "mean_pp": -0.81,
-            "median_pp": -0.84,
-            "q05_pp": -2.96,
-            "q95_pp": 1.5
+            "mean_pp": 2.77,
+            "median_pp": 2.82,
+            "q05_pp": -0.95,
+            "q95_pp": 6.45
           },
           "CEN": {
-            "mean_pp": -0.21,
-            "median_pp": -0.23,
-            "q05_pp": -1.16,
-            "q95_pp": 0.73
+            "mean_pp": -1.21,
+            "median_pp": -1.21,
+            "q05_pp": -2.41,
+            "q95_pp": -0.01
           },
           "LR": {
-            "mean_pp": -0.19,
-            "median_pp": -0.23,
-            "q05_pp": -1.02,
-            "q95_pp": 0.69
+            "mean_pp": -0.9,
+            "median_pp": -0.91,
+            "q05_pp": -2.0,
+            "q95_pp": 0.26
           },
           "RN": {
-            "mean_pp": 1.62,
-            "median_pp": 1.65,
-            "q05_pp": -0.51,
-            "q95_pp": 3.61
+            "mean_pp": 1.17,
+            "median_pp": 1.19,
+            "q05_pp": -1.96,
+            "q95_pp": 4.32
           },
           "REC": {
-            "mean_pp": 0.0,
-            "median_pp": -0.02,
-            "q05_pp": -0.33,
-            "q95_pp": 0.39
+            "mean_pp": -0.23,
+            "median_pp": -0.23,
+            "q05_pp": -0.67,
+            "q95_pp": 0.2
           },
           "DIV": {
-            "mean_pp": 0.76,
-            "median_pp": 0.76,
-            "q05_pp": 0.47,
-            "q95_pp": 1.1
+            "mean_pp": 0.06,
+            "median_pp": 0.06,
+            "q05_pp": -0.21,
+            "q95_pp": 0.32
+          }
+        }
+      },
+      {
+        "pollster": "Sébastien Lecornu est nommé Premier ministre (9 septembre 2025).",
+        "n_polls": 1,
+        "tau_mean_pp": 4.12,
+        "effects": {
+          "EXG": {
+            "mean_pp": 0.04,
+            "median_pp": 0.03,
+            "q05_pp": -0.13,
+            "q95_pp": 0.24
+          },
+          "LFI": {
+            "mean_pp": -0.56,
+            "median_pp": -0.56,
+            "q05_pp": -1.88,
+            "q95_pp": 0.77
+          },
+          "SOC_ECO": {
+            "mean_pp": 0.11,
+            "median_pp": 0.07,
+            "q05_pp": -3.79,
+            "q95_pp": 4.36
+          },
+          "CEN": {
+            "mean_pp": 0.22,
+            "median_pp": 0.15,
+            "q05_pp": -1.33,
+            "q95_pp": 2.02
+          },
+          "LR": {
+            "mean_pp": -0.02,
+            "median_pp": -0.06,
+            "q05_pp": -1.42,
+            "q95_pp": 1.42
+          },
+          "RN": {
+            "mean_pp": -0.43,
+            "median_pp": -0.53,
+            "q05_pp": -3.98,
+            "q95_pp": 3.34
+          },
+          "REC": {
+            "mean_pp": 0.14,
+            "median_pp": 0.11,
+            "q05_pp": -0.33,
+            "q95_pp": 0.68
+          },
+          "DIV": {
+            "mean_pp": 0.49,
+            "median_pp": 0.48,
+            "q05_pp": 0.19,
+            "q95_pp": 0.83
+          }
+        }
+      },
+      {
+        "pollster": "Sébastien Lecornu est à nouveau nommé Premier ministre (10 octobre 2025).",
+        "n_polls": 1,
+        "tau_mean_pp": 4.04,
+        "effects": {
+          "EXG": {
+            "mean_pp": 0.04,
+            "median_pp": 0.03,
+            "q05_pp": -0.12,
+            "q95_pp": 0.22
+          },
+          "LFI": {
+            "mean_pp": -0.5,
+            "median_pp": -0.53,
+            "q05_pp": -1.73,
+            "q95_pp": 0.71
+          },
+          "SOC_ECO": {
+            "mean_pp": -0.07,
+            "median_pp": -0.08,
+            "q05_pp": -3.89,
+            "q95_pp": 3.72
+          },
+          "CEN": {
+            "mean_pp": 0.24,
+            "median_pp": 0.18,
+            "q05_pp": -1.26,
+            "q95_pp": 1.98
+          },
+          "LR": {
+            "mean_pp": 0.03,
+            "median_pp": 0.01,
+            "q05_pp": -1.24,
+            "q95_pp": 1.48
+          },
+          "RN": {
+            "mean_pp": -0.39,
+            "median_pp": -0.42,
+            "q05_pp": -4.2,
+            "q95_pp": 3.49
+          },
+          "REC": {
+            "mean_pp": 0.15,
+            "median_pp": 0.12,
+            "q05_pp": -0.3,
+            "q95_pp": 0.68
+          },
+          "DIV": {
+            "mean_pp": 0.49,
+            "median_pp": 0.49,
+            "q05_pp": 0.19,
+            "q95_pp": 0.81
+          }
+        }
+      },
+      {
+        "pollster": "Sébastien Lecornu présente sa démission à Emmanuel Macron, qui l'accepte (6 octobre 2025).",
+        "n_polls": 1,
+        "tau_mean_pp": 4.03,
+        "effects": {
+          "EXG": {
+            "mean_pp": 0.04,
+            "median_pp": 0.03,
+            "q05_pp": -0.11,
+            "q95_pp": 0.23
+          },
+          "LFI": {
+            "mean_pp": -0.47,
+            "median_pp": -0.51,
+            "q05_pp": -1.73,
+            "q95_pp": 0.89
+          },
+          "SOC_ECO": {
+            "mean_pp": -0.08,
+            "median_pp": -0.16,
+            "q05_pp": -4.01,
+            "q95_pp": 4.19
+          },
+          "CEN": {
+            "mean_pp": 0.22,
+            "median_pp": 0.17,
+            "q05_pp": -1.21,
+            "q95_pp": 1.91
+          },
+          "LR": {
+            "mean_pp": 0.06,
+            "median_pp": -0.02,
+            "q05_pp": -1.34,
+            "q95_pp": 1.69
+          },
+          "RN": {
+            "mean_pp": -0.38,
+            "median_pp": -0.47,
+            "q05_pp": -4.11,
+            "q95_pp": 3.51
+          },
+          "REC": {
+            "mean_pp": 0.13,
+            "median_pp": 0.11,
+            "q05_pp": -0.35,
+            "q95_pp": 0.64
+          },
+          "DIV": {
+            "mean_pp": 0.5,
+            "median_pp": 0.48,
+            "q05_pp": 0.19,
+            "q95_pp": 0.84
           }
         }
       }
@@ -957,44 +2002,53 @@
     "pollster_tau": [
       {
         "pollster": "Cluster17",
-        "tau_mean_pp": 0.54,
-        "n_polls": 1
+        "tau_mean_pp": 1.09,
+        "n_polls": 4
       },
       {
         "pollster": "Elabe",
-        "tau_mean_pp": 0.45,
-        "n_polls": 2
+        "tau_mean_pp": 1.06,
+        "n_polls": 3
+      },
+      {
+        "pollster": "François Bayrou annonce se soumettre à un vote de confiance de l'Assemblée nationale le 8 septembre 2025 (25 août 2025).",
+        "tau_mean_pp": 4.06,
+        "n_polls": 1
       },
       {
         "pollster": "Harris Interactive",
-        "tau_mean_pp": 0.72,
+        "tau_mean_pp": 2.52,
         "n_polls": 1
       },
       {
         "pollster": "Ifop",
-        "tau_mean_pp": 0.22,
-        "n_polls": 5
+        "tau_mean_pp": 2.71,
+        "n_polls": 6
+      },
+      {
+        "pollster": "Le gouvernement Bayrou tombe après la non-confiance de l'Assemblée nationale (8 septembre 2025).",
+        "tau_mean_pp": 4.06,
+        "n_polls": 1
       },
       {
         "pollster": "OpinionWay",
-        "tau_mean_pp": 0.51,
+        "tau_mean_pp": 0.74,
         "n_polls": 1
-      }
-    ],
-    "mode_effects": [
+      },
       {
-        "mode": "online",
-        "n_polls": 10,
-        "effects_pp": {
-          "EXG": 0.0,
-          "LFI": 0.0,
-          "SOC_ECO": 0.0,
-          "CEN": 0.0,
-          "LR": 0.0,
-          "RN": 0.0,
-          "REC": 0.0,
-          "DIV": 0.0
-        }
+        "pollster": "Sébastien Lecornu est nommé Premier ministre (9 septembre 2025).",
+        "tau_mean_pp": 4.12,
+        "n_polls": 1
+      },
+      {
+        "pollster": "Sébastien Lecornu est à nouveau nommé Premier ministre (10 octobre 2025).",
+        "tau_mean_pp": 4.04,
+        "n_polls": 1
+      },
+      {
+        "pollster": "Sébastien Lecornu présente sa démission à Emmanuel Macron, qui l'accepte (6 octobre 2025).",
+        "tau_mean_pp": 4.03,
+        "n_polls": 1
       }
     ]
   },

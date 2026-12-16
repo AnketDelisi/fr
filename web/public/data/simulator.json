@@ -1,0 +1,2883 @@
+{
+  "generated_at": "2026-12-16T21:31:13Z",
+  "candidates": [
+    {
+      "id": "arthaud",
+      "name": "Nathalie Arthaud",
+      "party": "Lutte Ouvrière",
+      "bloc": "EXG",
+      "color": "#991b1b",
+      "u_mean": -0.5132,
+      "u_sd": 0.2427,
+      "default_active": true
+    },
+    {
+      "id": "poutou",
+      "name": "Philippe Poutou",
+      "party": "NPA",
+      "bloc": "EXG",
+      "color": "#991b1b",
+      "u_mean": -0.5142,
+      "u_sd": 0.2455,
+      "default_active": false
+    },
+    {
+      "id": "melenchon",
+      "name": "Jean-Luc Mélenchon",
+      "party": "La France Insoumise",
+      "bloc": "LFI",
+      "color": "#cc2443",
+      "u_mean": 1.5499,
+      "u_sd": 0.36,
+      "default_active": true
+    },
+    {
+      "id": "glucksmann",
+      "name": "Raphaël Glucksmann",
+      "party": "Place Publique / PS",
+      "bloc": "SOC_ECO",
+      "color": "#e84c8a",
+      "u_mean": 1.1114,
+      "u_sd": 0.37,
+      "default_active": true
+    },
+    {
+      "id": "faure",
+      "name": "Olivier Faure",
+      "party": "Parti Socialiste",
+      "bloc": "SOC_ECO",
+      "color": "#e84c8a",
+      "u_mean": -1.1382,
+      "u_sd": 0.2445,
+      "default_active": false
+    },
+    {
+      "id": "tondelier",
+      "name": "Marine Tondelier",
+      "party": "Les Écologistes",
+      "bloc": "SOC_ECO",
+      "color": "#e84c8a",
+      "u_mean": -0.4677,
+      "u_sd": 0.2608,
+      "default_active": true
+    },
+    {
+      "id": "roussel",
+      "name": "Fabien Roussel",
+      "party": "PCF",
+      "bloc": "SOC_ECO",
+      "color": "#e84c8a",
+      "u_mean": -0.5585,
+      "u_sd": 0.2717,
+      "default_active": true
+    },
+    {
+      "id": "ruffin",
+      "name": "François Ruffin",
+      "party": "Debout!",
+      "bloc": "SOC_ECO",
+      "color": "#e84c8a",
+      "u_mean": -1.1449,
+      "u_sd": 0.2466,
+      "default_active": false
+    },
+    {
+      "id": "philippe",
+      "name": "Édouard Philippe",
+      "party": "Horizons",
+      "bloc": "CEN",
+      "color": "#f59e0b",
+      "u_mean": 0.7702,
+      "u_sd": 0.2714,
+      "default_active": true
+    },
+    {
+      "id": "attal",
+      "name": "Gabriel Attal",
+      "party": "Renaissance",
+      "bloc": "CEN",
+      "color": "#f59e0b",
+      "u_mean": 0.1855,
+      "u_sd": 0.3268,
+      "default_active": false
+    },
+    {
+      "id": "darmanin",
+      "name": "Gérald Darmanin",
+      "party": "Renaissance (Populaires)",
+      "bloc": "CEN",
+      "color": "#f59e0b",
+      "u_mean": -1.133,
+      "u_sd": 0.2588,
+      "default_active": false
+    },
+    {
+      "id": "retailleau",
+      "name": "Bruno Retailleau",
+      "party": "Les Républicains",
+      "bloc": "LR",
+      "color": "#0066cc",
+      "u_mean": 0.089,
+      "u_sd": 0.2795,
+      "default_active": false
+    },
+    {
+      "id": "wauquiez",
+      "name": "Laurent Wauquiez",
+      "party": "Les Républicains",
+      "bloc": "LR",
+      "color": "#0066cc",
+      "u_mean": -1.1103,
+      "u_sd": 0.2115,
+      "default_active": false
+    },
+    {
+      "id": "lisnard",
+      "name": "David Lisnard",
+      "party": "Nouvelle Énergie / LR",
+      "bloc": "LR",
+      "color": "#0066cc",
+      "u_mean": 1.2632,
+      "u_sd": 0.3393,
+      "default_active": true
+    },
+    {
+      "id": "bertrand",
+      "name": "Xavier Bertrand",
+      "party": "Les Républicains / Nous France",
+      "bloc": "LR",
+      "color": "#0066cc",
+      "u_mean": -1.1402,
+      "u_sd": 0.2626,
+      "default_active": false
+    },
+    {
+      "id": "le_pen",
+      "name": "Marine Le Pen",
+      "party": "Rassemblement National",
+      "bloc": "RN",
+      "color": "#0d378a",
+      "u_mean": 2.1989,
+      "u_sd": 0.2551,
+      "default_active": true
+    },
+    {
+      "id": "bardella",
+      "name": "Jordan Bardella",
+      "party": "Rassemblement National",
+      "bloc": "RN",
+      "color": "#0d378a",
+      "u_mean": 1.52,
+      "u_sd": 0.3066,
+      "default_active": false
+    },
+    {
+      "id": "zemmour",
+      "name": "Éric Zemmour",
+      "party": "Reconquête",
+      "bloc": "REC",
+      "color": "#1e1b4b",
+      "u_mean": -0.1943,
+      "u_sd": 0.2784,
+      "default_active": true
+    },
+    {
+      "id": "knafo",
+      "name": "Sarah Knafo",
+      "party": "Reconquête",
+      "bloc": "REC",
+      "color": "#1e1b4b",
+      "u_mean": -0.9777,
+      "u_sd": 0.1853,
+      "default_active": false
+    },
+    {
+      "id": "marechal",
+      "name": "Marion Maréchal",
+      "party": "Identité-Libertés",
+      "bloc": "REC",
+      "color": "#1e1b4b",
+      "u_mean": -0.6054,
+      "u_sd": 0.2565,
+      "default_active": false
+    },
+    {
+      "id": "dupont_aignan",
+      "name": "Nicolas Dupont-Aignan",
+      "party": "Debout la France",
+      "bloc": "REC",
+      "color": "#1e1b4b",
+      "u_mean": -1.0208,
+      "u_sd": 0.2467,
+      "default_active": false
+    },
+    {
+      "id": "villepin",
+      "name": "Dominique de Villepin",
+      "party": "La France humaniste",
+      "bloc": "DIV",
+      "color": "#64748b",
+      "u_mean": -0.5398,
+      "u_sd": 0.273,
+      "default_active": true
+    },
+    {
+      "id": "lassalle",
+      "name": "Jean Lassalle",
+      "party": "Résistons!",
+      "bloc": "DIV",
+      "color": "#64748b",
+      "u_mean": -0.6085,
+      "u_sd": 0.2461,
+      "default_active": false
+    }
+  ],
+  "r2_pairs": {
+    "attal__bardella": {
+      "c1": "attal",
+      "c2": "bardella",
+      "n_polls": 5,
+      "mean_share_c1": 0.4648,
+      "sd_share_c1": 0.0363
+    },
+    "attal__le_pen": {
+      "c1": "attal",
+      "c2": "le_pen",
+      "n_polls": 21,
+      "mean_share_c1": 0.4454,
+      "sd_share_c1": 0.0325
+    },
+    "bardella__glucksmann": {
+      "c1": "bardella",
+      "c2": "glucksmann",
+      "n_polls": 3,
+      "mean_share_c1": 0.5794,
+      "sd_share_c1": 0.0383
+    },
+    "bardella__melenchon": {
+      "c1": "bardella",
+      "c2": "melenchon",
+      "n_polls": 6,
+      "mean_share_c1": 0.6898,
+      "sd_share_c1": 0.036
+    },
+    "bardella__philippe": {
+      "c1": "bardella",
+      "c2": "philippe",
+      "n_polls": 10,
+      "mean_share_c1": 0.5052,
+      "sd_share_c1": 0.0341
+    },
+    "bardella__retailleau": {
+      "c1": "bardella",
+      "c2": "retailleau",
+      "n_polls": 2,
+      "mean_share_c1": 0.553,
+      "sd_share_c1": 0.0397
+    },
+    "glucksmann__le_pen": {
+      "c1": "glucksmann",
+      "c2": "le_pen",
+      "n_polls": 33,
+      "mean_share_c1": 0.4364,
+      "sd_share_c1": 0.0322
+    },
+    "hollande__le_pen": {
+      "c1": "hollande",
+      "c2": "le_pen",
+      "n_polls": 5,
+      "mean_share_c1": 0.4322,
+      "sd_share_c1": 0.0341
+    },
+    "le_pen__lisnard": {
+      "c1": "le_pen",
+      "c2": "lisnard",
+      "n_polls": 11,
+      "mean_share_c1": 0.5015,
+      "sd_share_c1": 0.0329
+    },
+    "le_pen__melenchon": {
+      "c1": "le_pen",
+      "c2": "melenchon",
+      "n_polls": 41,
+      "mean_share_c1": 0.6723,
+      "sd_share_c1": 0.0322
+    },
+    "le_pen__philippe": {
+      "c1": "le_pen",
+      "c2": "philippe",
+      "n_polls": 40,
+      "mean_share_c1": 0.5439,
+      "sd_share_c1": 0.0323
+    },
+    "le_pen__retailleau": {
+      "c1": "le_pen",
+      "c2": "retailleau",
+      "n_polls": 4,
+      "mean_share_c1": 0.5807,
+      "sd_share_c1": 0.0346
+    },
+    "melenchon__philippe": {
+      "c1": "melenchon",
+      "c2": "philippe",
+      "n_polls": 3,
+      "mean_share_c1": 0.3735,
+      "sd_share_c1": 0.0355
+    },
+    "arthaud__poutou": {
+      "c1": "arthaud",
+      "c2": "poutou",
+      "n_polls": 0,
+      "mean_share_c1": 0.4871,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__melenchon": {
+      "c1": "arthaud",
+      "c2": "melenchon",
+      "n_polls": 0,
+      "mean_share_c1": 0.3315,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__bompard": {
+      "c1": "arthaud",
+      "c2": "bompard",
+      "n_polls": 0,
+      "mean_share_c1": 0.3228,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__glucksmann": {
+      "c1": "arthaud",
+      "c2": "glucksmann",
+      "n_polls": 0,
+      "mean_share_c1": 0.2313,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__faure": {
+      "c1": "arthaud",
+      "c2": "faure",
+      "n_polls": 0,
+      "mean_share_c1": 0.2415,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__tondelier": {
+      "c1": "arthaud",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.2568,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__roussel": {
+      "c1": "arthaud",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.2741,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__ruffin": {
+      "c1": "arthaud",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.2787,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__cazeneuve": {
+      "c1": "arthaud",
+      "c2": "cazeneuve",
+      "n_polls": 0,
+      "mean_share_c1": 0.2165,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__hollande": {
+      "c1": "arthaud",
+      "c2": "hollande",
+      "n_polls": 0,
+      "mean_share_c1": 0.2281,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__philippe": {
+      "c1": "arthaud",
+      "c2": "philippe",
+      "n_polls": 0,
+      "mean_share_c1": 0.2524,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__attal": {
+      "c1": "arthaud",
+      "c2": "attal",
+      "n_polls": 0,
+      "mean_share_c1": 0.248,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__darmanin": {
+      "c1": "arthaud",
+      "c2": "darmanin",
+      "n_polls": 0,
+      "mean_share_c1": 0.2589,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__bayrou": {
+      "c1": "arthaud",
+      "c2": "bayrou",
+      "n_polls": 0,
+      "mean_share_c1": 0.247,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__retailleau": {
+      "c1": "arthaud",
+      "c2": "retailleau",
+      "n_polls": 0,
+      "mean_share_c1": 0.3084,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__wauquiez": {
+      "c1": "arthaud",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.3027,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__lisnard": {
+      "c1": "arthaud",
+      "c2": "lisnard",
+      "n_polls": 0,
+      "mean_share_c1": 0.297,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__bertrand": {
+      "c1": "arthaud",
+      "c2": "bertrand",
+      "n_polls": 0,
+      "mean_share_c1": 0.2831,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__bellamy": {
+      "c1": "arthaud",
+      "c2": "bellamy",
+      "n_polls": 0,
+      "mean_share_c1": 0.3113,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__le_pen": {
+      "c1": "arthaud",
+      "c2": "le_pen",
+      "n_polls": 0,
+      "mean_share_c1": 0.5021,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__bardella": {
+      "c1": "arthaud",
+      "c2": "bardella",
+      "n_polls": 0,
+      "mean_share_c1": 0.5021,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__zemmour": {
+      "c1": "arthaud",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5131,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__knafo": {
+      "c1": "arthaud",
+      "c2": "knafo",
+      "n_polls": 0,
+      "mean_share_c1": 0.5131,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__marechal": {
+      "c1": "arthaud",
+      "c2": "marechal",
+      "n_polls": 0,
+      "mean_share_c1": 0.5131,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__dupont_aignan": {
+      "c1": "arthaud",
+      "c2": "dupont_aignan",
+      "n_polls": 0,
+      "mean_share_c1": 0.5131,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__villepin": {
+      "c1": "arthaud",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.2684,
+      "sd_share_c1": 0.052
+    },
+    "arthaud__lassalle": {
+      "c1": "arthaud",
+      "c2": "lassalle",
+      "n_polls": 0,
+      "mean_share_c1": 0.2738,
+      "sd_share_c1": 0.052
+    },
+    "melenchon__poutou": {
+      "c1": "melenchon",
+      "c2": "poutou",
+      "n_polls": 0,
+      "mean_share_c1": 0.6509,
+      "sd_share_c1": 0.052
+    },
+    "bompard__poutou": {
+      "c1": "bompard",
+      "c2": "poutou",
+      "n_polls": 0,
+      "mean_share_c1": 0.6597,
+      "sd_share_c1": 0.052
+    },
+    "glucksmann__poutou": {
+      "c1": "glucksmann",
+      "c2": "poutou",
+      "n_polls": 0,
+      "mean_share_c1": 0.7559,
+      "sd_share_c1": 0.052
+    },
+    "faure__poutou": {
+      "c1": "faure",
+      "c2": "poutou",
+      "n_polls": 0,
+      "mean_share_c1": 0.7449,
+      "sd_share_c1": 0.052
+    },
+    "poutou__tondelier": {
+      "c1": "poutou",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.2715,
+      "sd_share_c1": 0.052
+    },
+    "poutou__roussel": {
+      "c1": "poutou",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.2897,
+      "sd_share_c1": 0.052
+    },
+    "poutou__ruffin": {
+      "c1": "poutou",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.2945,
+      "sd_share_c1": 0.052
+    },
+    "cazeneuve__poutou": {
+      "c1": "cazeneuve",
+      "c2": "poutou",
+      "n_polls": 0,
+      "mean_share_c1": 0.7722,
+      "sd_share_c1": 0.052
+    },
+    "hollande__poutou": {
+      "c1": "hollande",
+      "c2": "poutou",
+      "n_polls": 0,
+      "mean_share_c1": 0.7594,
+      "sd_share_c1": 0.052
+    },
+    "philippe__poutou": {
+      "c1": "philippe",
+      "c2": "poutou",
+      "n_polls": 0,
+      "mean_share_c1": 0.7382,
+      "sd_share_c1": 0.052
+    },
+    "attal__poutou": {
+      "c1": "attal",
+      "c2": "poutou",
+      "n_polls": 0,
+      "mean_share_c1": 0.7418,
+      "sd_share_c1": 0.052
+    },
+    "darmanin__poutou": {
+      "c1": "darmanin",
+      "c2": "poutou",
+      "n_polls": 0,
+      "mean_share_c1": 0.7326,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__poutou": {
+      "c1": "bayrou",
+      "c2": "poutou",
+      "n_polls": 0,
+      "mean_share_c1": 0.7426,
+      "sd_share_c1": 0.052
+    },
+    "poutou__retailleau": {
+      "c1": "poutou",
+      "c2": "retailleau",
+      "n_polls": 0,
+      "mean_share_c1": 0.3164,
+      "sd_share_c1": 0.052
+    },
+    "poutou__wauquiez": {
+      "c1": "poutou",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.3109,
+      "sd_share_c1": 0.052
+    },
+    "lisnard__poutou": {
+      "c1": "lisnard",
+      "c2": "poutou",
+      "n_polls": 0,
+      "mean_share_c1": 0.6946,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__poutou": {
+      "c1": "bertrand",
+      "c2": "poutou",
+      "n_polls": 0,
+      "mean_share_c1": 0.7081,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__poutou": {
+      "c1": "bellamy",
+      "c2": "poutou",
+      "n_polls": 0,
+      "mean_share_c1": 0.6808,
+      "sd_share_c1": 0.052
+    },
+    "le_pen__poutou": {
+      "c1": "le_pen",
+      "c2": "poutou",
+      "n_polls": 0,
+      "mean_share_c1": 0.4979,
+      "sd_share_c1": 0.052
+    },
+    "bardella__poutou": {
+      "c1": "bardella",
+      "c2": "poutou",
+      "n_polls": 0,
+      "mean_share_c1": 0.4979,
+      "sd_share_c1": 0.052
+    },
+    "poutou__zemmour": {
+      "c1": "poutou",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5131,
+      "sd_share_c1": 0.052
+    },
+    "knafo__poutou": {
+      "c1": "knafo",
+      "c2": "poutou",
+      "n_polls": 0,
+      "mean_share_c1": 0.4869,
+      "sd_share_c1": 0.052
+    },
+    "marechal__poutou": {
+      "c1": "marechal",
+      "c2": "poutou",
+      "n_polls": 0,
+      "mean_share_c1": 0.4869,
+      "sd_share_c1": 0.052
+    },
+    "dupont_aignan__poutou": {
+      "c1": "dupont_aignan",
+      "c2": "poutou",
+      "n_polls": 0,
+      "mean_share_c1": 0.4869,
+      "sd_share_c1": 0.052
+    },
+    "poutou__villepin": {
+      "c1": "poutou",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.2814,
+      "sd_share_c1": 0.052
+    },
+    "lassalle__poutou": {
+      "c1": "lassalle",
+      "c2": "poutou",
+      "n_polls": 0,
+      "mean_share_c1": 0.7151,
+      "sd_share_c1": 0.052
+    },
+    "bompard__melenchon": {
+      "c1": "bompard",
+      "c2": "melenchon",
+      "n_polls": 0,
+      "mean_share_c1": 0.5967,
+      "sd_share_c1": 0.052
+    },
+    "glucksmann__melenchon": {
+      "c1": "glucksmann",
+      "c2": "melenchon",
+      "n_polls": 0,
+      "mean_share_c1": 0.6419,
+      "sd_share_c1": 0.052
+    },
+    "faure__melenchon": {
+      "c1": "faure",
+      "c2": "melenchon",
+      "n_polls": 0,
+      "mean_share_c1": 0.6243,
+      "sd_share_c1": 0.052
+    },
+    "melenchon__tondelier": {
+      "c1": "melenchon",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.4005,
+      "sd_share_c1": 0.052
+    },
+    "melenchon__roussel": {
+      "c1": "melenchon",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.4267,
+      "sd_share_c1": 0.052
+    },
+    "melenchon__ruffin": {
+      "c1": "melenchon",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.4334,
+      "sd_share_c1": 0.052
+    },
+    "cazeneuve__melenchon": {
+      "c1": "cazeneuve",
+      "c2": "melenchon",
+      "n_polls": 0,
+      "mean_share_c1": 0.6689,
+      "sd_share_c1": 0.052
+    },
+    "hollande__melenchon": {
+      "c1": "hollande",
+      "c2": "melenchon",
+      "n_polls": 0,
+      "mean_share_c1": 0.6475,
+      "sd_share_c1": 0.052
+    },
+    "attal__melenchon": {
+      "c1": "attal",
+      "c2": "melenchon",
+      "n_polls": 0,
+      "mean_share_c1": 0.6577,
+      "sd_share_c1": 0.052
+    },
+    "darmanin__melenchon": {
+      "c1": "darmanin",
+      "c2": "melenchon",
+      "n_polls": 0,
+      "mean_share_c1": 0.6623,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__melenchon": {
+      "c1": "bayrou",
+      "c2": "melenchon",
+      "n_polls": 0,
+      "mean_share_c1": 0.6568,
+      "sd_share_c1": 0.052
+    },
+    "melenchon__retailleau": {
+      "c1": "melenchon",
+      "c2": "retailleau",
+      "n_polls": 0,
+      "mean_share_c1": 0.3767,
+      "sd_share_c1": 0.052
+    },
+    "melenchon__wauquiez": {
+      "c1": "melenchon",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.3728,
+      "sd_share_c1": 0.052
+    },
+    "lisnard__melenchon": {
+      "c1": "lisnard",
+      "c2": "melenchon",
+      "n_polls": 0,
+      "mean_share_c1": 0.631,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__melenchon": {
+      "c1": "bertrand",
+      "c2": "melenchon",
+      "n_polls": 0,
+      "mean_share_c1": 0.6399,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__melenchon": {
+      "c1": "bellamy",
+      "c2": "melenchon",
+      "n_polls": 0,
+      "mean_share_c1": 0.6213,
+      "sd_share_c1": 0.052
+    },
+    "melenchon__zemmour": {
+      "c1": "melenchon",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5586,
+      "sd_share_c1": 0.052
+    },
+    "knafo__melenchon": {
+      "c1": "knafo",
+      "c2": "melenchon",
+      "n_polls": 0,
+      "mean_share_c1": 0.4414,
+      "sd_share_c1": 0.052
+    },
+    "marechal__melenchon": {
+      "c1": "marechal",
+      "c2": "melenchon",
+      "n_polls": 0,
+      "mean_share_c1": 0.4414,
+      "sd_share_c1": 0.052
+    },
+    "dupont_aignan__melenchon": {
+      "c1": "dupont_aignan",
+      "c2": "melenchon",
+      "n_polls": 0,
+      "mean_share_c1": 0.4414,
+      "sd_share_c1": 0.052
+    },
+    "melenchon__villepin": {
+      "c1": "melenchon",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.3843,
+      "sd_share_c1": 0.052
+    },
+    "lassalle__melenchon": {
+      "c1": "lassalle",
+      "c2": "melenchon",
+      "n_polls": 0,
+      "mean_share_c1": 0.6285,
+      "sd_share_c1": 0.052
+    },
+    "bompard__glucksmann": {
+      "c1": "bompard",
+      "c2": "glucksmann",
+      "n_polls": 0,
+      "mean_share_c1": 0.3639,
+      "sd_share_c1": 0.052
+    },
+    "bompard__faure": {
+      "c1": "bompard",
+      "c2": "faure",
+      "n_polls": 0,
+      "mean_share_c1": 0.3818,
+      "sd_share_c1": 0.052
+    },
+    "bompard__tondelier": {
+      "c1": "bompard",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.4069,
+      "sd_share_c1": 0.052
+    },
+    "bompard__roussel": {
+      "c1": "bompard",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.4334,
+      "sd_share_c1": 0.052
+    },
+    "bompard__ruffin": {
+      "c1": "bompard",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.4401,
+      "sd_share_c1": 0.052
+    },
+    "bompard__cazeneuve": {
+      "c1": "bompard",
+      "c2": "cazeneuve",
+      "n_polls": 0,
+      "mean_share_c1": 0.3363,
+      "sd_share_c1": 0.052
+    },
+    "bompard__hollande": {
+      "c1": "bompard",
+      "c2": "hollande",
+      "n_polls": 0,
+      "mean_share_c1": 0.3581,
+      "sd_share_c1": 0.052
+    },
+    "bompard__philippe": {
+      "c1": "bompard",
+      "c2": "philippe",
+      "n_polls": 0,
+      "mean_share_c1": 0.3438,
+      "sd_share_c1": 0.052
+    },
+    "attal__bompard": {
+      "c1": "attal",
+      "c2": "bompard",
+      "n_polls": 0,
+      "mean_share_c1": 0.6532,
+      "sd_share_c1": 0.052
+    },
+    "bompard__darmanin": {
+      "c1": "bompard",
+      "c2": "darmanin",
+      "n_polls": 0,
+      "mean_share_c1": 0.3414,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__bompard": {
+      "c1": "bayrou",
+      "c2": "bompard",
+      "n_polls": 0,
+      "mean_share_c1": 0.6522,
+      "sd_share_c1": 0.052
+    },
+    "bompard__retailleau": {
+      "c1": "bompard",
+      "c2": "retailleau",
+      "n_polls": 0,
+      "mean_share_c1": 0.3803,
+      "sd_share_c1": 0.052
+    },
+    "bompard__wauquiez": {
+      "c1": "bompard",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.3764,
+      "sd_share_c1": 0.052
+    },
+    "bompard__lisnard": {
+      "c1": "bompard",
+      "c2": "lisnard",
+      "n_polls": 0,
+      "mean_share_c1": 0.3727,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__bompard": {
+      "c1": "bertrand",
+      "c2": "bompard",
+      "n_polls": 0,
+      "mean_share_c1": 0.6359,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__bompard": {
+      "c1": "bellamy",
+      "c2": "bompard",
+      "n_polls": 0,
+      "mean_share_c1": 0.6178,
+      "sd_share_c1": 0.052
+    },
+    "bompard__le_pen": {
+      "c1": "bompard",
+      "c2": "le_pen",
+      "n_polls": 0,
+      "mean_share_c1": 0.5478,
+      "sd_share_c1": 0.052
+    },
+    "bardella__bompard": {
+      "c1": "bardella",
+      "c2": "bompard",
+      "n_polls": 0,
+      "mean_share_c1": 0.4522,
+      "sd_share_c1": 0.052
+    },
+    "bompard__zemmour": {
+      "c1": "bompard",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5586,
+      "sd_share_c1": 0.052
+    },
+    "bompard__knafo": {
+      "c1": "bompard",
+      "c2": "knafo",
+      "n_polls": 0,
+      "mean_share_c1": 0.5586,
+      "sd_share_c1": 0.052
+    },
+    "bompard__marechal": {
+      "c1": "bompard",
+      "c2": "marechal",
+      "n_polls": 0,
+      "mean_share_c1": 0.5586,
+      "sd_share_c1": 0.052
+    },
+    "bompard__dupont_aignan": {
+      "c1": "bompard",
+      "c2": "dupont_aignan",
+      "n_polls": 0,
+      "mean_share_c1": 0.5586,
+      "sd_share_c1": 0.052
+    },
+    "bompard__villepin": {
+      "c1": "bompard",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.3905,
+      "sd_share_c1": 0.052
+    },
+    "bompard__lassalle": {
+      "c1": "bompard",
+      "c2": "lassalle",
+      "n_polls": 0,
+      "mean_share_c1": 0.3767,
+      "sd_share_c1": 0.052
+    },
+    "faure__glucksmann": {
+      "c1": "faure",
+      "c2": "glucksmann",
+      "n_polls": 0,
+      "mean_share_c1": 0.5824,
+      "sd_share_c1": 0.052
+    },
+    "glucksmann__tondelier": {
+      "c1": "glucksmann",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.6382,
+      "sd_share_c1": 0.052
+    },
+    "glucksmann__roussel": {
+      "c1": "glucksmann",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.6598,
+      "sd_share_c1": 0.052
+    },
+    "glucksmann__ruffin": {
+      "c1": "glucksmann",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.665,
+      "sd_share_c1": 0.052
+    },
+    "cazeneuve__glucksmann": {
+      "c1": "cazeneuve",
+      "c2": "glucksmann",
+      "n_polls": 0,
+      "mean_share_c1": 0.6272,
+      "sd_share_c1": 0.052
+    },
+    "glucksmann__hollande": {
+      "c1": "glucksmann",
+      "c2": "hollande",
+      "n_polls": 0,
+      "mean_share_c1": 0.5936,
+      "sd_share_c1": 0.052
+    },
+    "glucksmann__philippe": {
+      "c1": "glucksmann",
+      "c2": "philippe",
+      "n_polls": 0,
+      "mean_share_c1": 0.4328,
+      "sd_share_c1": 0.052
+    },
+    "attal__glucksmann": {
+      "c1": "attal",
+      "c2": "glucksmann",
+      "n_polls": 0,
+      "mean_share_c1": 0.5561,
+      "sd_share_c1": 0.052
+    },
+    "darmanin__glucksmann": {
+      "c1": "darmanin",
+      "c2": "glucksmann",
+      "n_polls": 0,
+      "mean_share_c1": 0.5797,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__glucksmann": {
+      "c1": "bayrou",
+      "c2": "glucksmann",
+      "n_polls": 0,
+      "mean_share_c1": 0.5532,
+      "sd_share_c1": 0.052
+    },
+    "glucksmann__retailleau": {
+      "c1": "glucksmann",
+      "c2": "retailleau",
+      "n_polls": 0,
+      "mean_share_c1": 0.4524,
+      "sd_share_c1": 0.052
+    },
+    "glucksmann__wauquiez": {
+      "c1": "glucksmann",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.4508,
+      "sd_share_c1": 0.052
+    },
+    "glucksmann__lisnard": {
+      "c1": "glucksmann",
+      "c2": "lisnard",
+      "n_polls": 0,
+      "mean_share_c1": 0.4494,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__glucksmann": {
+      "c1": "bertrand",
+      "c2": "glucksmann",
+      "n_polls": 0,
+      "mean_share_c1": 0.5537,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__glucksmann": {
+      "c1": "bellamy",
+      "c2": "glucksmann",
+      "n_polls": 0,
+      "mean_share_c1": 0.5468,
+      "sd_share_c1": 0.052
+    },
+    "glucksmann__zemmour": {
+      "c1": "glucksmann",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5378,
+      "sd_share_c1": 0.052
+    },
+    "glucksmann__knafo": {
+      "c1": "glucksmann",
+      "c2": "knafo",
+      "n_polls": 0,
+      "mean_share_c1": 0.5378,
+      "sd_share_c1": 0.052
+    },
+    "glucksmann__marechal": {
+      "c1": "glucksmann",
+      "c2": "marechal",
+      "n_polls": 0,
+      "mean_share_c1": 0.5378,
+      "sd_share_c1": 0.052
+    },
+    "dupont_aignan__glucksmann": {
+      "c1": "dupont_aignan",
+      "c2": "glucksmann",
+      "n_polls": 0,
+      "mean_share_c1": 0.4622,
+      "sd_share_c1": 0.052
+    },
+    "glucksmann__villepin": {
+      "c1": "glucksmann",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5239,
+      "sd_share_c1": 0.052
+    },
+    "glucksmann__lassalle": {
+      "c1": "glucksmann",
+      "c2": "lassalle",
+      "n_polls": 0,
+      "mean_share_c1": 0.4901,
+      "sd_share_c1": 0.052
+    },
+    "faure__tondelier": {
+      "c1": "faure",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.6217,
+      "sd_share_c1": 0.052
+    },
+    "faure__roussel": {
+      "c1": "faure",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.6437,
+      "sd_share_c1": 0.052
+    },
+    "faure__ruffin": {
+      "c1": "faure",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.6491,
+      "sd_share_c1": 0.052
+    },
+    "cazeneuve__faure": {
+      "c1": "cazeneuve",
+      "c2": "faure",
+      "n_polls": 0,
+      "mean_share_c1": 0.6437,
+      "sd_share_c1": 0.052
+    },
+    "faure__hollande": {
+      "c1": "faure",
+      "c2": "hollande",
+      "n_polls": 0,
+      "mean_share_c1": 0.5768,
+      "sd_share_c1": 0.052
+    },
+    "faure__philippe": {
+      "c1": "faure",
+      "c2": "philippe",
+      "n_polls": 0,
+      "mean_share_c1": 0.4239,
+      "sd_share_c1": 0.052
+    },
+    "attal__faure": {
+      "c1": "attal",
+      "c2": "faure",
+      "n_polls": 0,
+      "mean_share_c1": 0.5656,
+      "sd_share_c1": 0.052
+    },
+    "darmanin__faure": {
+      "c1": "darmanin",
+      "c2": "faure",
+      "n_polls": 0,
+      "mean_share_c1": 0.5876,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__faure": {
+      "c1": "bayrou",
+      "c2": "faure",
+      "n_polls": 0,
+      "mean_share_c1": 0.5629,
+      "sd_share_c1": 0.052
+    },
+    "faure__retailleau": {
+      "c1": "faure",
+      "c2": "retailleau",
+      "n_polls": 0,
+      "mean_share_c1": 0.4443,
+      "sd_share_c1": 0.052
+    },
+    "faure__wauquiez": {
+      "c1": "faure",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.4426,
+      "sd_share_c1": 0.052
+    },
+    "faure__lisnard": {
+      "c1": "faure",
+      "c2": "lisnard",
+      "n_polls": 0,
+      "mean_share_c1": 0.4409,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__faure": {
+      "c1": "bertrand",
+      "c2": "faure",
+      "n_polls": 0,
+      "mean_share_c1": 0.5626,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__faure": {
+      "c1": "bellamy",
+      "c2": "faure",
+      "n_polls": 0,
+      "mean_share_c1": 0.5547,
+      "sd_share_c1": 0.052
+    },
+    "faure__le_pen": {
+      "c1": "faure",
+      "c2": "le_pen",
+      "n_polls": 0,
+      "mean_share_c1": 0.5268,
+      "sd_share_c1": 0.052
+    },
+    "bardella__faure": {
+      "c1": "bardella",
+      "c2": "faure",
+      "n_polls": 0,
+      "mean_share_c1": 0.4732,
+      "sd_share_c1": 0.052
+    },
+    "faure__zemmour": {
+      "c1": "faure",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5378,
+      "sd_share_c1": 0.052
+    },
+    "faure__knafo": {
+      "c1": "faure",
+      "c2": "knafo",
+      "n_polls": 0,
+      "mean_share_c1": 0.5378,
+      "sd_share_c1": 0.052
+    },
+    "faure__marechal": {
+      "c1": "faure",
+      "c2": "marechal",
+      "n_polls": 0,
+      "mean_share_c1": 0.5378,
+      "sd_share_c1": 0.052
+    },
+    "dupont_aignan__faure": {
+      "c1": "dupont_aignan",
+      "c2": "faure",
+      "n_polls": 0,
+      "mean_share_c1": 0.4622,
+      "sd_share_c1": 0.052
+    },
+    "faure__villepin": {
+      "c1": "faure",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5092,
+      "sd_share_c1": 0.052
+    },
+    "faure__lassalle": {
+      "c1": "faure",
+      "c2": "lassalle",
+      "n_polls": 0,
+      "mean_share_c1": 0.4771,
+      "sd_share_c1": 0.052
+    },
+    "roussel__tondelier": {
+      "c1": "roussel",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.5768,
+      "sd_share_c1": 0.052
+    },
+    "ruffin__tondelier": {
+      "c1": "ruffin",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.5713,
+      "sd_share_c1": 0.052
+    },
+    "cazeneuve__tondelier": {
+      "c1": "cazeneuve",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.665,
+      "sd_share_c1": 0.052
+    },
+    "hollande__tondelier": {
+      "c1": "hollande",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.6437,
+      "sd_share_c1": 0.052
+    },
+    "philippe__tondelier": {
+      "c1": "philippe",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.587,
+      "sd_share_c1": 0.052
+    },
+    "attal__tondelier": {
+      "c1": "attal",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.5775,
+      "sd_share_c1": 0.052
+    },
+    "darmanin__tondelier": {
+      "c1": "darmanin",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.5974,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__tondelier": {
+      "c1": "bayrou",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.575,
+      "sd_share_c1": 0.052
+    },
+    "retailleau__tondelier": {
+      "c1": "retailleau",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.566,
+      "sd_share_c1": 0.052
+    },
+    "tondelier__wauquiez": {
+      "c1": "tondelier",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.432,
+      "sd_share_c1": 0.052
+    },
+    "lisnard__tondelier": {
+      "c1": "lisnard",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.5699,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__tondelier": {
+      "c1": "bertrand",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.5738,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__tondelier": {
+      "c1": "bellamy",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.565,
+      "sd_share_c1": 0.052
+    },
+    "le_pen__tondelier": {
+      "c1": "le_pen",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.4732,
+      "sd_share_c1": 0.052
+    },
+    "bardella__tondelier": {
+      "c1": "bardella",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.4732,
+      "sd_share_c1": 0.052
+    },
+    "tondelier__zemmour": {
+      "c1": "tondelier",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5378,
+      "sd_share_c1": 0.052
+    },
+    "knafo__tondelier": {
+      "c1": "knafo",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.4622,
+      "sd_share_c1": 0.052
+    },
+    "marechal__tondelier": {
+      "c1": "marechal",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.4622,
+      "sd_share_c1": 0.052
+    },
+    "dupont_aignan__tondelier": {
+      "c1": "dupont_aignan",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.4622,
+      "sd_share_c1": 0.052
+    },
+    "tondelier__villepin": {
+      "c1": "tondelier",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.4906,
+      "sd_share_c1": 0.052
+    },
+    "lassalle__tondelier": {
+      "c1": "lassalle",
+      "c2": "tondelier",
+      "n_polls": 0,
+      "mean_share_c1": 0.539,
+      "sd_share_c1": 0.052
+    },
+    "roussel__ruffin": {
+      "c1": "roussel",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.6049,
+      "sd_share_c1": 0.052
+    },
+    "cazeneuve__roussel": {
+      "c1": "cazeneuve",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.6854,
+      "sd_share_c1": 0.052
+    },
+    "hollande__roussel": {
+      "c1": "hollande",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.665,
+      "sd_share_c1": 0.052
+    },
+    "philippe__roussel": {
+      "c1": "philippe",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.5969,
+      "sd_share_c1": 0.052
+    },
+    "attal__roussel": {
+      "c1": "attal",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.5884,
+      "sd_share_c1": 0.052
+    },
+    "darmanin__roussel": {
+      "c1": "darmanin",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.606,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__roussel": {
+      "c1": "bayrou",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.5861,
+      "sd_share_c1": 0.052
+    },
+    "retailleau__roussel": {
+      "c1": "retailleau",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.5759,
+      "sd_share_c1": 0.052
+    },
+    "roussel__wauquiez": {
+      "c1": "roussel",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.4219,
+      "sd_share_c1": 0.052
+    },
+    "lisnard__roussel": {
+      "c1": "lisnard",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.5801,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__roussel": {
+      "c1": "bertrand",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.5843,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__roussel": {
+      "c1": "bellamy",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.5748,
+      "sd_share_c1": 0.052
+    },
+    "le_pen__roussel": {
+      "c1": "le_pen",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.4732,
+      "sd_share_c1": 0.052
+    },
+    "bardella__roussel": {
+      "c1": "bardella",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.4732,
+      "sd_share_c1": 0.052
+    },
+    "roussel__zemmour": {
+      "c1": "roussel",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5378,
+      "sd_share_c1": 0.052
+    },
+    "knafo__roussel": {
+      "c1": "knafo",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.4622,
+      "sd_share_c1": 0.052
+    },
+    "marechal__roussel": {
+      "c1": "marechal",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.4622,
+      "sd_share_c1": 0.052
+    },
+    "dupont_aignan__roussel": {
+      "c1": "dupont_aignan",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.4622,
+      "sd_share_c1": 0.052
+    },
+    "roussel__villepin": {
+      "c1": "roussel",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.4734,
+      "sd_share_c1": 0.052
+    },
+    "lassalle__roussel": {
+      "c1": "lassalle",
+      "c2": "roussel",
+      "n_polls": 0,
+      "mean_share_c1": 0.5536,
+      "sd_share_c1": 0.052
+    },
+    "cazeneuve__ruffin": {
+      "c1": "cazeneuve",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.6903,
+      "sd_share_c1": 0.052
+    },
+    "hollande__ruffin": {
+      "c1": "hollande",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.6702,
+      "sd_share_c1": 0.052
+    },
+    "philippe__ruffin": {
+      "c1": "philippe",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5992,
+      "sd_share_c1": 0.052
+    },
+    "attal__ruffin": {
+      "c1": "attal",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5909,
+      "sd_share_c1": 0.052
+    },
+    "darmanin__ruffin": {
+      "c1": "darmanin",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.6081,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__ruffin": {
+      "c1": "bayrou",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5887,
+      "sd_share_c1": 0.052
+    },
+    "retailleau__ruffin": {
+      "c1": "retailleau",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5783,
+      "sd_share_c1": 0.052
+    },
+    "ruffin__wauquiez": {
+      "c1": "ruffin",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.4195,
+      "sd_share_c1": 0.052
+    },
+    "lisnard__ruffin": {
+      "c1": "lisnard",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5825,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__ruffin": {
+      "c1": "bertrand",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5867,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__ruffin": {
+      "c1": "bellamy",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5771,
+      "sd_share_c1": 0.052
+    },
+    "le_pen__ruffin": {
+      "c1": "le_pen",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.4732,
+      "sd_share_c1": 0.052
+    },
+    "bardella__ruffin": {
+      "c1": "bardella",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.4732,
+      "sd_share_c1": 0.052
+    },
+    "ruffin__zemmour": {
+      "c1": "ruffin",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5378,
+      "sd_share_c1": 0.052
+    },
+    "knafo__ruffin": {
+      "c1": "knafo",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.4622,
+      "sd_share_c1": 0.052
+    },
+    "marechal__ruffin": {
+      "c1": "marechal",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.4622,
+      "sd_share_c1": 0.052
+    },
+    "dupont_aignan__ruffin": {
+      "c1": "dupont_aignan",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.4622,
+      "sd_share_c1": 0.052
+    },
+    "ruffin__villepin": {
+      "c1": "ruffin",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.4693,
+      "sd_share_c1": 0.052
+    },
+    "lassalle__ruffin": {
+      "c1": "lassalle",
+      "c2": "ruffin",
+      "n_polls": 0,
+      "mean_share_c1": 0.557,
+      "sd_share_c1": 0.052
+    },
+    "cazeneuve__hollande": {
+      "c1": "cazeneuve",
+      "c2": "hollande",
+      "n_polls": 0,
+      "mean_share_c1": 0.6217,
+      "sd_share_c1": 0.052
+    },
+    "cazeneuve__philippe": {
+      "c1": "cazeneuve",
+      "c2": "philippe",
+      "n_polls": 0,
+      "mean_share_c1": 0.4488,
+      "sd_share_c1": 0.052
+    },
+    "attal__cazeneuve": {
+      "c1": "attal",
+      "c2": "cazeneuve",
+      "n_polls": 0,
+      "mean_share_c1": 0.539,
+      "sd_share_c1": 0.052
+    },
+    "cazeneuve__darmanin": {
+      "c1": "cazeneuve",
+      "c2": "darmanin",
+      "n_polls": 0,
+      "mean_share_c1": 0.4349,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__cazeneuve": {
+      "c1": "bayrou",
+      "c2": "cazeneuve",
+      "n_polls": 0,
+      "mean_share_c1": 0.5359,
+      "sd_share_c1": 0.052
+    },
+    "cazeneuve__retailleau": {
+      "c1": "cazeneuve",
+      "c2": "retailleau",
+      "n_polls": 0,
+      "mean_share_c1": 0.4662,
+      "sd_share_c1": 0.052
+    },
+    "cazeneuve__wauquiez": {
+      "c1": "cazeneuve",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.4651,
+      "sd_share_c1": 0.052
+    },
+    "cazeneuve__lisnard": {
+      "c1": "cazeneuve",
+      "c2": "lisnard",
+      "n_polls": 0,
+      "mean_share_c1": 0.4641,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__cazeneuve": {
+      "c1": "bertrand",
+      "c2": "cazeneuve",
+      "n_polls": 0,
+      "mean_share_c1": 0.538,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__cazeneuve": {
+      "c1": "bellamy",
+      "c2": "cazeneuve",
+      "n_polls": 0,
+      "mean_share_c1": 0.5332,
+      "sd_share_c1": 0.052
+    },
+    "cazeneuve__le_pen": {
+      "c1": "cazeneuve",
+      "c2": "le_pen",
+      "n_polls": 0,
+      "mean_share_c1": 0.5268,
+      "sd_share_c1": 0.052
+    },
+    "bardella__cazeneuve": {
+      "c1": "bardella",
+      "c2": "cazeneuve",
+      "n_polls": 0,
+      "mean_share_c1": 0.4732,
+      "sd_share_c1": 0.052
+    },
+    "cazeneuve__zemmour": {
+      "c1": "cazeneuve",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5378,
+      "sd_share_c1": 0.052
+    },
+    "cazeneuve__knafo": {
+      "c1": "cazeneuve",
+      "c2": "knafo",
+      "n_polls": 0,
+      "mean_share_c1": 0.5378,
+      "sd_share_c1": 0.052
+    },
+    "cazeneuve__marechal": {
+      "c1": "cazeneuve",
+      "c2": "marechal",
+      "n_polls": 0,
+      "mean_share_c1": 0.5378,
+      "sd_share_c1": 0.052
+    },
+    "cazeneuve__dupont_aignan": {
+      "c1": "cazeneuve",
+      "c2": "dupont_aignan",
+      "n_polls": 0,
+      "mean_share_c1": 0.5378,
+      "sd_share_c1": 0.052
+    },
+    "cazeneuve__villepin": {
+      "c1": "cazeneuve",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5495,
+      "sd_share_c1": 0.052
+    },
+    "cazeneuve__lassalle": {
+      "c1": "cazeneuve",
+      "c2": "lassalle",
+      "n_polls": 0,
+      "mean_share_c1": 0.5134,
+      "sd_share_c1": 0.052
+    },
+    "hollande__philippe": {
+      "c1": "hollande",
+      "c2": "philippe",
+      "n_polls": 0,
+      "mean_share_c1": 0.4359,
+      "sd_share_c1": 0.052
+    },
+    "attal__hollande": {
+      "c1": "attal",
+      "c2": "hollande",
+      "n_polls": 0,
+      "mean_share_c1": 0.5528,
+      "sd_share_c1": 0.052
+    },
+    "darmanin__hollande": {
+      "c1": "darmanin",
+      "c2": "hollande",
+      "n_polls": 0,
+      "mean_share_c1": 0.5769,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__hollande": {
+      "c1": "bayrou",
+      "c2": "hollande",
+      "n_polls": 0,
+      "mean_share_c1": 0.5498,
+      "sd_share_c1": 0.052
+    },
+    "hollande__retailleau": {
+      "c1": "hollande",
+      "c2": "retailleau",
+      "n_polls": 0,
+      "mean_share_c1": 0.4551,
+      "sd_share_c1": 0.052
+    },
+    "hollande__wauquiez": {
+      "c1": "hollande",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.4536,
+      "sd_share_c1": 0.052
+    },
+    "hollande__lisnard": {
+      "c1": "hollande",
+      "c2": "lisnard",
+      "n_polls": 0,
+      "mean_share_c1": 0.4522,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__hollande": {
+      "c1": "bertrand",
+      "c2": "hollande",
+      "n_polls": 0,
+      "mean_share_c1": 0.5506,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__hollande": {
+      "c1": "bellamy",
+      "c2": "hollande",
+      "n_polls": 0,
+      "mean_share_c1": 0.5441,
+      "sd_share_c1": 0.052
+    },
+    "bardella__hollande": {
+      "c1": "bardella",
+      "c2": "hollande",
+      "n_polls": 0,
+      "mean_share_c1": 0.4732,
+      "sd_share_c1": 0.052
+    },
+    "hollande__zemmour": {
+      "c1": "hollande",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5378,
+      "sd_share_c1": 0.052
+    },
+    "hollande__knafo": {
+      "c1": "hollande",
+      "c2": "knafo",
+      "n_polls": 0,
+      "mean_share_c1": 0.5378,
+      "sd_share_c1": 0.052
+    },
+    "hollande__marechal": {
+      "c1": "hollande",
+      "c2": "marechal",
+      "n_polls": 0,
+      "mean_share_c1": 0.5378,
+      "sd_share_c1": 0.052
+    },
+    "dupont_aignan__hollande": {
+      "c1": "dupont_aignan",
+      "c2": "hollande",
+      "n_polls": 0,
+      "mean_share_c1": 0.4622,
+      "sd_share_c1": 0.052
+    },
+    "hollande__villepin": {
+      "c1": "hollande",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5289,
+      "sd_share_c1": 0.052
+    },
+    "hollande__lassalle": {
+      "c1": "hollande",
+      "c2": "lassalle",
+      "n_polls": 0,
+      "mean_share_c1": 0.4946,
+      "sd_share_c1": 0.052
+    },
+    "attal__philippe": {
+      "c1": "attal",
+      "c2": "philippe",
+      "n_polls": 0,
+      "mean_share_c1": 0.5836,
+      "sd_share_c1": 0.052
+    },
+    "darmanin__philippe": {
+      "c1": "darmanin",
+      "c2": "philippe",
+      "n_polls": 0,
+      "mean_share_c1": 0.5993,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__philippe": {
+      "c1": "bayrou",
+      "c2": "philippe",
+      "n_polls": 0,
+      "mean_share_c1": 0.5818,
+      "sd_share_c1": 0.052
+    },
+    "philippe__retailleau": {
+      "c1": "philippe",
+      "c2": "retailleau",
+      "n_polls": 0,
+      "mean_share_c1": 0.4981,
+      "sd_share_c1": 0.052
+    },
+    "philippe__wauquiez": {
+      "c1": "philippe",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.4983,
+      "sd_share_c1": 0.052
+    },
+    "lisnard__philippe": {
+      "c1": "lisnard",
+      "c2": "philippe",
+      "n_polls": 0,
+      "mean_share_c1": 0.5015,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__philippe": {
+      "c1": "bertrand",
+      "c2": "philippe",
+      "n_polls": 0,
+      "mean_share_c1": 0.501,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__philippe": {
+      "c1": "bellamy",
+      "c2": "philippe",
+      "n_polls": 0,
+      "mean_share_c1": 0.502,
+      "sd_share_c1": 0.052
+    },
+    "philippe__zemmour": {
+      "c1": "philippe",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5161,
+      "sd_share_c1": 0.052
+    },
+    "knafo__philippe": {
+      "c1": "knafo",
+      "c2": "philippe",
+      "n_polls": 0,
+      "mean_share_c1": 0.4839,
+      "sd_share_c1": 0.052
+    },
+    "marechal__philippe": {
+      "c1": "marechal",
+      "c2": "philippe",
+      "n_polls": 0,
+      "mean_share_c1": 0.4839,
+      "sd_share_c1": 0.052
+    },
+    "dupont_aignan__philippe": {
+      "c1": "dupont_aignan",
+      "c2": "philippe",
+      "n_polls": 0,
+      "mean_share_c1": 0.4839,
+      "sd_share_c1": 0.052
+    },
+    "philippe__villepin": {
+      "c1": "philippe",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5974,
+      "sd_share_c1": 0.052
+    },
+    "lassalle__philippe": {
+      "c1": "lassalle",
+      "c2": "philippe",
+      "n_polls": 0,
+      "mean_share_c1": 0.4199,
+      "sd_share_c1": 0.052
+    },
+    "attal__darmanin": {
+      "c1": "attal",
+      "c2": "darmanin",
+      "n_polls": 0,
+      "mean_share_c1": 0.575,
+      "sd_share_c1": 0.052
+    },
+    "attal__bayrou": {
+      "c1": "attal",
+      "c2": "bayrou",
+      "n_polls": 0,
+      "mean_share_c1": 0.5923,
+      "sd_share_c1": 0.052
+    },
+    "attal__retailleau": {
+      "c1": "attal",
+      "c2": "retailleau",
+      "n_polls": 0,
+      "mean_share_c1": 0.4978,
+      "sd_share_c1": 0.052
+    },
+    "attal__wauquiez": {
+      "c1": "attal",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.4979,
+      "sd_share_c1": 0.052
+    },
+    "attal__lisnard": {
+      "c1": "attal",
+      "c2": "lisnard",
+      "n_polls": 0,
+      "mean_share_c1": 0.4981,
+      "sd_share_c1": 0.052
+    },
+    "attal__bertrand": {
+      "c1": "attal",
+      "c2": "bertrand",
+      "n_polls": 0,
+      "mean_share_c1": 0.4986,
+      "sd_share_c1": 0.052
+    },
+    "attal__bellamy": {
+      "c1": "attal",
+      "c2": "bellamy",
+      "n_polls": 0,
+      "mean_share_c1": 0.4977,
+      "sd_share_c1": 0.052
+    },
+    "attal__zemmour": {
+      "c1": "attal",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5161,
+      "sd_share_c1": 0.052
+    },
+    "attal__knafo": {
+      "c1": "attal",
+      "c2": "knafo",
+      "n_polls": 0,
+      "mean_share_c1": 0.5161,
+      "sd_share_c1": 0.052
+    },
+    "attal__marechal": {
+      "c1": "attal",
+      "c2": "marechal",
+      "n_polls": 0,
+      "mean_share_c1": 0.5161,
+      "sd_share_c1": 0.052
+    },
+    "attal__dupont_aignan": {
+      "c1": "attal",
+      "c2": "dupont_aignan",
+      "n_polls": 0,
+      "mean_share_c1": 0.5161,
+      "sd_share_c1": 0.052
+    },
+    "attal__villepin": {
+      "c1": "attal",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5898,
+      "sd_share_c1": 0.052
+    },
+    "attal__lassalle": {
+      "c1": "attal",
+      "c2": "lassalle",
+      "n_polls": 0,
+      "mean_share_c1": 0.5722,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__darmanin": {
+      "c1": "bayrou",
+      "c2": "darmanin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5733,
+      "sd_share_c1": 0.052
+    },
+    "darmanin__retailleau": {
+      "c1": "darmanin",
+      "c2": "retailleau",
+      "n_polls": 0,
+      "mean_share_c1": 0.4986,
+      "sd_share_c1": 0.052
+    },
+    "darmanin__wauquiez": {
+      "c1": "darmanin",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.4988,
+      "sd_share_c1": 0.052
+    },
+    "darmanin__lisnard": {
+      "c1": "darmanin",
+      "c2": "lisnard",
+      "n_polls": 0,
+      "mean_share_c1": 0.499,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__darmanin": {
+      "c1": "bertrand",
+      "c2": "darmanin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5005,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__darmanin": {
+      "c1": "bellamy",
+      "c2": "darmanin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5015,
+      "sd_share_c1": 0.052
+    },
+    "darmanin__le_pen": {
+      "c1": "darmanin",
+      "c2": "le_pen",
+      "n_polls": 0,
+      "mean_share_c1": 0.505,
+      "sd_share_c1": 0.052
+    },
+    "bardella__darmanin": {
+      "c1": "bardella",
+      "c2": "darmanin",
+      "n_polls": 0,
+      "mean_share_c1": 0.495,
+      "sd_share_c1": 0.052
+    },
+    "darmanin__zemmour": {
+      "c1": "darmanin",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5161,
+      "sd_share_c1": 0.052
+    },
+    "darmanin__knafo": {
+      "c1": "darmanin",
+      "c2": "knafo",
+      "n_polls": 0,
+      "mean_share_c1": 0.5161,
+      "sd_share_c1": 0.052
+    },
+    "darmanin__marechal": {
+      "c1": "darmanin",
+      "c2": "marechal",
+      "n_polls": 0,
+      "mean_share_c1": 0.5161,
+      "sd_share_c1": 0.052
+    },
+    "darmanin__dupont_aignan": {
+      "c1": "darmanin",
+      "c2": "dupont_aignan",
+      "n_polls": 0,
+      "mean_share_c1": 0.5161,
+      "sd_share_c1": 0.052
+    },
+    "darmanin__villepin": {
+      "c1": "darmanin",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.6064,
+      "sd_share_c1": 0.052
+    },
+    "darmanin__lassalle": {
+      "c1": "darmanin",
+      "c2": "lassalle",
+      "n_polls": 0,
+      "mean_share_c1": 0.5898,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__retailleau": {
+      "c1": "bayrou",
+      "c2": "retailleau",
+      "n_polls": 0,
+      "mean_share_c1": 0.4977,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__wauquiez": {
+      "c1": "bayrou",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.4979,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__lisnard": {
+      "c1": "bayrou",
+      "c2": "lisnard",
+      "n_polls": 0,
+      "mean_share_c1": 0.498,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__bertrand": {
+      "c1": "bayrou",
+      "c2": "bertrand",
+      "n_polls": 0,
+      "mean_share_c1": 0.4985,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__bellamy": {
+      "c1": "bayrou",
+      "c2": "bellamy",
+      "n_polls": 0,
+      "mean_share_c1": 0.4976,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__le_pen": {
+      "c1": "bayrou",
+      "c2": "le_pen",
+      "n_polls": 0,
+      "mean_share_c1": 0.505,
+      "sd_share_c1": 0.052
+    },
+    "bardella__bayrou": {
+      "c1": "bardella",
+      "c2": "bayrou",
+      "n_polls": 0,
+      "mean_share_c1": 0.495,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__zemmour": {
+      "c1": "bayrou",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5161,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__knafo": {
+      "c1": "bayrou",
+      "c2": "knafo",
+      "n_polls": 0,
+      "mean_share_c1": 0.5161,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__marechal": {
+      "c1": "bayrou",
+      "c2": "marechal",
+      "n_polls": 0,
+      "mean_share_c1": 0.5161,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__dupont_aignan": {
+      "c1": "bayrou",
+      "c2": "dupont_aignan",
+      "n_polls": 0,
+      "mean_share_c1": 0.5161,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__villepin": {
+      "c1": "bayrou",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5879,
+      "sd_share_c1": 0.052
+    },
+    "bayrou__lassalle": {
+      "c1": "bayrou",
+      "c2": "lassalle",
+      "n_polls": 0,
+      "mean_share_c1": 0.5703,
+      "sd_share_c1": 0.052
+    },
+    "retailleau__wauquiez": {
+      "c1": "retailleau",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.5875,
+      "sd_share_c1": 0.052
+    },
+    "lisnard__retailleau": {
+      "c1": "lisnard",
+      "c2": "retailleau",
+      "n_polls": 0,
+      "mean_share_c1": 0.5967,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__retailleau": {
+      "c1": "bertrand",
+      "c2": "retailleau",
+      "n_polls": 0,
+      "mean_share_c1": 0.6042,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__retailleau": {
+      "c1": "bellamy",
+      "c2": "retailleau",
+      "n_polls": 0,
+      "mean_share_c1": 0.589,
+      "sd_share_c1": 0.052
+    },
+    "retailleau__zemmour": {
+      "c1": "retailleau",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5705,
+      "sd_share_c1": 0.052
+    },
+    "knafo__retailleau": {
+      "c1": "knafo",
+      "c2": "retailleau",
+      "n_polls": 0,
+      "mean_share_c1": 0.4295,
+      "sd_share_c1": 0.052
+    },
+    "marechal__retailleau": {
+      "c1": "marechal",
+      "c2": "retailleau",
+      "n_polls": 0,
+      "mean_share_c1": 0.4295,
+      "sd_share_c1": 0.052
+    },
+    "dupont_aignan__retailleau": {
+      "c1": "dupont_aignan",
+      "c2": "retailleau",
+      "n_polls": 0,
+      "mean_share_c1": 0.4295,
+      "sd_share_c1": 0.052
+    },
+    "retailleau__villepin": {
+      "c1": "retailleau",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5599,
+      "sd_share_c1": 0.052
+    },
+    "lassalle__retailleau": {
+      "c1": "lassalle",
+      "c2": "retailleau",
+      "n_polls": 0,
+      "mean_share_c1": 0.4464,
+      "sd_share_c1": 0.052
+    },
+    "lisnard__wauquiez": {
+      "c1": "lisnard",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.5936,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__wauquiez": {
+      "c1": "bertrand",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.6012,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__wauquiez": {
+      "c1": "bellamy",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.586,
+      "sd_share_c1": 0.052
+    },
+    "le_pen__wauquiez": {
+      "c1": "le_pen",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.4407,
+      "sd_share_c1": 0.052
+    },
+    "bardella__wauquiez": {
+      "c1": "bardella",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.4407,
+      "sd_share_c1": 0.052
+    },
+    "wauquiez__zemmour": {
+      "c1": "wauquiez",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5705,
+      "sd_share_c1": 0.052
+    },
+    "knafo__wauquiez": {
+      "c1": "knafo",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.4295,
+      "sd_share_c1": 0.052
+    },
+    "marechal__wauquiez": {
+      "c1": "marechal",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.4295,
+      "sd_share_c1": 0.052
+    },
+    "dupont_aignan__wauquiez": {
+      "c1": "dupont_aignan",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.4295,
+      "sd_share_c1": 0.052
+    },
+    "villepin__wauquiez": {
+      "c1": "villepin",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.4376,
+      "sd_share_c1": 0.052
+    },
+    "lassalle__wauquiez": {
+      "c1": "lassalle",
+      "c2": "wauquiez",
+      "n_polls": 0,
+      "mean_share_c1": 0.4442,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__lisnard": {
+      "c1": "bertrand",
+      "c2": "lisnard",
+      "n_polls": 0,
+      "mean_share_c1": 0.5982,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__lisnard": {
+      "c1": "bellamy",
+      "c2": "lisnard",
+      "n_polls": 0,
+      "mean_share_c1": 0.5829,
+      "sd_share_c1": 0.052
+    },
+    "bardella__lisnard": {
+      "c1": "bardella",
+      "c2": "lisnard",
+      "n_polls": 0,
+      "mean_share_c1": 0.4407,
+      "sd_share_c1": 0.052
+    },
+    "lisnard__zemmour": {
+      "c1": "lisnard",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5705,
+      "sd_share_c1": 0.052
+    },
+    "knafo__lisnard": {
+      "c1": "knafo",
+      "c2": "lisnard",
+      "n_polls": 0,
+      "mean_share_c1": 0.4295,
+      "sd_share_c1": 0.052
+    },
+    "lisnard__marechal": {
+      "c1": "lisnard",
+      "c2": "marechal",
+      "n_polls": 0,
+      "mean_share_c1": 0.5705,
+      "sd_share_c1": 0.052
+    },
+    "dupont_aignan__lisnard": {
+      "c1": "dupont_aignan",
+      "c2": "lisnard",
+      "n_polls": 0,
+      "mean_share_c1": 0.4295,
+      "sd_share_c1": 0.052
+    },
+    "lisnard__villepin": {
+      "c1": "lisnard",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5648,
+      "sd_share_c1": 0.052
+    },
+    "lassalle__lisnard": {
+      "c1": "lassalle",
+      "c2": "lisnard",
+      "n_polls": 0,
+      "mean_share_c1": 0.4419,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__bertrand": {
+      "c1": "bellamy",
+      "c2": "bertrand",
+      "n_polls": 0,
+      "mean_share_c1": 0.5755,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__le_pen": {
+      "c1": "bertrand",
+      "c2": "le_pen",
+      "n_polls": 0,
+      "mean_share_c1": 0.5593,
+      "sd_share_c1": 0.052
+    },
+    "bardella__bertrand": {
+      "c1": "bardella",
+      "c2": "bertrand",
+      "n_polls": 0,
+      "mean_share_c1": 0.4407,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__zemmour": {
+      "c1": "bertrand",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5705,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__knafo": {
+      "c1": "bertrand",
+      "c2": "knafo",
+      "n_polls": 0,
+      "mean_share_c1": 0.5705,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__marechal": {
+      "c1": "bertrand",
+      "c2": "marechal",
+      "n_polls": 0,
+      "mean_share_c1": 0.5705,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__dupont_aignan": {
+      "c1": "bertrand",
+      "c2": "dupont_aignan",
+      "n_polls": 0,
+      "mean_share_c1": 0.5705,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__villepin": {
+      "c1": "bertrand",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5713,
+      "sd_share_c1": 0.052
+    },
+    "bertrand__lassalle": {
+      "c1": "bertrand",
+      "c2": "lassalle",
+      "n_polls": 0,
+      "mean_share_c1": 0.564,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__le_pen": {
+      "c1": "bellamy",
+      "c2": "le_pen",
+      "n_polls": 0,
+      "mean_share_c1": 0.5593,
+      "sd_share_c1": 0.052
+    },
+    "bardella__bellamy": {
+      "c1": "bardella",
+      "c2": "bellamy",
+      "n_polls": 0,
+      "mean_share_c1": 0.4407,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__zemmour": {
+      "c1": "bellamy",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5705,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__knafo": {
+      "c1": "bellamy",
+      "c2": "knafo",
+      "n_polls": 0,
+      "mean_share_c1": 0.5705,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__marechal": {
+      "c1": "bellamy",
+      "c2": "marechal",
+      "n_polls": 0,
+      "mean_share_c1": 0.5705,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__dupont_aignan": {
+      "c1": "bellamy",
+      "c2": "dupont_aignan",
+      "n_polls": 0,
+      "mean_share_c1": 0.5705,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__villepin": {
+      "c1": "bellamy",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5587,
+      "sd_share_c1": 0.052
+    },
+    "bellamy__lassalle": {
+      "c1": "bellamy",
+      "c2": "lassalle",
+      "n_polls": 0,
+      "mean_share_c1": 0.5526,
+      "sd_share_c1": 0.052
+    },
+    "bardella__le_pen": {
+      "c1": "bardella",
+      "c2": "le_pen",
+      "n_polls": 0,
+      "mean_share_c1": 0.6791,
+      "sd_share_c1": 0.052
+    },
+    "le_pen__zemmour": {
+      "c1": "le_pen",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.7105,
+      "sd_share_c1": 0.052
+    },
+    "knafo__le_pen": {
+      "c1": "knafo",
+      "c2": "le_pen",
+      "n_polls": 0,
+      "mean_share_c1": 0.296,
+      "sd_share_c1": 0.052
+    },
+    "le_pen__marechal": {
+      "c1": "le_pen",
+      "c2": "marechal",
+      "n_polls": 0,
+      "mean_share_c1": 0.6973,
+      "sd_share_c1": 0.052
+    },
+    "dupont_aignan__le_pen": {
+      "c1": "dupont_aignan",
+      "c2": "le_pen",
+      "n_polls": 0,
+      "mean_share_c1": 0.3227,
+      "sd_share_c1": 0.052
+    },
+    "le_pen__villepin": {
+      "c1": "le_pen",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.4935,
+      "sd_share_c1": 0.052
+    },
+    "lassalle__le_pen": {
+      "c1": "lassalle",
+      "c2": "le_pen",
+      "n_polls": 0,
+      "mean_share_c1": 0.5065,
+      "sd_share_c1": 0.052
+    },
+    "bardella__zemmour": {
+      "c1": "bardella",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.704,
+      "sd_share_c1": 0.052
+    },
+    "bardella__knafo": {
+      "c1": "bardella",
+      "c2": "knafo",
+      "n_polls": 0,
+      "mean_share_c1": 0.6973,
+      "sd_share_c1": 0.052
+    },
+    "bardella__marechal": {
+      "c1": "bardella",
+      "c2": "marechal",
+      "n_polls": 0,
+      "mean_share_c1": 0.6907,
+      "sd_share_c1": 0.052
+    },
+    "bardella__dupont_aignan": {
+      "c1": "bardella",
+      "c2": "dupont_aignan",
+      "n_polls": 0,
+      "mean_share_c1": 0.6706,
+      "sd_share_c1": 0.052
+    },
+    "bardella__villepin": {
+      "c1": "bardella",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.4935,
+      "sd_share_c1": 0.052
+    },
+    "bardella__lassalle": {
+      "c1": "bardella",
+      "c2": "lassalle",
+      "n_polls": 0,
+      "mean_share_c1": 0.4935,
+      "sd_share_c1": 0.052
+    },
+    "knafo__zemmour": {
+      "c1": "knafo",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5326,
+      "sd_share_c1": 0.052
+    },
+    "marechal__zemmour": {
+      "c1": "marechal",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5435,
+      "sd_share_c1": 0.052
+    },
+    "dupont_aignan__zemmour": {
+      "c1": "dupont_aignan",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5759,
+      "sd_share_c1": 0.052
+    },
+    "villepin__zemmour": {
+      "c1": "villepin",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5175,
+      "sd_share_c1": 0.052
+    },
+    "lassalle__zemmour": {
+      "c1": "lassalle",
+      "c2": "zemmour",
+      "n_polls": 0,
+      "mean_share_c1": 0.5175,
+      "sd_share_c1": 0.052
+    },
+    "knafo__marechal": {
+      "c1": "knafo",
+      "c2": "marechal",
+      "n_polls": 0,
+      "mean_share_c1": 0.5109,
+      "sd_share_c1": 0.052
+    },
+    "dupont_aignan__knafo": {
+      "c1": "dupont_aignan",
+      "c2": "knafo",
+      "n_polls": 0,
+      "mean_share_c1": 0.5651,
+      "sd_share_c1": 0.052
+    },
+    "knafo__villepin": {
+      "c1": "knafo",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.4825,
+      "sd_share_c1": 0.052
+    },
+    "knafo__lassalle": {
+      "c1": "knafo",
+      "c2": "lassalle",
+      "n_polls": 0,
+      "mean_share_c1": 0.4825,
+      "sd_share_c1": 0.052
+    },
+    "dupont_aignan__marechal": {
+      "c1": "dupont_aignan",
+      "c2": "marechal",
+      "n_polls": 0,
+      "mean_share_c1": 0.5543,
+      "sd_share_c1": 0.052
+    },
+    "marechal__villepin": {
+      "c1": "marechal",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.4825,
+      "sd_share_c1": 0.052
+    },
+    "lassalle__marechal": {
+      "c1": "lassalle",
+      "c2": "marechal",
+      "n_polls": 0,
+      "mean_share_c1": 0.5175,
+      "sd_share_c1": 0.052
+    },
+    "dupont_aignan__villepin": {
+      "c1": "dupont_aignan",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.4825,
+      "sd_share_c1": 0.052
+    },
+    "dupont_aignan__lassalle": {
+      "c1": "dupont_aignan",
+      "c2": "lassalle",
+      "n_polls": 0,
+      "mean_share_c1": 0.4825,
+      "sd_share_c1": 0.052
+    },
+    "lassalle__villepin": {
+      "c1": "lassalle",
+      "c2": "villepin",
+      "n_polls": 0,
+      "mean_share_c1": 0.5356,
+      "sd_share_c1": 0.052
+    }
+  }
+}
