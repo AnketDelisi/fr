@@ -5,6 +5,8 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+.pytensor_cache/
+.numba_cache/
 *.egg-info/
 dist/
 build/

@@ -1,4 +1,4 @@
-"""End-to-end forecasting pipeline CLI for France 2027 Presidential & Legislative models."""
+"""End-to-end Phase 2-4 forecasting pipeline CLI for France 2027 Presidential & Legislative models."""
 
 from __future__ import annotations
 
@@ -10,7 +10,8 @@ from pathlib import Path
 from typing import Any
 
 from model.backtest import compute_2022_backtest
-from model.bayesian.legislative import simulate_legislative_577
+from model.bayesian.joint import simulate_joint_coattails
+from model.bayesian.mrp import compute_dynamic_mrp_offsets
 from model.bayesian.presidential import simulate_presidential
 from model.bayesian.state_space import fit_state_space_model
 from model.config import WEB_PUBLIC_DATA_DIR, ModelConfig, load_config
@@ -32,26 +33,32 @@ def run_pipeline(
     output_dir: Path | None = None,
     config: ModelConfig | None = None,
 ) -> dict[str, Any]:
-    """Run full ingestion -> PyMC state-space -> R1/R2 Presidential -> 577-seat Legislative."""
+    """Run full ingestion -> Phase 2 PyMC (Reverse RW + LKJ + Joint R1/R2) -> Phase 3/4 Coupled 577-seat."""
     cfg = config or load_config()
     out_dir = output_dir or WEB_PUBLIC_DATA_DIR
 
     if mode == "full":
-        draws, tune, chains = 600, 600, 2
+        draws, tune, chains = 500, 500, 2
     else:
         draws, tune, chains = 250, 250, 2
 
     logger.info("Loading polls (fetch_online=%s)...", fetch_online)
     polls_df = load_all_polls(fetch_online=fetch_online, save_processed=True, config=cfg)
 
-    pres_polls = polls_df[polls_df["election"] == "presidential_r1"].copy()
+    pres_r1_polls = polls_df[polls_df["election"] == "presidential_r1"].copy()
+    pres_r2_polls = polls_df[polls_df["election"] == "presidential_r2"].copy()
     leg_polls = polls_df[polls_df["election"] == "legislative_r1"].copy()
 
-    logger.info("Fitting PyMC Bayesian state-space model for Presidential R1 (%d polls)...", len(pres_polls))
+    logger.info(
+        "Fitting Phase 2 PyMC model for Presidential R1 (%d polls) + R2 (%d polls)...",
+        len(pres_r1_polls),
+        len(pres_r2_polls),
+    )
     pres_fit = fit_state_space_model(
-        pres_polls,
+        pres_r1_polls,
         election_date=cfg.presidential_r1_date,
-        prior_shares={b.id: b.prior_2027_pres for b in cfg.blocs},
+        election_type="presidential_r1",
+        r2_polls_df=pres_r2_polls,
         config=cfg,
         draws=draws,
         tune=tune,
@@ -59,11 +66,12 @@ def run_pipeline(
         random_seed=202704,
     )
 
-    logger.info("Fitting PyMC Bayesian state-space model for Legislative R1 (%d polls)...", len(leg_polls))
+    logger.info("Fitting Phase 2 PyMC model for Legislative R1 (%d polls)...", len(leg_polls))
     leg_fit = fit_state_space_model(
         leg_polls,
         election_date=cfg.legislative_r1_date,
-        prior_shares={b.id: b.prior_2027_leg for b in cfg.blocs},
+        election_type="legislative_r1",
+        r2_polls_df=None,
         config=cfg,
         draws=draws,
         tune=tune,
@@ -71,16 +79,36 @@ def run_pipeline(
         random_seed=202706,
     )
 
-    logger.info("Simulating Presidential R1 & R2 matchups...")
-    pres_sim = simulate_presidential(pres_fit["election_day_draws"], config=cfg)
+    logger.info("Simulating Presidential R1 & R2 with jointly estimated transfer posterior...")
+    pres_sim = simulate_presidential(
+        pres_fit["election_day_draws"],
+        r2_posterior_params=pres_fit["r2_posterior_params"],
+        config=cfg,
+    )
 
-    logger.info("Simulating 577 Legislative constituencies...")
+    logger.info("Loading 577 constituencies & Dynamic MRP adjustments...")
     const_data = load_577_constituencies(fetch_online=fetch_online)
-    leg_sim = simulate_legislative_577(
-        leg_fit["election_day_draws"],
+    mrp_info = compute_dynamic_mrp_offsets(config=cfg, constituency_data=const_data)
+
+    logger.info("Simulating Joint Presidential -> Legislative Coattails across 577 constituencies...")
+    joint_res = simulate_joint_coattails(
+        pres_winner_draws=pres_sim["winner_draws"],
+        leg_r1_draws=leg_fit["election_day_draws"],
         config=cfg,
         constituency_data=const_data,
+        mrp_alr_offsets=mrp_info["alr_offsets"] if mrp_info["mrp_active"] else None,
     )
+
+    leg_sim = dict(joint_res["coupled_legislative"])
+    leg_sim.pop("seat_counts_draws", None)
+    leg_sim.pop("desist_rates_draws", None)
+
+    mrp_meta = {
+        "mrp_active": mrp_info["mrp_active"],
+        "blend_weight": mrp_info["blend_weight"],
+        "n_crosstab_rows": mrp_info["n_crosstab_rows"],
+        "subgroups_used": mrp_info.get("subgroups_used", []),
+    }
 
     backtest = compute_2022_backtest(cfg)
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -101,9 +129,18 @@ def run_pipeline(
         "generated_at": generated_at,
         "election_r1_date": cfg.presidential_r1_date,
         "election_r2_date": cfg.presidential_r2_date,
-        "n_polls": len(pres_polls),
+        "n_polls": len(pres_r1_polls),
+        "n_r2_polls": len(pres_r2_polls),
         "latest_latent": pres_fit["latest_latent"],
         "trajectory": pres_fit["trajectory"],
+        "fundamentals": {
+            "shares": pres_fit["fundamentals"]["shares"],
+            "breakdown": pres_fit["fundamentals"]["breakdown"],
+        },
+        "cross_bloc_correlations": pres_fit["cross_bloc_correlations"],
+        "scenario_effects": pres_fit["scenario_effects"],
+        "mode_effects": pres_fit["mode_effects"],
+        "transfer_summary": pres_sim["transfer_summary"],
         "r1_summary": pres_sim["r1_summary"],
         "r2_matchups": pres_sim["r2_matchups"],
         "diagnostics": pres_fit["diagnostics"],
@@ -116,8 +153,24 @@ def run_pipeline(
         "n_polls": len(leg_polls),
         "latest_latent": leg_fit["latest_latent"],
         "trajectory": leg_fit["trajectory"],
+        "fundamentals": {
+            "shares": leg_fit["fundamentals"]["shares"],
+            "breakdown": leg_fit["fundamentals"]["breakdown"],
+        },
+        "cohabitation_probabilities": joint_res["cohabitation_probabilities"],
+        "conditional_by_president": joint_res["conditional_by_president"],
+        "mean_coattail_alr": joint_res["mean_coattail_alr"],
+        "mrp_status": mrp_meta,
         "diagnostics": leg_fit["diagnostics"],
         **leg_sim,
+    }
+
+    joint_payload = {
+        "generated_at": generated_at,
+        "cohabitation_probabilities": joint_res["cohabitation_probabilities"],
+        "conditional_by_president": joint_res["conditional_by_president"],
+        "mean_coattail_alr": joint_res["mean_coattail_alr"],
+        "mrp_status": mrp_meta,
     }
 
     house_effects_payload = {
@@ -125,17 +178,36 @@ def run_pipeline(
         "presidential": {
             "house_effects": pres_fit["house_effects"],
             "pollster_tau": pres_fit["pollster_tau"],
+            "scenario_effects": pres_fit["scenario_effects"],
+            "mode_effects": pres_fit["mode_effects"],
         },
         "legislative": {
             "house_effects": leg_fit["house_effects"],
             "pollster_tau": leg_fit["pollster_tau"],
+            "mode_effects": leg_fit["mode_effects"],
         },
         "backtest_2022": backtest,
     }
 
+    r2_records = [
+        {
+            "poll_id": row["poll_id"],
+            "pollster": row["pollster"],
+            "fieldwork_end": row["fieldwork_end"],
+            "mid_date": row["mid_date"],
+            "sample_size": int(row["sample_size"]),
+            "bloc_a": row["bloc_a"],
+            "bloc_b": row["bloc_b"],
+            "share_a": float(row["share_a"]),
+            "share_b": float(row["share_b"]),
+        }
+        for _, row in pres_r2_polls.iterrows()
+    ]
+
     polls_payload = {
         "generated_at": generated_at,
         "presidential_r1": pres_fit["adjusted_polls"],
+        "presidential_r2": r2_records,
         "legislative_r1": leg_fit["adjusted_polls"],
     }
 
@@ -146,6 +218,7 @@ def run_pipeline(
     summary_payload = {
         "generated_at": generated_at,
         "mode": mode,
+        "model_version": "v2",
         "cycle": cfg.cycle,
         "presidential_r1_date": cfg.presidential_r1_date,
         "legislative_r1_date": cfg.legislative_r1_date,
@@ -168,7 +241,9 @@ def run_pipeline(
                 "prob_289": top_leg_bloc["prob_abs_majority"],
             },
             "prob_hung_parliament": hung_coalition["prob_289"],
-            "total_polls_used": len(pres_polls) + len(leg_polls),
+            "cohabitation_probabilities": joint_res["cohabitation_probabilities"],
+            "mrp_active": mrp_meta["mrp_active"],
+            "total_polls_used": len(pres_r1_polls) + len(pres_r2_polls) + len(leg_polls),
         },
         "diagnostics": {
             "presidential": pres_fit["diagnostics"],
@@ -179,10 +254,11 @@ def run_pipeline(
     _write_json(out_dir / "summary.json", summary_payload)
     _write_json(out_dir / "presidential.json", presidential_payload)
     _write_json(out_dir / "legislative.json", legislative_payload)
+    _write_json(out_dir / "joint.json", joint_payload)
     _write_json(out_dir / "house_effects.json", house_effects_payload)
     _write_json(out_dir / "polls.json", polls_payload)
 
-    logger.info("Exported all forecast JSON artifacts to %s", out_dir)
+    logger.info("Exported all v2 forecast JSON artifacts to %s", out_dir)
     return summary_payload
 
 

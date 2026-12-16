@@ -244,7 +244,7 @@ export const App: React.FC = () => {
           />
         )}
         {tab === 'methodology' && (
-          <MethodologyView summary={summary} houseData={houseEffects} />
+          <MethodologyView summary={summary} houseData={houseEffects} legislative={legislative} />
         )}
       </main>
     </div>

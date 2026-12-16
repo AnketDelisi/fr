@@ -1,6 +1,7 @@
 {
-  "generated_at": "2026-12-16T20:20:21Z",
-  "mode": "fast",
+  "generated_at": "2026-12-16T20:41:13Z",
+  "mode": "full",
+  "model_version": "v2",
   "cycle": 2027,
   "presidential_r1_date": "2027-04-11",
   "legislative_r1_date": "2027-06-13",
@@ -75,41 +76,47 @@
       "bloc": "CEN",
       "name": "Bloc central",
       "color": "#f59e0b",
-      "prob_win": 0.696,
-      "r1_median": 0.195
+      "prob_win": 0.69,
+      "r1_median": 0.1998
     },
     "legislative_largest_bloc": {
       "bloc": "RN",
       "name": "Rassemblement National",
       "color": "#0d378a",
-      "median_seats": 220,
-      "q05": 162,
-      "q95": 279,
-      "prob_289": 0.032
+      "median_seats": 204,
+      "q05": 149,
+      "q95": 285,
+      "prob_289": 0.044
     },
-    "prob_hung_parliament": 0.946,
-    "total_polls_used": 66
+    "prob_hung_parliament": 0.878,
+    "cohabitation_probabilities": {
+      "aligned_majority": 0.145,
+      "minority_government": 0.498,
+      "cohabitation": 0.357
+    },
+    "mrp_active": true,
+    "total_polls_used": 86
   },
   "diagnostics": {
     "presidential": {
-      "status": "warn",
-      "max_rhat": 1.0406,
-      "min_ess_bulk": 35.5,
-      "min_ess_tail": 23.1,
+      "status": "pass",
+      "max_rhat": 1.015,
+      "min_ess_bulk": 146.9,
+      "min_ess_tail": 321.1,
       "divergences": 0,
       "chains": 2,
-      "draws_per_chain": 250,
-      "total_draws": 500
+      "draws_per_chain": 500,
+      "total_draws": 1000
     },
     "legislative": {
       "status": "pass",
-      "max_rhat": 1.0338,
-      "min_ess_bulk": 105.9,
-      "min_ess_tail": 131.7,
+      "max_rhat": 1.01,
+      "min_ess_bulk": 169.5,
+      "min_ess_tail": 243.1,
       "divergences": 0,
       "chains": 2,
-      "draws_per_chain": 250,
-      "total_draws": 500
+      "draws_per_chain": 500,
+      "total_draws": 1000
     }
   }
 }

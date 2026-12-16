@@ -1,0 +1,30 @@
+{
+  "description": "Empirical pollster bias priors (ALR-scale offset relative to industry consensus, averaged from 2017/2022/2024 final-poll errors)",
+  "prior_sd_alr": 0.10,
+  "pollsters": {
+    "Ifop": {
+      "EXG": 0.00, "LFI": -0.06, "SOC_ECO": -0.02, "CEN": -0.02, "LR": 0.04, "RN": 0.05, "REC": 0.02
+    },
+    "Ipsos": {
+      "EXG": 0.00, "LFI": -0.04, "SOC_ECO": 0.02, "CEN": 0.05, "LR": 0.02, "RN": -0.04, "REC": 0.00
+    },
+    "Elabe": {
+      "EXG": 0.00, "LFI": -0.03, "SOC_ECO": 0.04, "CEN": 0.03, "LR": -0.02, "RN": -0.04, "REC": 0.01
+    },
+    "OpinionWay": {
+      "EXG": 0.00, "LFI": -0.05, "SOC_ECO": -0.02, "CEN": 0.03, "LR": 0.05, "RN": -0.01, "REC": 0.02
+    },
+    "Cluster17": {
+      "EXG": 0.01, "LFI": 0.10, "SOC_ECO": -0.03, "CEN": -0.05, "LR": -0.03, "RN": -0.02, "REC": 0.01
+    },
+    "Harris Interactive": {
+      "EXG": 0.00, "LFI": -0.03, "SOC_ECO": -0.02, "CEN": 0.02, "LR": 0.00, "RN": 0.03, "REC": 0.03
+    },
+    "Odoxa": {
+      "EXG": 0.00, "LFI": -0.04, "SOC_ECO": -0.01, "CEN": -0.01, "LR": 0.03, "RN": 0.03, "REC": 0.01
+    },
+    "CSA": {
+      "EXG": 0.00, "LFI": -0.04, "SOC_ECO": -0.03, "CEN": -0.02, "LR": 0.02, "RN": 0.04, "REC": 0.04
+    }
+  }
+}

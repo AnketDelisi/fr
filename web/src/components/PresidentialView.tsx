@@ -8,14 +8,23 @@ interface PresidentialViewProps {
   blocs: BlocMeta[];
 }
 
+const SCENARIO_LABELS: Record<string, string> = {
+  philippe_lepen: 'Philippe (CEN) vs Le Pen (RN)',
+  attal_bardella: 'Attal (CEN) vs Bardella (RN)',
+  philippe_bardella: 'Philippe (CEN) vs Bardella (RN)',
+  united_left_lepen: 'United Left vs Le Pen (RN)',
+  baseline: 'Baseline Lineup',
+};
+
 export const PresidentialView: React.FC<PresidentialViewProps> = ({ data, polls, blocs }) => {
   const blocMap = Object.fromEntries(blocs.map((b) => [b.id, b]));
   const sortedR1 = [...data.r1_summary].sort((a, b) => b.prob_win - a.prob_win || b.median - a.median);
+  const majorBlocs = ['LFI', 'SOC_ECO', 'CEN', 'LR', 'RN', 'REC'];
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <PollingChart
-        title="2027 Presidential Round 1 — Bayesian Latent Support"
+        title="2027 Presidential Round 1 — Reverse Random Walk & Polling Nowcast"
         trajectory={data.trajectory}
         polls={polls}
         blocs={blocs}
@@ -26,7 +35,7 @@ export const PresidentialView: React.FC<PresidentialViewProps> = ({ data, polls,
         <div className="card">
           <h3 style={{ margin: '0 0 4px', fontSize: 19 }}>Round 1 Forecast &amp; Élysée Odds</h3>
           <p style={{ margin: '0 0 14px', fontSize: 13, color: 'var(--text-subtle)' }}>
-            Projected Round 1 vote share (90% CrI), probability of reaching Round 2, and winning Round 2.
+            Election Day R1 projection (fundamentals-anchored reverse RW) and jointly estimated Round 2 win odds.
           </p>
           <div style={{ overflowX: 'auto' }}>
             <table>
@@ -70,9 +79,15 @@ export const PresidentialView: React.FC<PresidentialViewProps> = ({ data, polls,
 
         {/* Round 2 Pairwise Matchups */}
         <div className="card">
-          <h3 style={{ margin: '0 0 4px', fontSize: 19 }}>Key Round 2 Pairwise Matchups</h3>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+            <h3 style={{ margin: 0, fontSize: 19 }}>Jointly Estimated Round 2 Matchups</h3>
+            {data.transfer_summary?.jointly_estimated && (
+              <span className="badge badge-pass">R1+R2 Joint Fit ({data.n_r2_polls ?? 0} R2 polls)</span>
+            )}
+          </div>
           <p style={{ margin: '0 0 14px', fontSize: 13, color: 'var(--text-subtle)' }}>
-            Simulated using bloc-to-bloc vote transfers (<em>report de voix</em>) &amp; Front Républicain uncertainty.
+            Posterior <em>report de voix</em> calibrated directly on Round 2 polls (Front Républicain lift{' '}
+            <strong className="mono">{data.transfer_summary?.fr_strength_mean.toFixed(3)}</strong>).
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {data.r2_matchups.slice(0, 6).map((m) => {
@@ -107,7 +122,6 @@ export const PresidentialView: React.FC<PresidentialViewProps> = ({ data, polls,
                     </span>
                   </div>
 
-                  {/* Diverging stacked bar */}
                   <div
                     style={{
                       display: 'flex',
@@ -117,18 +131,8 @@ export const PresidentialView: React.FC<PresidentialViewProps> = ({ data, polls,
                       background: '#e2e8f0',
                     }}
                   >
-                    <div
-                      style={{
-                        width: `${m.a_share_median * 100}%`,
-                        background: a?.color ?? '#334155',
-                      }}
-                    />
-                    <div
-                      style={{
-                        width: `${(1 - m.a_share_median) * 100}%`,
-                        background: b?.color ?? '#94a3b8',
-                      }}
-                    />
+                    <div style={{ width: `${m.a_share_median * 100}%`, background: a?.color ?? '#334155' }} />
+                    <div style={{ width: `${(1 - m.a_share_median) * 100}%`, background: b?.color ?? '#94a3b8' }} />
                   </div>
 
                   <div
@@ -153,6 +157,100 @@ export const PresidentialView: React.FC<PresidentialViewProps> = ({ data, polls,
             })}
           </div>
         </div>
+      </div>
+
+      {/* Phase 2: Fundamentals Decomposition & Candidate Scenario Effects */}
+      <div className="grid-2">
+        {data.fundamentals && (
+          <div className="card">
+            <h3 style={{ margin: '0 0 4px', fontSize: 19 }}>Fundamentals vs Polling Nowcast</h3>
+            <p style={{ margin: '0 0 14px', fontSize: 13, color: 'var(--text-subtle)' }}>
+              Macro fundamentals anchor Election Day via the reverse random walk (approval gap{' '}
+              <span className="mono">{data.fundamentals.breakdown.approval_gap_pp} pp</span>, GDP gap{' '}
+              <span className="mono">{data.fundamentals.breakdown.gdp_gap_pp} pp</span>, two-term penalty{' '}
+              <span className="mono">{data.fundamentals.breakdown.two_term_fatigue_alr}</span>).
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Bloc</th>
+                  <th>Fundamentals Prior</th>
+                  <th>Current Nowcast</th>
+                  <th>Election Day</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sortedR1.slice(0, 6).map((r) => {
+                  const fShare = data.fundamentals?.shares[r.bloc] ?? 0;
+                  const nowShare = data.latest_latent.blocs[r.bloc]?.median ?? r.median;
+                  return (
+                    <tr key={r.bloc}>
+                      <td style={{ fontWeight: 600 }}>
+                        <span className="dot" style={{ background: r.color, marginRight: 8 }} />
+                        {r.short_name}
+                      </td>
+                      <td className="mono">{(fShare * 100).toFixed(1)}%</td>
+                      <td className="mono">{(nowShare * 100).toFixed(1)}%</td>
+                      <td className="mono" style={{ fontWeight: 700 }}>{(r.median * 100).toFixed(1)}%</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {data.scenario_effects && data.scenario_effects.length > 0 && (
+          <div className="card">
+            <h3 style={{ margin: '0 0 4px', fontSize: 19 }}>Candidate Scenario &amp; Covariance Effects</h3>
+            <p style={{ margin: '0 0 14px', fontSize: 13, color: 'var(--text-subtle)' }}>
+              Hierarchical candidate-within-bloc shifts (pp) relative to consensus, plus top LKJ cross-bloc correlations.
+            </p>
+            <div style={{ overflowX: 'auto' }}>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Lineup Scenario</th>
+                    {majorBlocs.map((b) => (
+                      <th key={b}>{blocMap[b]?.short_name ?? b}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.scenario_effects.map((s) => (
+                    <tr key={s.scenario}>
+                      <td style={{ fontWeight: 600, fontSize: 12.5 }}>
+                        {SCENARIO_LABELS[s.scenario] ?? s.scenario} ({s.n_polls})
+                      </td>
+                      {majorBlocs.map((b) => {
+                        const val = s.effects_pp[b] ?? 0;
+                        const color = val > 0.25 ? '#1d4ed8' : val < -0.25 ? '#dc2626' : '#64748b';
+                        return (
+                          <td key={b} className="mono" style={{ color, fontWeight: Math.abs(val) > 0.25 ? 700 : 400 }}>
+                            {val >= 0 ? '+' : ''}
+                            {val.toFixed(1)}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {data.cross_bloc_correlations && data.cross_bloc_correlations.length > 0 && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 12 }}>
+                {data.cross_bloc_correlations.slice(0, 5).map((c) => (
+                  <span key={`${c.bloc_a}-${c.bloc_b}`} className="badge mono">
+                    {blocMap[c.bloc_a]?.short_name ?? c.bloc_a} ↔ {blocMap[c.bloc_b]?.short_name ?? c.bloc_b}:{' '}
+                    {c.corr >= 0 ? '+' : ''}
+                    {c.corr.toFixed(2)}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

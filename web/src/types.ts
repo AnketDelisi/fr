@@ -17,6 +17,7 @@ export interface QuantileBand {
 
 export interface TrajectoryPoint {
   date: string;
+  is_forecast?: boolean;
   blocs: Record<string, QuantileBand>;
 }
 
@@ -31,9 +32,16 @@ export interface Diagnostics {
   total_draws: number;
 }
 
+export interface CohabitationProbs {
+  aligned_majority: number;
+  minority_government: number;
+  cohabitation: number;
+}
+
 export interface SummaryData {
   generated_at: string;
   mode: string;
+  model_version?: string;
   cycle: number;
   presidential_r1_date: string;
   legislative_r1_date: string;
@@ -56,6 +64,8 @@ export interface SummaryData {
       prob_289: number;
     };
     prob_hung_parliament: number;
+    cohabitation_probabilities?: CohabitationProbs;
+    mrp_active?: boolean;
     total_polls_used: number;
   };
   diagnostics: {
@@ -86,13 +96,45 @@ export interface PresidentialR2Matchup {
   a_share_q95: number;
 }
 
+export interface ScenarioEffect {
+  scenario: string;
+  n_polls: number;
+  effects_pp: Record<string, number>;
+}
+
+export interface ModeEffect {
+  mode: string;
+  n_polls: number;
+  effects_pp: Record<string, number>;
+}
+
+export interface CrossBlocCorrelation {
+  bloc_a: string;
+  bloc_b: string;
+  corr: number;
+}
+
 export interface PresidentialData {
   generated_at: string;
   election_r1_date: string;
   election_r2_date: string;
   n_polls: number;
+  n_r2_polls?: number;
   latest_latent: TrajectoryPoint;
   trajectory: TrajectoryPoint[];
+  fundamentals?: {
+    shares: Record<string, number>;
+    breakdown: Record<string, number>;
+  };
+  cross_bloc_correlations?: CrossBlocCorrelation[];
+  scenario_effects?: ScenarioEffect[];
+  mode_effects?: ModeEffect[];
+  transfer_summary?: {
+    jointly_estimated: boolean;
+    fr_strength_mean: number;
+    r2_temp_mean: number;
+    r2_rn_shift_mean: number;
+  };
   r1_summary: PresidentialR1Summary[];
   r2_matchups: PresidentialR2Matchup[];
   diagnostics: Diagnostics;
@@ -123,6 +165,23 @@ export interface CoalitionSummary {
   prob_289: number;
 }
 
+export interface ConditionalPresidentScenario {
+  president_bloc: string;
+  president_name: string;
+  color: string;
+  win_prob: number;
+  prob_aligned_majority: number;
+  prob_cohabitation: number;
+  seats: {
+    bloc: string;
+    short_name: string;
+    color: string;
+    median: number;
+    q05: number;
+    q95: number;
+  }[];
+}
+
 export interface HistogramBin {
   seats: number;
   range?: string;
@@ -148,6 +207,15 @@ export interface LegislativeData {
   diagnostics: Diagnostics;
   total_seats: number;
   majority_threshold: number;
+  cohabitation_probabilities?: CohabitationProbs;
+  conditional_by_president?: ConditionalPresidentScenario[];
+  mean_coattail_alr?: number;
+  mrp_status?: {
+    mrp_active: boolean;
+    blend_weight: number;
+    n_crosstab_rows: number;
+    subgroups_used: string[];
+  };
   seat_summary: SeatSummary[];
   coalitions: CoalitionSummary[];
   histograms: Record<string, HistogramBin[]>;
@@ -156,6 +224,8 @@ export interface LegislativeData {
     avg_duels: number;
     avg_triangulaires: number;
     avg_quadrangulaires: number;
+    mean_turnout_r1?: number;
+    mean_desistement_rate?: number;
   };
   departements: DepartementForecast[];
 }
@@ -201,6 +271,8 @@ export interface PollRecord {
   fieldwork_end: string;
   mid_date: string;
   sample_size: number;
+  mode?: string;
+  scenario?: string;
   source: string;
   raw: Record<string, number>;
   adjusted: Record<string, number>;

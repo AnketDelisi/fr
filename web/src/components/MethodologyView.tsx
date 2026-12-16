@@ -1,12 +1,13 @@
 import React from 'react';
-import { HouseEffectsData, SummaryData } from '../types';
+import { HouseEffectsData, LegislativeData, SummaryData } from '../types';
 
 interface MethodologyViewProps {
   summary: SummaryData;
   houseData: HouseEffectsData;
+  legislative?: LegislativeData;
 }
 
-export const MethodologyView: React.FC<MethodologyViewProps> = ({ summary, houseData }) => {
+export const MethodologyView: React.FC<MethodologyViewProps> = ({ summary, houseData, legislative }) => {
   const presDiag = summary.diagnostics.presidential;
   const legDiag = summary.diagnostics.legislative;
 
@@ -14,31 +15,36 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({ summary, house
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <div className="grid-2">
         <div className="card">
-          <h3 style={{ margin: '0 0 8px', fontSize: 19 }}>Bayesian State-Space Model (PyMC)</h3>
+          <h3 style={{ margin: '0 0 8px', fontSize: 19 }}>
+            Bayesian Architecture ({summary.model_version ?? 'v2'})
+          </h3>
           <p style={{ margin: '0 0 10px', fontSize: 14, color: 'var(--text-muted)' }}>
-            Public opinion across France&apos;s 8 canonical political blocs is modeled on a weekly grid using a
-            non-centered Gaussian random walk in Additive Log-Ratio (ALR) coordinates anchored to the reference bloc,
-            ensuring latent vote shares always remain strictly on the simplex (summing to 100%).
+            Public opinion across France&apos;s 8 canonical blocs evolves on a bi-weekly Additive Log-Ratio (ALR)
+            simplex grid anchored to Election Day fundamentals via a correlated reverse random walk.
           </p>
           <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13.5, color: 'var(--text-muted)', display: 'flex', flexDirection: 'column', gap: 6 }}>
             <li>
-              <strong>Zero-Sum House Effects:</strong> Each pollster receives a latent bias vector constrained by{' '}
-              <code>ZeroSumNormal</code> so industry-wide bias averages to zero while isolating systematic leans.
+              <strong>Fundamentals + Reverse Random Walk:</strong> Election Day latent vote share is anchored by
+              French macro indicators (inflation, unemployment, GDP growth, executive approval, and two-term fatigue).
             </li>
             <li>
-              <strong>Overdispersion &amp; Robust Likelihood:</strong> Observation error combines binomial sampling variance{' '}
-              <code>p(1-p)/n</code> with pollster-specific non-sampling variance <code>τ²</code> inside a{' '}
-              <code>StudentT(ν=7)</code> likelihood to resist outlier polls.
+              <strong>Correlated LKJ Simplex Dynamics:</strong> An <code>LKJCholeskyCov</code> prior learns cross-bloc
+              co-movements (e.g. RN ↔ LR/REC and LFI ↔ PS-Écolos), paired with multivariate Student-t (ν=5) polling error.
             </li>
             <li>
-              <strong>Presidential R2 Transfers:</strong> Top-2 finalists from each posterior draw face an uncertainty-aware{' '}
-              <em>report de voix</em> matrix incorporating ideological distance, abstention, and{' '}
-              <em>Front Républicain</em> anti-RN/REC transfer rates.
+              <strong>Hierarchical Bias Decomposition:</strong> Separates pollster house effects (partially pooled with
+              2017/2022/2024 historical errors), candidate-within-bloc scenario effects, methodology/mode shifts, and{' '}
+              <code>tau_pollster</code> overdispersion.
             </li>
             <li>
-              <strong>577-Seat Legislative Simulator:</strong> Applies national posterior swings, département shocks,
-              constituency variance, the <strong>12.5% inscrits</strong> qualification threshold, and probabilistic{' '}
-              <em>désistements</em> in triangulaires.
+              <strong>Joint R1 + R2 Likelihood:</strong> Presidential Round 2 head-to-head matchup polls are fitted
+              simultaneously with Round 1 polls to estimate <em>report de voix</em> transfers from data.
+            </li>
+            <li>
+              <strong>Coupled 577-Seat Simulation:</strong> Endogenous constituency turnout drives the 12.5%{' '}
+              <em>inscrits</em> rule, paired with correlated coalition-pact <em>désistements</em>, ecological-inference R2
+              transfers, Presidential coattails, and optional INSEE Dynamic MRP (
+              <strong>{legislative?.mrp_status?.mrp_active ? 'Active' : 'Inactive'}</strong>).
             </li>
           </ul>
         </div>
@@ -62,7 +68,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({ summary, house
             </thead>
             <tbody>
               {[
-                { label: 'Presidential R1', d: presDiag },
+                { label: 'Presidential R1+R2', d: presDiag },
                 { label: 'Legislative R1', d: legDiag },
               ].map((row) => (
                 <tr key={row.label}>
@@ -95,7 +101,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({ summary, house
               Final-week 2022 polls vs official Ministère de l&apos;Intérieur Round 1 results:{' '}
               <strong className="mono">RMSE {houseData.backtest_2022.rmse_pp} pp</strong> ·{' '}
               <strong className="mono">MAE {houseData.backtest_2022.mae_pp} pp</strong>. This historical variance
-              calibrates our national systematic error term.
+              calibrates our multivariate Student-t national error scale.
             </div>
           </div>
         </div>

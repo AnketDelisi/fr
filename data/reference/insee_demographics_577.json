@@ -1,0 +1,4621 @@
+{
+  "total_constituencies": 577,
+  "constituencies": [
+    {
+      "id": "01-01",
+      "dept_code": "01",
+      "urban_index": 0.1959,
+      "higher_ed": 0.3678,
+      "age_60plus": 0.277,
+      "income_norm": 0.3427
+    },
+    {
+      "id": "01-02",
+      "dept_code": "01",
+      "urban_index": 0.2655,
+      "higher_ed": 0.3206,
+      "age_60plus": 0.2714,
+      "income_norm": 0.416
+    },
+    {
+      "id": "01-03",
+      "dept_code": "01",
+      "urban_index": 0.3465,
+      "higher_ed": 0.4282,
+      "age_60plus": 0.2451,
+      "income_norm": 0.4432
+    },
+    {
+      "id": "01-04",
+      "dept_code": "01",
+      "urban_index": 0.2781,
+      "higher_ed": 0.4569,
+      "age_60plus": 0.2658,
+      "income_norm": 0.6594
+    },
+    {
+      "id": "01-05",
+      "dept_code": "01",
+      "urban_index": 0.3807,
+      "higher_ed": 0.3839,
+      "age_60plus": 0.2534,
+      "income_norm": 0.4065
+    },
+    {
+      "id": "02-01",
+      "dept_code": "02",
+      "urban_index": 0.1145,
+      "higher_ed": 0.3926,
+      "age_60plus": 0.236,
+      "income_norm": 0.494
+    },
+    {
+      "id": "02-02",
+      "dept_code": "02",
+      "urban_index": 0.1,
+      "higher_ed": 0.2822,
+      "age_60plus": 0.2739,
+      "income_norm": 0.4077
+    },
+    {
+      "id": "02-03",
+      "dept_code": "02",
+      "urban_index": 0.2228,
+      "higher_ed": 0.4383,
+      "age_60plus": 0.2849,
+      "income_norm": 0.336
+    },
+    {
+      "id": "02-04",
+      "dept_code": "02",
+      "urban_index": 0.2403,
+      "higher_ed": 0.3904,
+      "age_60plus": 0.2398,
+      "income_norm": 0.3999
+    },
+    {
+      "id": "02-05",
+      "dept_code": "02",
+      "urban_index": 0.2515,
+      "higher_ed": 0.4093,
+      "age_60plus": 0.2656,
+      "income_norm": 0.4457
+    },
+    {
+      "id": "03-01",
+      "dept_code": "03",
+      "urban_index": 0.2192,
+      "higher_ed": 0.3866,
+      "age_60plus": 0.2614,
+      "income_norm": 0.4532
+    },
+    {
+      "id": "03-02",
+      "dept_code": "03",
+      "urban_index": 0.2907,
+      "higher_ed": 0.5253,
+      "age_60plus": 0.3189,
+      "income_norm": 0.528
+    },
+    {
+      "id": "03-03",
+      "dept_code": "03",
+      "urban_index": 0.3686,
+      "higher_ed": 0.53,
+      "age_60plus": 0.2784,
+      "income_norm": 0.4901
+    },
+    {
+      "id": "04-01",
+      "dept_code": "04",
+      "urban_index": 0.1332,
+      "higher_ed": 0.3649,
+      "age_60plus": 0.2399,
+      "income_norm": 0.476
+    },
+    {
+      "id": "04-02",
+      "dept_code": "04",
+      "urban_index": 0.1339,
+      "higher_ed": 0.3236,
+      "age_60plus": 0.2688,
+      "income_norm": 0.3792
+    },
+    {
+      "id": "05-01",
+      "dept_code": "05",
+      "urban_index": 0.4064,
+      "higher_ed": 0.4763,
+      "age_60plus": 0.2645,
+      "income_norm": 0.3708
+    },
+    {
+      "id": "05-02",
+      "dept_code": "05",
+      "urban_index": 0.3934,
+      "higher_ed": 0.4544,
+      "age_60plus": 0.2601,
+      "income_norm": 0.4192
+    },
+    {
+      "id": "06-01",
+      "dept_code": "06",
+      "urban_index": 0.2933,
+      "higher_ed": 0.4192,
+      "age_60plus": 0.2757,
+      "income_norm": 0.4373
+    },
+    {
+      "id": "06-02",
+      "dept_code": "06",
+      "urban_index": 0.3675,
+      "higher_ed": 0.5333,
+      "age_60plus": 0.2903,
+      "income_norm": 0.609
+    },
+    {
+      "id": "06-03",
+      "dept_code": "06",
+      "urban_index": 0.3415,
+      "higher_ed": 0.4961,
+      "age_60plus": 0.2795,
+      "income_norm": 0.6114
+    },
+    {
+      "id": "06-04",
+      "dept_code": "06",
+      "urban_index": 0.2112,
+      "higher_ed": 0.2745,
+      "age_60plus": 0.2187,
+      "income_norm": 0.4251
+    },
+    {
+      "id": "06-05",
+      "dept_code": "06",
+      "urban_index": 0.2386,
+      "higher_ed": 0.3651,
+      "age_60plus": 0.2731,
+      "income_norm": 0.598
+    },
+    {
+      "id": "06-06",
+      "dept_code": "06",
+      "urban_index": 0.3832,
+      "higher_ed": 0.4041,
+      "age_60plus": 0.2274,
+      "income_norm": 0.4793
+    },
+    {
+      "id": "06-07",
+      "dept_code": "06",
+      "urban_index": 0.3624,
+      "higher_ed": 0.4294,
+      "age_60plus": 0.2765,
+      "income_norm": 0.5258
+    },
+    {
+      "id": "06-08",
+      "dept_code": "06",
+      "urban_index": 0.1468,
+      "higher_ed": 0.3919,
+      "age_60plus": 0.2852,
+      "income_norm": 0.57
+    },
+    {
+      "id": "06-09",
+      "dept_code": "06",
+      "urban_index": 0.1336,
+      "higher_ed": 0.3779,
+      "age_60plus": 0.3035,
+      "income_norm": 0.4213
+    },
+    {
+      "id": "07-01",
+      "dept_code": "07",
+      "urban_index": 0.3591,
+      "higher_ed": 0.4339,
+      "age_60plus": 0.229,
+      "income_norm": 0.4082
+    },
+    {
+      "id": "07-02",
+      "dept_code": "07",
+      "urban_index": 0.2587,
+      "higher_ed": 0.3875,
+      "age_60plus": 0.2602,
+      "income_norm": 0.4766
+    },
+    {
+      "id": "07-03",
+      "dept_code": "07",
+      "urban_index": 0.1837,
+      "higher_ed": 0.4174,
+      "age_60plus": 0.2495,
+      "income_norm": 0.5775
+    },
+    {
+      "id": "08-01",
+      "dept_code": "08",
+      "urban_index": 0.2379,
+      "higher_ed": 0.3624,
+      "age_60plus": 0.2035,
+      "income_norm": 0.3405
+    },
+    {
+      "id": "08-02",
+      "dept_code": "08",
+      "urban_index": 0.1733,
+      "higher_ed": 0.3557,
+      "age_60plus": 0.2445,
+      "income_norm": 0.3843
+    },
+    {
+      "id": "08-03",
+      "dept_code": "08",
+      "urban_index": 0.1,
+      "higher_ed": 0.3645,
+      "age_60plus": 0.3079,
+      "income_norm": 0.3963
+    },
+    {
+      "id": "09-01",
+      "dept_code": "09",
+      "urban_index": 0.4187,
+      "higher_ed": 0.4313,
+      "age_60plus": 0.2378,
+      "income_norm": 0.4831
+    },
+    {
+      "id": "09-02",
+      "dept_code": "09",
+      "urban_index": 0.1824,
+      "higher_ed": 0.3991,
+      "age_60plus": 0.2438,
+      "income_norm": 0.3632
+    },
+    {
+      "id": "10-01",
+      "dept_code": "10",
+      "urban_index": 0.1705,
+      "higher_ed": 0.4103,
+      "age_60plus": 0.2316,
+      "income_norm": 0.4236
+    },
+    {
+      "id": "10-02",
+      "dept_code": "10",
+      "urban_index": 0.1381,
+      "higher_ed": 0.3427,
+      "age_60plus": 0.2755,
+      "income_norm": 0.3234
+    },
+    {
+      "id": "10-03",
+      "dept_code": "10",
+      "urban_index": 0.183,
+      "higher_ed": 0.3848,
+      "age_60plus": 0.3025,
+      "income_norm": 0.4937
+    },
+    {
+      "id": "11-01",
+      "dept_code": "11",
+      "urban_index": 0.3491,
+      "higher_ed": 0.4754,
+      "age_60plus": 0.2504,
+      "income_norm": 0.3392
+    },
+    {
+      "id": "11-02",
+      "dept_code": "11",
+      "urban_index": 0.2457,
+      "higher_ed": 0.3606,
+      "age_60plus": 0.2213,
+      "income_norm": 0.3665
+    },
+    {
+      "id": "11-03",
+      "dept_code": "11",
+      "urban_index": 0.1167,
+      "higher_ed": 0.3876,
+      "age_60plus": 0.2392,
+      "income_norm": 0.4108
+    },
+    {
+      "id": "12-01",
+      "dept_code": "12",
+      "urban_index": 0.4975,
+      "higher_ed": 0.5801,
+      "age_60plus": 0.1906,
+      "income_norm": 0.6358
+    },
+    {
+      "id": "12-02",
+      "dept_code": "12",
+      "urban_index": 0.4981,
+      "higher_ed": 0.5147,
+      "age_60plus": 0.2335,
+      "income_norm": 0.6769
+    },
+    {
+      "id": "12-03",
+      "dept_code": "12",
+      "urban_index": 0.2866,
+      "higher_ed": 0.4003,
+      "age_60plus": 0.2423,
+      "income_norm": 0.6966
+    },
+    {
+      "id": "13-01",
+      "dept_code": "13",
+      "urban_index": 0.4596,
+      "higher_ed": 0.454,
+      "age_60plus": 0.2477,
+      "income_norm": 0.3982
+    },
+    {
+      "id": "13-02",
+      "dept_code": "13",
+      "urban_index": 0.4967,
+      "higher_ed": 0.5034,
+      "age_60plus": 0.2146,
+      "income_norm": 0.5145
+    },
+    {
+      "id": "13-03",
+      "dept_code": "13",
+      "urban_index": 0.382,
+      "higher_ed": 0.4599,
+      "age_60plus": 0.2247,
+      "income_norm": 0.4149
+    },
+    {
+      "id": "13-04",
+      "dept_code": "13",
+      "urban_index": 0.4927,
+      "higher_ed": 0.4657,
+      "age_60plus": 0.2282,
+      "income_norm": 0.4135
+    },
+    {
+      "id": "13-05",
+      "dept_code": "13",
+      "urban_index": 0.2385,
+      "higher_ed": 0.3686,
+      "age_60plus": 0.2069,
+      "income_norm": 0.5038
+    },
+    {
+      "id": "13-06",
+      "dept_code": "13",
+      "urban_index": 0.4683,
+      "higher_ed": 0.4462,
+      "age_60plus": 0.2554,
+      "income_norm": 0.3646
+    },
+    {
+      "id": "13-07",
+      "dept_code": "13",
+      "urban_index": 0.4063,
+      "higher_ed": 0.4347,
+      "age_60plus": 0.2102,
+      "income_norm": 0.3334
+    },
+    {
+      "id": "13-08",
+      "dept_code": "13",
+      "urban_index": 0.2277,
+      "higher_ed": 0.3784,
+      "age_60plus": 0.1994,
+      "income_norm": 0.2479
+    },
+    {
+      "id": "13-09",
+      "dept_code": "13",
+      "urban_index": 0.2842,
+      "higher_ed": 0.4192,
+      "age_60plus": 0.2349,
+      "income_norm": 0.2249
+    },
+    {
+      "id": "13-10",
+      "dept_code": "13",
+      "urban_index": 0.2403,
+      "higher_ed": 0.3812,
+      "age_60plus": 0.2373,
+      "income_norm": 0.4817
+    },
+    {
+      "id": "13-11",
+      "dept_code": "13",
+      "urban_index": 0.2573,
+      "higher_ed": 0.4606,
+      "age_60plus": 0.2598,
+      "income_norm": 0.4371
+    },
+    {
+      "id": "13-12",
+      "dept_code": "13",
+      "urban_index": 0.2594,
+      "higher_ed": 0.4654,
+      "age_60plus": 0.263,
+      "income_norm": 0.4018
+    },
+    {
+      "id": "13-13",
+      "dept_code": "13",
+      "urban_index": 0.4032,
+      "higher_ed": 0.375,
+      "age_60plus": 0.2186,
+      "income_norm": 0.4079
+    },
+    {
+      "id": "13-14",
+      "dept_code": "13",
+      "urban_index": 0.2222,
+      "higher_ed": 0.343,
+      "age_60plus": 0.2847,
+      "income_norm": 0.4585
+    },
+    {
+      "id": "13-15",
+      "dept_code": "13",
+      "urban_index": 0.3846,
+      "higher_ed": 0.4418,
+      "age_60plus": 0.246,
+      "income_norm": 0.2592
+    },
+    {
+      "id": "13-16",
+      "dept_code": "13",
+      "urban_index": 0.4824,
+      "higher_ed": 0.5195,
+      "age_60plus": 0.262,
+      "income_norm": 0.3578
+    },
+    {
+      "id": "14-01",
+      "dept_code": "14",
+      "urban_index": 0.6391,
+      "higher_ed": 0.6271,
+      "age_60plus": 0.1515,
+      "income_norm": 0.619
+    },
+    {
+      "id": "14-02",
+      "dept_code": "14",
+      "urban_index": 0.6233,
+      "higher_ed": 0.5402,
+      "age_60plus": 0.169,
+      "income_norm": 0.5283
+    },
+    {
+      "id": "14-03",
+      "dept_code": "14",
+      "urban_index": 0.5365,
+      "higher_ed": 0.5563,
+      "age_60plus": 0.2431,
+      "income_norm": 0.5312
+    },
+    {
+      "id": "14-04",
+      "dept_code": "14",
+      "urban_index": 0.3643,
+      "higher_ed": 0.4367,
+      "age_60plus": 0.1755,
+      "income_norm": 0.5904
+    },
+    {
+      "id": "14-05",
+      "dept_code": "14",
+      "urban_index": 0.552,
+      "higher_ed": 0.6019,
+      "age_60plus": 0.2293,
+      "income_norm": 0.5936
+    },
+    {
+      "id": "14-06",
+      "dept_code": "14",
+      "urban_index": 0.3491,
+      "higher_ed": 0.4444,
+      "age_60plus": 0.2125,
+      "income_norm": 0.5145
+    },
+    {
+      "id": "15-01",
+      "dept_code": "15",
+      "urban_index": 0.2346,
+      "higher_ed": 0.3599,
+      "age_60plus": 0.2508,
+      "income_norm": 0.4419
+    },
+    {
+      "id": "15-02",
+      "dept_code": "15",
+      "urban_index": 0.5023,
+      "higher_ed": 0.5201,
+      "age_60plus": 0.2312,
+      "income_norm": 0.4688
+    },
+    {
+      "id": "16-01",
+      "dept_code": "16",
+      "urban_index": 0.4132,
+      "higher_ed": 0.4901,
+      "age_60plus": 0.2649,
+      "income_norm": 0.5968
+    },
+    {
+      "id": "16-02",
+      "dept_code": "16",
+      "urban_index": 0.3039,
+      "higher_ed": 0.4367,
+      "age_60plus": 0.2953,
+      "income_norm": 0.4712
+    },
+    {
+      "id": "16-03",
+      "dept_code": "16",
+      "urban_index": 0.4773,
+      "higher_ed": 0.4647,
+      "age_60plus": 0.1886,
+      "income_norm": 0.4969
+    },
+    {
+      "id": "17-01",
+      "dept_code": "17",
+      "urban_index": 0.4501,
+      "higher_ed": 0.5127,
+      "age_60plus": 0.2052,
+      "income_norm": 0.6241
+    },
+    {
+      "id": "17-02",
+      "dept_code": "17",
+      "urban_index": 0.516,
+      "higher_ed": 0.5176,
+      "age_60plus": 0.2048,
+      "income_norm": 0.7222
+    },
+    {
+      "id": "17-03",
+      "dept_code": "17",
+      "urban_index": 0.4185,
+      "higher_ed": 0.5082,
+      "age_60plus": 0.2266,
+      "income_norm": 0.6529
+    },
+    {
+      "id": "17-04",
+      "dept_code": "17",
+      "urban_index": 0.6024,
+      "higher_ed": 0.6115,
+      "age_60plus": 0.2429,
+      "income_norm": 0.649
+    },
+    {
+      "id": "17-05",
+      "dept_code": "17",
+      "urban_index": 0.4694,
+      "higher_ed": 0.4854,
+      "age_60plus": 0.2682,
+      "income_norm": 0.551
+    },
+    {
+      "id": "18-01",
+      "dept_code": "18",
+      "urban_index": 0.2375,
+      "higher_ed": 0.4424,
+      "age_60plus": 0.2796,
+      "income_norm": 0.6144
+    },
+    {
+      "id": "18-02",
+      "dept_code": "18",
+      "urban_index": 0.2303,
+      "higher_ed": 0.4713,
+      "age_60plus": 0.2215,
+      "income_norm": 0.4042
+    },
+    {
+      "id": "18-03",
+      "dept_code": "18",
+      "urban_index": 0.3359,
+      "higher_ed": 0.5179,
+      "age_60plus": 0.2571,
+      "income_norm": 0.4915
+    },
+    {
+      "id": "19-01",
+      "dept_code": "19",
+      "urban_index": 0.3729,
+      "higher_ed": 0.2901,
+      "age_60plus": 0.2251,
+      "income_norm": 0.3958
+    },
+    {
+      "id": "19-02",
+      "dept_code": "19",
+      "urban_index": 0.4001,
+      "higher_ed": 0.4996,
+      "age_60plus": 0.2214,
+      "income_norm": 0.5153
+    },
+    {
+      "id": "2A-01",
+      "dept_code": "2A",
+      "urban_index": 0.1501,
+      "higher_ed": 0.3413,
+      "age_60plus": 0.2773,
+      "income_norm": 0.5731
+    },
+    {
+      "id": "2A-02",
+      "dept_code": "2A",
+      "urban_index": 0.1985,
+      "higher_ed": 0.4219,
+      "age_60plus": 0.2711,
+      "income_norm": 0.4815
+    },
+    {
+      "id": "2B-01",
+      "dept_code": "2B",
+      "urban_index": 0.1878,
+      "higher_ed": 0.289,
+      "age_60plus": 0.1987,
+      "income_norm": 0.5011
+    },
+    {
+      "id": "2B-02",
+      "dept_code": "2B",
+      "urban_index": 0.1523,
+      "higher_ed": 0.326,
+      "age_60plus": 0.2759,
+      "income_norm": 0.3997
+    },
+    {
+      "id": "21-01",
+      "dept_code": "21",
+      "urban_index": 0.4132,
+      "higher_ed": 0.4729,
+      "age_60plus": 0.2692,
+      "income_norm": 0.6585
+    },
+    {
+      "id": "21-02",
+      "dept_code": "21",
+      "urban_index": 0.4295,
+      "higher_ed": 0.4738,
+      "age_60plus": 0.2671,
+      "income_norm": 0.5865
+    },
+    {
+      "id": "21-03",
+      "dept_code": "21",
+      "urban_index": 0.3608,
+      "higher_ed": 0.515,
+      "age_60plus": 0.2241,
+      "income_norm": 0.4953
+    },
+    {
+      "id": "21-04",
+      "dept_code": "21",
+      "urban_index": 0.4075,
+      "higher_ed": 0.5041,
+      "age_60plus": 0.2284,
+      "income_norm": 0.5338
+    },
+    {
+      "id": "21-05",
+      "dept_code": "21",
+      "urban_index": 0.4943,
+      "higher_ed": 0.4578,
+      "age_60plus": 0.1984,
+      "income_norm": 0.4557
+    },
+    {
+      "id": "22-01",
+      "dept_code": "22",
+      "urban_index": 0.3992,
+      "higher_ed": 0.4685,
+      "age_60plus": 0.2148,
+      "income_norm": 0.3606
+    },
+    {
+      "id": "22-02",
+      "dept_code": "22",
+      "urban_index": 0.5357,
+      "higher_ed": 0.575,
+      "age_60plus": 0.2496,
+      "income_norm": 0.5475
+    },
+    {
+      "id": "22-03",
+      "dept_code": "22",
+      "urban_index": 0.4265,
+      "higher_ed": 0.5304,
+      "age_60plus": 0.1937,
+      "income_norm": 0.6321
+    },
+    {
+      "id": "22-04",
+      "dept_code": "22",
+      "urban_index": 0.6168,
+      "higher_ed": 0.5892,
+      "age_60plus": 0.2395,
+      "income_norm": 0.5211
+    },
+    {
+      "id": "22-05",
+      "dept_code": "22",
+      "urban_index": 0.4449,
+      "higher_ed": 0.517,
+      "age_60plus": 0.251,
+      "income_norm": 0.4152
+    },
+    {
+      "id": "23-01",
+      "dept_code": "23",
+      "urban_index": 0.1916,
+      "higher_ed": 0.372,
+      "age_60plus": 0.2182,
+      "income_norm": 0.4751
+    },
+    {
+      "id": "24-01",
+      "dept_code": "24",
+      "urban_index": 0.2961,
+      "higher_ed": 0.3228,
+      "age_60plus": 0.2113,
+      "income_norm": 0.3984
+    },
+    {
+      "id": "24-02",
+      "dept_code": "24",
+      "urban_index": 0.2749,
+      "higher_ed": 0.4874,
+      "age_60plus": 0.18,
+      "income_norm": 0.3946
+    },
+    {
+      "id": "24-03",
+      "dept_code": "24",
+      "urban_index": 0.3217,
+      "higher_ed": 0.3845,
+      "age_60plus": 0.2335,
+      "income_norm": 0.3805
+    },
+    {
+      "id": "24-04",
+      "dept_code": "24",
+      "urban_index": 0.3715,
+      "higher_ed": 0.4336,
+      "age_60plus": 0.2119,
+      "income_norm": 0.621
+    },
+    {
+      "id": "25-01",
+      "dept_code": "25",
+      "urban_index": 0.5168,
+      "higher_ed": 0.6484,
+      "age_60plus": 0.2028,
+      "income_norm": 0.7226
+    },
+    {
+      "id": "25-02",
+      "dept_code": "25",
+      "urban_index": 0.4053,
+      "higher_ed": 0.5331,
+      "age_60plus": 0.2622,
+      "income_norm": 0.5664
+    },
+    {
+      "id": "25-03",
+      "dept_code": "25",
+      "urban_index": 0.3586,
+      "higher_ed": 0.4989,
+      "age_60plus": 0.3045,
+      "income_norm": 0.6031
+    },
+    {
+      "id": "25-04",
+      "dept_code": "25",
+      "urban_index": 0.546,
+      "higher_ed": 0.6121,
+      "age_60plus": 0.2184,
+      "income_norm": 0.708
+    },
+    {
+      "id": "25-05",
+      "dept_code": "25",
+      "urban_index": 0.4417,
+      "higher_ed": 0.5467,
+      "age_60plus": 0.2491,
+      "income_norm": 0.5885
+    },
+    {
+      "id": "26-01",
+      "dept_code": "26",
+      "urban_index": 0.3187,
+      "higher_ed": 0.4768,
+      "age_60plus": 0.2506,
+      "income_norm": 0.47
+    },
+    {
+      "id": "26-02",
+      "dept_code": "26",
+      "urban_index": 0.3307,
+      "higher_ed": 0.4387,
+      "age_60plus": 0.2366,
+      "income_norm": 0.4155
+    },
+    {
+      "id": "26-03",
+      "dept_code": "26",
+      "urban_index": 0.208,
+      "higher_ed": 0.3012,
+      "age_60plus": 0.315,
+      "income_norm": 0.5578
+    },
+    {
+      "id": "26-04",
+      "dept_code": "26",
+      "urban_index": 0.3247,
+      "higher_ed": 0.4131,
+      "age_60plus": 0.2526,
+      "income_norm": 0.4748
+    },
+    {
+      "id": "27-01",
+      "dept_code": "27",
+      "urban_index": 0.2783,
+      "higher_ed": 0.353,
+      "age_60plus": 0.2266,
+      "income_norm": 0.3809
+    },
+    {
+      "id": "27-02",
+      "dept_code": "27",
+      "urban_index": 0.1,
+      "higher_ed": 0.317,
+      "age_60plus": 0.1972,
+      "income_norm": 0.2977
+    },
+    {
+      "id": "27-03",
+      "dept_code": "27",
+      "urban_index": 0.182,
+      "higher_ed": 0.3407,
+      "age_60plus": 0.2296,
+      "income_norm": 0.3442
+    },
+    {
+      "id": "27-04",
+      "dept_code": "27",
+      "urban_index": 0.1,
+      "higher_ed": 0.2683,
+      "age_60plus": 0.3066,
+      "income_norm": 0.4012
+    },
+    {
+      "id": "27-05",
+      "dept_code": "27",
+      "urban_index": 0.1,
+      "higher_ed": 0.2814,
+      "age_60plus": 0.2838,
+      "income_norm": 0.4144
+    },
+    {
+      "id": "28-01",
+      "dept_code": "28",
+      "urban_index": 0.1989,
+      "higher_ed": 0.331,
+      "age_60plus": 0.2975,
+      "income_norm": 0.5098
+    },
+    {
+      "id": "28-02",
+      "dept_code": "28",
+      "urban_index": 0.2787,
+      "higher_ed": 0.3905,
+      "age_60plus": 0.2652,
+      "income_norm": 0.5853
+    },
+    {
+      "id": "28-03",
+      "dept_code": "28",
+      "urban_index": 0.1195,
+      "higher_ed": 0.303,
+      "age_60plus": 0.2491,
+      "income_norm": 0.5128
+    },
+    {
+      "id": "28-04",
+      "dept_code": "28",
+      "urban_index": 0.1,
+      "higher_ed": 0.4025,
+      "age_60plus": 0.2929,
+      "income_norm": 0.4721
+    },
+    {
+      "id": "29-01",
+      "dept_code": "29",
+      "urban_index": 0.5775,
+      "higher_ed": 0.5379,
+      "age_60plus": 0.1907,
+      "income_norm": 0.6556
+    },
+    {
+      "id": "29-02",
+      "dept_code": "29",
+      "urban_index": 0.4148,
+      "higher_ed": 0.4509,
+      "age_60plus": 0.2174,
+      "income_norm": 0.5174
+    },
+    {
+      "id": "29-03",
+      "dept_code": "29",
+      "urban_index": 0.4194,
+      "higher_ed": 0.5563,
+      "age_60plus": 0.2598,
+      "income_norm": 0.5451
+    },
+    {
+      "id": "29-04",
+      "dept_code": "29",
+      "urban_index": 0.5271,
+      "higher_ed": 0.5339,
+      "age_60plus": 0.2433,
+      "income_norm": 0.6024
+    },
+    {
+      "id": "29-05",
+      "dept_code": "29",
+      "urban_index": 0.674,
+      "higher_ed": 0.6152,
+      "age_60plus": 0.225,
+      "income_norm": 0.6375
+    },
+    {
+      "id": "29-06",
+      "dept_code": "29",
+      "urban_index": 0.6223,
+      "higher_ed": 0.5044,
+      "age_60plus": 0.2392,
+      "income_norm": 0.5835
+    },
+    {
+      "id": "29-07",
+      "dept_code": "29",
+      "urban_index": 0.3119,
+      "higher_ed": 0.4452,
+      "age_60plus": 0.2587,
+      "income_norm": 0.6138
+    },
+    {
+      "id": "29-08",
+      "dept_code": "29",
+      "urban_index": 0.371,
+      "higher_ed": 0.4772,
+      "age_60plus": 0.2644,
+      "income_norm": 0.5624
+    },
+    {
+      "id": "30-01",
+      "dept_code": "30",
+      "urban_index": 0.4258,
+      "higher_ed": 0.4955,
+      "age_60plus": 0.2071,
+      "income_norm": 0.4792
+    },
+    {
+      "id": "30-02",
+      "dept_code": "30",
+      "urban_index": 0.1581,
+      "higher_ed": 0.3585,
+      "age_60plus": 0.2821,
+      "income_norm": 0.4095
+    },
+    {
+      "id": "30-03",
+      "dept_code": "30",
+      "urban_index": 0.1285,
+      "higher_ed": 0.2935,
+      "age_60plus": 0.2474,
+      "income_norm": 0.4198
+    },
+    {
+      "id": "30-04",
+      "dept_code": "30",
+      "urban_index": 0.1133,
+      "higher_ed": 0.3294,
+      "age_60plus": 0.2869,
+      "income_norm": 0.2978
+    },
+    {
+      "id": "30-05",
+      "dept_code": "30",
+      "urban_index": 0.1835,
+      "higher_ed": 0.3709,
+      "age_60plus": 0.2824,
+      "income_norm": 0.5034
+    },
+    {
+      "id": "30-06",
+      "dept_code": "30",
+      "urban_index": 0.1,
+      "higher_ed": 0.4283,
+      "age_60plus": 0.2733,
+      "income_norm": 0.3353
+    },
+    {
+      "id": "31-01",
+      "dept_code": "31",
+      "urban_index": 0.531,
+      "higher_ed": 0.479,
+      "age_60plus": 0.2131,
+      "income_norm": 0.3988
+    },
+    {
+      "id": "31-02",
+      "dept_code": "31",
+      "urban_index": 0.5223,
+      "higher_ed": 0.5372,
+      "age_60plus": 0.2194,
+      "income_norm": 0.4841
+    },
+    {
+      "id": "31-03",
+      "dept_code": "31",
+      "urban_index": 0.6412,
+      "higher_ed": 0.5934,
+      "age_60plus": 0.1961,
+      "income_norm": 0.5073
+    },
+    {
+      "id": "31-04",
+      "dept_code": "31",
+      "urban_index": 0.4069,
+      "higher_ed": 0.4449,
+      "age_60plus": 0.2141,
+      "income_norm": 0.5456
+    },
+    {
+      "id": "31-05",
+      "dept_code": "31",
+      "urban_index": 0.5922,
+      "higher_ed": 0.504,
+      "age_60plus": 0.1572,
+      "income_norm": 0.3893
+    },
+    {
+      "id": "31-06",
+      "dept_code": "31",
+      "urban_index": 0.4997,
+      "higher_ed": 0.469,
+      "age_60plus": 0.2962,
+      "income_norm": 0.5513
+    },
+    {
+      "id": "31-07",
+      "dept_code": "31",
+      "urban_index": 0.4106,
+      "higher_ed": 0.4654,
+      "age_60plus": 0.2253,
+      "income_norm": 0.3062
+    },
+    {
+      "id": "31-08",
+      "dept_code": "31",
+      "urban_index": 0.4297,
+      "higher_ed": 0.5363,
+      "age_60plus": 0.168,
+      "income_norm": 0.5043
+    },
+    {
+      "id": "31-09",
+      "dept_code": "31",
+      "urban_index": 0.5831,
+      "higher_ed": 0.4612,
+      "age_60plus": 0.15,
+      "income_norm": 0.4486
+    },
+    {
+      "id": "31-10",
+      "dept_code": "31",
+      "urban_index": 0.3608,
+      "higher_ed": 0.4175,
+      "age_60plus": 0.2172,
+      "income_norm": 0.3615
+    },
+    {
+      "id": "32-01",
+      "dept_code": "32",
+      "urban_index": 0.3936,
+      "higher_ed": 0.4855,
+      "age_60plus": 0.2383,
+      "income_norm": 0.4634
+    },
+    {
+      "id": "32-02",
+      "dept_code": "32",
+      "urban_index": 0.1895,
+      "higher_ed": 0.4186,
+      "age_60plus": 0.2027,
+      "income_norm": 0.5543
+    },
+    {
+      "id": "33-01",
+      "dept_code": "33",
+      "urban_index": 0.575,
+      "higher_ed": 0.4982,
+      "age_60plus": 0.2234,
+      "income_norm": 0.607
+    },
+    {
+      "id": "33-02",
+      "dept_code": "33",
+      "urban_index": 0.7012,
+      "higher_ed": 0.6181,
+      "age_60plus": 0.183,
+      "income_norm": 0.5291
+    },
+    {
+      "id": "33-03",
+      "dept_code": "33",
+      "urban_index": 0.5173,
+      "higher_ed": 0.53,
+      "age_60plus": 0.2057,
+      "income_norm": 0.6094
+    },
+    {
+      "id": "33-04",
+      "dept_code": "33",
+      "urban_index": 0.5703,
+      "higher_ed": 0.5756,
+      "age_60plus": 0.202,
+      "income_norm": 0.6498
+    },
+    {
+      "id": "33-05",
+      "dept_code": "33",
+      "urban_index": 0.3304,
+      "higher_ed": 0.4395,
+      "age_60plus": 0.2308,
+      "income_norm": 0.5093
+    },
+    {
+      "id": "33-06",
+      "dept_code": "33",
+      "urban_index": 0.3803,
+      "higher_ed": 0.48,
+      "age_60plus": 0.2165,
+      "income_norm": 0.471
+    },
+    {
+      "id": "33-07",
+      "dept_code": "33",
+      "urban_index": 0.496,
+      "higher_ed": 0.511,
+      "age_60plus": 0.228,
+      "income_norm": 0.5568
+    },
+    {
+      "id": "33-08",
+      "dept_code": "33",
+      "urban_index": 0.4714,
+      "higher_ed": 0.483,
+      "age_60plus": 0.1854,
+      "income_norm": 0.5534
+    },
+    {
+      "id": "33-09",
+      "dept_code": "33",
+      "urban_index": 0.5269,
+      "higher_ed": 0.5364,
+      "age_60plus": 0.2155,
+      "income_norm": 0.4695
+    },
+    {
+      "id": "33-10",
+      "dept_code": "33",
+      "urban_index": 0.2523,
+      "higher_ed": 0.4481,
+      "age_60plus": 0.2295,
+      "income_norm": 0.5835
+    },
+    {
+      "id": "33-11",
+      "dept_code": "33",
+      "urban_index": 0.6052,
+      "higher_ed": 0.5756,
+      "age_60plus": 0.2573,
+      "income_norm": 0.5169
+    },
+    {
+      "id": "33-12",
+      "dept_code": "33",
+      "urban_index": 0.6908,
+      "higher_ed": 0.5948,
+      "age_60plus": 0.1575,
+      "income_norm": 0.6149
+    },
+    {
+      "id": "34-01",
+      "dept_code": "34",
+      "urban_index": 0.4228,
+      "higher_ed": 0.4401,
+      "age_60plus": 0.2024,
+      "income_norm": 0.4543
+    },
+    {
+      "id": "34-02",
+      "dept_code": "34",
+      "urban_index": 0.4442,
+      "higher_ed": 0.5176,
+      "age_60plus": 0.2003,
+      "income_norm": 0.5281
+    },
+    {
+      "id": "34-03",
+      "dept_code": "34",
+      "urban_index": 0.4919,
+      "higher_ed": 0.4802,
+      "age_60plus": 0.2644,
+      "income_norm": 0.5995
+    },
+    {
+      "id": "34-04",
+      "dept_code": "34",
+      "urban_index": 0.4708,
+      "higher_ed": 0.3862,
+      "age_60plus": 0.1653,
+      "income_norm": 0.3977
+    },
+    {
+      "id": "34-05",
+      "dept_code": "34",
+      "urban_index": 0.3635,
+      "higher_ed": 0.4477,
+      "age_60plus": 0.2566,
+      "income_norm": 0.3802
+    },
+    {
+      "id": "34-06",
+      "dept_code": "34",
+      "urban_index": 0.3143,
+      "higher_ed": 0.4064,
+      "age_60plus": 0.2414,
+      "income_norm": 0.3958
+    },
+    {
+      "id": "34-07",
+      "dept_code": "34",
+      "urban_index": 0.4369,
+      "higher_ed": 0.4488,
+      "age_60plus": 0.2463,
+      "income_norm": 0.4215
+    },
+    {
+      "id": "34-08",
+      "dept_code": "34",
+      "urban_index": 0.1817,
+      "higher_ed": 0.3474,
+      "age_60plus": 0.1905,
+      "income_norm": 0.379
+    },
+    {
+      "id": "34-09",
+      "dept_code": "34",
+      "urban_index": 0.1577,
+      "higher_ed": 0.4141,
+      "age_60plus": 0.2843,
+      "income_norm": 0.3528
+    },
+    {
+      "id": "35-01",
+      "dept_code": "35",
+      "urban_index": 0.6916,
+      "higher_ed": 0.6251,
+      "age_60plus": 0.1881,
+      "income_norm": 0.5523
+    },
+    {
+      "id": "35-02",
+      "dept_code": "35",
+      "urban_index": 0.6225,
+      "higher_ed": 0.5905,
+      "age_60plus": 0.15,
+      "income_norm": 0.6149
+    },
+    {
+      "id": "35-03",
+      "dept_code": "35",
+      "urban_index": 0.2606,
+      "higher_ed": 0.4309,
+      "age_60plus": 0.2185,
+      "income_norm": 0.4794
+    },
+    {
+      "id": "35-04",
+      "dept_code": "35",
+      "urban_index": 0.455,
+      "higher_ed": 0.4738,
+      "age_60plus": 0.2462,
+      "income_norm": 0.5302
+    },
+    {
+      "id": "35-05",
+      "dept_code": "35",
+      "urban_index": 0.2448,
+      "higher_ed": 0.3665,
+      "age_60plus": 0.238,
+      "income_norm": 0.5766
+    },
+    {
+      "id": "35-06",
+      "dept_code": "35",
+      "urban_index": 0.2684,
+      "higher_ed": 0.3346,
+      "age_60plus": 0.2474,
+      "income_norm": 0.5337
+    },
+    {
+      "id": "35-07",
+      "dept_code": "35",
+      "urban_index": 0.4002,
+      "higher_ed": 0.4528,
+      "age_60plus": 0.2504,
+      "income_norm": 0.595
+    },
+    {
+      "id": "35-08",
+      "dept_code": "35",
+      "urban_index": 0.3923,
+      "higher_ed": 0.4082,
+      "age_60plus": 0.2096,
+      "income_norm": 0.5584
+    },
+    {
+      "id": "36-01",
+      "dept_code": "36",
+      "urban_index": 0.2604,
+      "higher_ed": 0.3681,
+      "age_60plus": 0.25,
+      "income_norm": 0.3992
+    },
+    {
+      "id": "36-02",
+      "dept_code": "36",
+      "urban_index": 0.2371,
+      "higher_ed": 0.3996,
+      "age_60plus": 0.2796,
+      "income_norm": 0.5006
+    },
+    {
+      "id": "37-01",
+      "dept_code": "37",
+      "urban_index": 0.5807,
+      "higher_ed": 0.5586,
+      "age_60plus": 0.2103,
+      "income_norm": 0.5064
+    },
+    {
+      "id": "37-02",
+      "dept_code": "37",
+      "urban_index": 0.4258,
+      "higher_ed": 0.4911,
+      "age_60plus": 0.2557,
+      "income_norm": 0.6402
+    },
+    {
+      "id": "37-03",
+      "dept_code": "37",
+      "urban_index": 0.3552,
+      "higher_ed": 0.465,
+      "age_60plus": 0.2198,
+      "income_norm": 0.4969
+    },
+    {
+      "id": "37-04",
+      "dept_code": "37",
+      "urban_index": 0.3901,
+      "higher_ed": 0.5369,
+      "age_60plus": 0.2958,
+      "income_norm": 0.5286
+    },
+    {
+      "id": "37-05",
+      "dept_code": "37",
+      "urban_index": 0.3456,
+      "higher_ed": 0.484,
+      "age_60plus": 0.2857,
+      "income_norm": 0.4989
+    },
+    {
+      "id": "38-01",
+      "dept_code": "38",
+      "urban_index": 0.46,
+      "higher_ed": 0.3946,
+      "age_60plus": 0.1786,
+      "income_norm": 0.5064
+    },
+    {
+      "id": "38-02",
+      "dept_code": "38",
+      "urban_index": 0.5423,
+      "higher_ed": 0.523,
+      "age_60plus": 0.2319,
+      "income_norm": 0.5311
+    },
+    {
+      "id": "38-03",
+      "dept_code": "38",
+      "urban_index": 0.718,
+      "higher_ed": 0.6694,
+      "age_60plus": 0.2004,
+      "income_norm": 0.4015
+    },
+    {
+      "id": "38-04",
+      "dept_code": "38",
+      "urban_index": 0.4588,
+      "higher_ed": 0.4877,
+      "age_60plus": 0.2881,
+      "income_norm": 0.463
+    },
+    {
+      "id": "38-05",
+      "dept_code": "38",
+      "urban_index": 0.625,
+      "higher_ed": 0.4786,
+      "age_60plus": 0.2316,
+      "income_norm": 0.4332
+    },
+    {
+      "id": "38-06",
+      "dept_code": "38",
+      "urban_index": 0.5358,
+      "higher_ed": 0.4983,
+      "age_60plus": 0.2161,
+      "income_norm": 0.4821
+    },
+    {
+      "id": "38-07",
+      "dept_code": "38",
+      "urban_index": 0.5984,
+      "higher_ed": 0.5531,
+      "age_60plus": 0.208,
+      "income_norm": 0.59
+    },
+    {
+      "id": "38-08",
+      "dept_code": "38",
+      "urban_index": 0.5395,
+      "higher_ed": 0.5003,
+      "age_60plus": 0.1874,
+      "income_norm": 0.4627
+    },
+    {
+      "id": "38-09",
+      "dept_code": "38",
+      "urban_index": 0.3915,
+      "higher_ed": 0.4208,
+      "age_60plus": 0.201,
+      "income_norm": 0.4713
+    },
+    {
+      "id": "38-10",
+      "dept_code": "38",
+      "urban_index": 0.5261,
+      "higher_ed": 0.5389,
+      "age_60plus": 0.2385,
+      "income_norm": 0.4265
+    },
+    {
+      "id": "39-01",
+      "dept_code": "39",
+      "urban_index": 0.4146,
+      "higher_ed": 0.4713,
+      "age_60plus": 0.2548,
+      "income_norm": 0.5664
+    },
+    {
+      "id": "39-02",
+      "dept_code": "39",
+      "urban_index": 0.2942,
+      "higher_ed": 0.4205,
+      "age_60plus": 0.3107,
+      "income_norm": 0.5473
+    },
+    {
+      "id": "39-03",
+      "dept_code": "39",
+      "urban_index": 0.4494,
+      "higher_ed": 0.5126,
+      "age_60plus": 0.2169,
+      "income_norm": 0.4555
+    },
+    {
+      "id": "40-01",
+      "dept_code": "40",
+      "urban_index": 0.243,
+      "higher_ed": 0.4433,
+      "age_60plus": 0.2054,
+      "income_norm": 0.4967
+    },
+    {
+      "id": "40-02",
+      "dept_code": "40",
+      "urban_index": 0.5119,
+      "higher_ed": 0.5202,
+      "age_60plus": 0.2361,
+      "income_norm": 0.59
+    },
+    {
+      "id": "40-03",
+      "dept_code": "40",
+      "urban_index": 0.4142,
+      "higher_ed": 0.3752,
+      "age_60plus": 0.2332,
+      "income_norm": 0.5475
+    },
+    {
+      "id": "41-01",
+      "dept_code": "41",
+      "urban_index": 0.4462,
+      "higher_ed": 0.5286,
+      "age_60plus": 0.2509,
+      "income_norm": 0.6585
+    },
+    {
+      "id": "41-02",
+      "dept_code": "41",
+      "urban_index": 0.5915,
+      "higher_ed": 0.5839,
+      "age_60plus": 0.2027,
+      "income_norm": 0.7125
+    },
+    {
+      "id": "41-03",
+      "dept_code": "41",
+      "urban_index": 0.4022,
+      "higher_ed": 0.5278,
+      "age_60plus": 0.3109,
+      "income_norm": 0.5986
+    },
+    {
+      "id": "42-01",
+      "dept_code": "42",
+      "urban_index": 0.5862,
+      "higher_ed": 0.537,
+      "age_60plus": 0.2209,
+      "income_norm": 0.6535
+    },
+    {
+      "id": "42-02",
+      "dept_code": "42",
+      "urban_index": 0.2221,
+      "higher_ed": 0.364,
+      "age_60plus": 0.3007,
+      "income_norm": 0.5294
+    },
+    {
+      "id": "42-03",
+      "dept_code": "42",
+      "urban_index": 0.2538,
+      "higher_ed": 0.3463,
+      "age_60plus": 0.276,
+      "income_norm": 0.5146
+    },
+    {
+      "id": "42-04",
+      "dept_code": "42",
+      "urban_index": 0.221,
+      "higher_ed": 0.3879,
+      "age_60plus": 0.2371,
+      "income_norm": 0.4732
+    },
+    {
+      "id": "42-05",
+      "dept_code": "42",
+      "urban_index": 0.2268,
+      "higher_ed": 0.385,
+      "age_60plus": 0.3024,
+      "income_norm": 0.3728
+    },
+    {
+      "id": "42-06",
+      "dept_code": "42",
+      "urban_index": 0.3549,
+      "higher_ed": 0.4286,
+      "age_60plus": 0.2677,
+      "income_norm": 0.3916
+    },
+    {
+      "id": "43-01",
+      "dept_code": "43",
+      "urban_index": 0.2544,
+      "higher_ed": 0.3818,
+      "age_60plus": 0.3008,
+      "income_norm": 0.5015
+    },
+    {
+      "id": "43-02",
+      "dept_code": "43",
+      "urban_index": 0.1103,
+      "higher_ed": 0.3491,
+      "age_60plus": 0.2876,
+      "income_norm": 0.4966
+    },
+    {
+      "id": "44-01",
+      "dept_code": "44",
+      "urban_index": 0.4301,
+      "higher_ed": 0.4917,
+      "age_60plus": 0.2571,
+      "income_norm": 0.4735
+    },
+    {
+      "id": "44-02",
+      "dept_code": "44",
+      "urban_index": 0.7252,
+      "higher_ed": 0.6364,
+      "age_60plus": 0.2329,
+      "income_norm": 0.6178
+    },
+    {
+      "id": "44-03",
+      "dept_code": "44",
+      "urban_index": 0.3772,
+      "higher_ed": 0.4111,
+      "age_60plus": 0.2388,
+      "income_norm": 0.6495
+    },
+    {
+      "id": "44-04",
+      "dept_code": "44",
+      "urban_index": 0.4777,
+      "higher_ed": 0.5333,
+      "age_60plus": 0.2042,
+      "income_norm": 0.6239
+    },
+    {
+      "id": "44-05",
+      "dept_code": "44",
+      "urban_index": 0.6559,
+      "higher_ed": 0.6359,
+      "age_60plus": 0.176,
+      "income_norm": 0.6767
+    },
+    {
+      "id": "44-06",
+      "dept_code": "44",
+      "urban_index": 0.4018,
+      "higher_ed": 0.3478,
+      "age_60plus": 0.2429,
+      "income_norm": 0.5383
+    },
+    {
+      "id": "44-07",
+      "dept_code": "44",
+      "urban_index": 0.5399,
+      "higher_ed": 0.5348,
+      "age_60plus": 0.2855,
+      "income_norm": 0.5072
+    },
+    {
+      "id": "44-08",
+      "dept_code": "44",
+      "urban_index": 0.4358,
+      "higher_ed": 0.5483,
+      "age_60plus": 0.1828,
+      "income_norm": 0.5204
+    },
+    {
+      "id": "44-09",
+      "dept_code": "44",
+      "urban_index": 0.4605,
+      "higher_ed": 0.5547,
+      "age_60plus": 0.2312,
+      "income_norm": 0.6466
+    },
+    {
+      "id": "44-10",
+      "dept_code": "44",
+      "urban_index": 0.5029,
+      "higher_ed": 0.5078,
+      "age_60plus": 0.2357,
+      "income_norm": 0.5742
+    },
+    {
+      "id": "45-01",
+      "dept_code": "45",
+      "urban_index": 0.5154,
+      "higher_ed": 0.5537,
+      "age_60plus": 0.2139,
+      "income_norm": 0.6717
+    },
+    {
+      "id": "45-02",
+      "dept_code": "45",
+      "urban_index": 0.5014,
+      "higher_ed": 0.585,
+      "age_60plus": 0.2231,
+      "income_norm": 0.6683
+    },
+    {
+      "id": "45-03",
+      "dept_code": "45",
+      "urban_index": 0.3107,
+      "higher_ed": 0.4305,
+      "age_60plus": 0.2895,
+      "income_norm": 0.5293
+    },
+    {
+      "id": "45-04",
+      "dept_code": "45",
+      "urban_index": 0.4905,
+      "higher_ed": 0.5156,
+      "age_60plus": 0.2157,
+      "income_norm": 0.6395
+    },
+    {
+      "id": "45-05",
+      "dept_code": "45",
+      "urban_index": 0.5948,
+      "higher_ed": 0.5043,
+      "age_60plus": 0.15,
+      "income_norm": 0.6184
+    },
+    {
+      "id": "45-06",
+      "dept_code": "45",
+      "urban_index": 0.5313,
+      "higher_ed": 0.5042,
+      "age_60plus": 0.2381,
+      "income_norm": 0.6196
+    },
+    {
+      "id": "46-01",
+      "dept_code": "46",
+      "urban_index": 0.5433,
+      "higher_ed": 0.4889,
+      "age_60plus": 0.236,
+      "income_norm": 0.6188
+    },
+    {
+      "id": "46-02",
+      "dept_code": "46",
+      "urban_index": 0.4915,
+      "higher_ed": 0.441,
+      "age_60plus": 0.2339,
+      "income_norm": 0.5003
+    },
+    {
+      "id": "47-01",
+      "dept_code": "47",
+      "urban_index": 0.2799,
+      "higher_ed": 0.3603,
+      "age_60plus": 0.2519,
+      "income_norm": 0.3129
+    },
+    {
+      "id": "47-02",
+      "dept_code": "47",
+      "urban_index": 0.1358,
+      "higher_ed": 0.4077,
+      "age_60plus": 0.2659,
+      "income_norm": 0.288
+    },
+    {
+      "id": "47-03",
+      "dept_code": "47",
+      "urban_index": 0.1,
+      "higher_ed": 0.3469,
+      "age_60plus": 0.2448,
+      "income_norm": 0.3687
+    },
+    {
+      "id": "48-01",
+      "dept_code": "48",
+      "urban_index": 0.241,
+      "higher_ed": 0.415,
+      "age_60plus": 0.238,
+      "income_norm": 0.5885
+    },
+    {
+      "id": "49-01",
+      "dept_code": "49",
+      "urban_index": 0.5374,
+      "higher_ed": 0.4685,
+      "age_60plus": 0.2275,
+      "income_norm": 0.6668
+    },
+    {
+      "id": "49-02",
+      "dept_code": "49",
+      "urban_index": 0.4948,
+      "higher_ed": 0.5404,
+      "age_60plus": 0.2236,
+      "income_norm": 0.6495
+    },
+    {
+      "id": "49-03",
+      "dept_code": "49",
+      "urban_index": 0.4086,
+      "higher_ed": 0.4535,
+      "age_60plus": 0.2213,
+      "income_norm": 0.6067
+    },
+    {
+      "id": "49-04",
+      "dept_code": "49",
+      "urban_index": 0.6152,
+      "higher_ed": 0.6507,
+      "age_60plus": 0.2269,
+      "income_norm": 0.5526
+    },
+    {
+      "id": "49-05",
+      "dept_code": "49",
+      "urban_index": 0.4989,
+      "higher_ed": 0.536,
+      "age_60plus": 0.2491,
+      "income_norm": 0.5763
+    },
+    {
+      "id": "49-06",
+      "dept_code": "49",
+      "urban_index": 0.5371,
+      "higher_ed": 0.5077,
+      "age_60plus": 0.1905,
+      "income_norm": 0.6415
+    },
+    {
+      "id": "49-07",
+      "dept_code": "49",
+      "urban_index": 0.3277,
+      "higher_ed": 0.4615,
+      "age_60plus": 0.2076,
+      "income_norm": 0.6564
+    },
+    {
+      "id": "50-01",
+      "dept_code": "50",
+      "urban_index": 0.4159,
+      "higher_ed": 0.4446,
+      "age_60plus": 0.2284,
+      "income_norm": 0.5069
+    },
+    {
+      "id": "50-02",
+      "dept_code": "50",
+      "urban_index": 0.4341,
+      "higher_ed": 0.524,
+      "age_60plus": 0.3374,
+      "income_norm": 0.7092
+    },
+    {
+      "id": "50-03",
+      "dept_code": "50",
+      "urban_index": 0.4271,
+      "higher_ed": 0.4707,
+      "age_60plus": 0.2459,
+      "income_norm": 0.5762
+    },
+    {
+      "id": "50-04",
+      "dept_code": "50",
+      "urban_index": 0.4256,
+      "higher_ed": 0.43,
+      "age_60plus": 0.2452,
+      "income_norm": 0.5232
+    },
+    {
+      "id": "51-01",
+      "dept_code": "51",
+      "urban_index": 0.2713,
+      "higher_ed": 0.4102,
+      "age_60plus": 0.2318,
+      "income_norm": 0.5527
+    },
+    {
+      "id": "51-02",
+      "dept_code": "51",
+      "urban_index": 0.2909,
+      "higher_ed": 0.3443,
+      "age_60plus": 0.285,
+      "income_norm": 0.3722
+    },
+    {
+      "id": "51-03",
+      "dept_code": "51",
+      "urban_index": 0.3231,
+      "higher_ed": 0.4268,
+      "age_60plus": 0.2662,
+      "income_norm": 0.5716
+    },
+    {
+      "id": "51-04",
+      "dept_code": "51",
+      "urban_index": 0.3625,
+      "higher_ed": 0.431,
+      "age_60plus": 0.2695,
+      "income_norm": 0.423
+    },
+    {
+      "id": "51-05",
+      "dept_code": "51",
+      "urban_index": 0.1256,
+      "higher_ed": 0.3416,
+      "age_60plus": 0.2946,
+      "income_norm": 0.4666
+    },
+    {
+      "id": "52-01",
+      "dept_code": "52",
+      "urban_index": 0.3188,
+      "higher_ed": 0.4563,
+      "age_60plus": 0.2515,
+      "income_norm": 0.5019
+    },
+    {
+      "id": "52-02",
+      "dept_code": "52",
+      "urban_index": 0.1,
+      "higher_ed": 0.3187,
+      "age_60plus": 0.3106,
+      "income_norm": 0.3952
+    },
+    {
+      "id": "53-01",
+      "dept_code": "53",
+      "urban_index": 0.3299,
+      "higher_ed": 0.4357,
+      "age_60plus": 0.2658,
+      "income_norm": 0.5242
+    },
+    {
+      "id": "53-02",
+      "dept_code": "53",
+      "urban_index": 0.4931,
+      "higher_ed": 0.5427,
+      "age_60plus": 0.2383,
+      "income_norm": 0.6748
+    },
+    {
+      "id": "53-03",
+      "dept_code": "53",
+      "urban_index": 0.3328,
+      "higher_ed": 0.4795,
+      "age_60plus": 0.3022,
+      "income_norm": 0.5587
+    },
+    {
+      "id": "54-01",
+      "dept_code": "54",
+      "urban_index": 0.5727,
+      "higher_ed": 0.5911,
+      "age_60plus": 0.2187,
+      "income_norm": 0.5994
+    },
+    {
+      "id": "54-02",
+      "dept_code": "54",
+      "urban_index": 0.4485,
+      "higher_ed": 0.4898,
+      "age_60plus": 0.2343,
+      "income_norm": 0.466
+    },
+    {
+      "id": "54-03",
+      "dept_code": "54",
+      "urban_index": 0.3466,
+      "higher_ed": 0.4257,
+      "age_60plus": 0.2671,
+      "income_norm": 0.42
+    },
+    {
+      "id": "54-04",
+      "dept_code": "54",
+      "urban_index": 0.3851,
+      "higher_ed": 0.4168,
+      "age_60plus": 0.247,
+      "income_norm": 0.269
+    },
+    {
+      "id": "54-05",
+      "dept_code": "54",
+      "urban_index": 0.3397,
+      "higher_ed": 0.4291,
+      "age_60plus": 0.2328,
+      "income_norm": 0.3576
+    },
+    {
+      "id": "54-06",
+      "dept_code": "54",
+      "urban_index": 0.2703,
+      "higher_ed": 0.3647,
+      "age_60plus": 0.2185,
+      "income_norm": 0.4688
+    },
+    {
+      "id": "55-01",
+      "dept_code": "55",
+      "urban_index": 0.2302,
+      "higher_ed": 0.4077,
+      "age_60plus": 0.228,
+      "income_norm": 0.4567
+    },
+    {
+      "id": "55-02",
+      "dept_code": "55",
+      "urban_index": 0.1284,
+      "higher_ed": 0.3301,
+      "age_60plus": 0.2815,
+      "income_norm": 0.3864
+    },
+    {
+      "id": "56-01",
+      "dept_code": "56",
+      "urban_index": 0.4721,
+      "higher_ed": 0.5082,
+      "age_60plus": 0.2429,
+      "income_norm": 0.5544
+    },
+    {
+      "id": "56-02",
+      "dept_code": "56",
+      "urban_index": 0.6616,
+      "higher_ed": 0.5428,
+      "age_60plus": 0.2326,
+      "income_norm": 0.7433
+    },
+    {
+      "id": "56-03",
+      "dept_code": "56",
+      "urban_index": 0.7263,
+      "higher_ed": 0.6249,
+      "age_60plus": 0.1965,
+      "income_norm": 0.68
+    },
+    {
+      "id": "56-04",
+      "dept_code": "56",
+      "urban_index": 0.5416,
+      "higher_ed": 0.5787,
+      "age_60plus": 0.2481,
+      "income_norm": 0.6439
+    },
+    {
+      "id": "56-05",
+      "dept_code": "56",
+      "urban_index": 0.6175,
+      "higher_ed": 0.5512,
+      "age_60plus": 0.1917,
+      "income_norm": 0.5874
+    },
+    {
+      "id": "56-06",
+      "dept_code": "56",
+      "urban_index": 0.5642,
+      "higher_ed": 0.6039,
+      "age_60plus": 0.228,
+      "income_norm": 0.6686
+    },
+    {
+      "id": "57-01",
+      "dept_code": "57",
+      "urban_index": 0.1,
+      "higher_ed": 0.3424,
+      "age_60plus": 0.2251,
+      "income_norm": 0.3169
+    },
+    {
+      "id": "57-02",
+      "dept_code": "57",
+      "urban_index": 0.1766,
+      "higher_ed": 0.3626,
+      "age_60plus": 0.2505,
+      "income_norm": 0.3201
+    },
+    {
+      "id": "57-03",
+      "dept_code": "57",
+      "urban_index": 0.293,
+      "higher_ed": 0.4178,
+      "age_60plus": 0.2888,
+      "income_norm": 0.4536
+    },
+    {
+      "id": "57-04",
+      "dept_code": "57",
+      "urban_index": 0.2094,
+      "higher_ed": 0.4121,
+      "age_60plus": 0.2493,
+      "income_norm": 0.3422
+    },
+    {
+      "id": "57-05",
+      "dept_code": "57",
+      "urban_index": 0.2112,
+      "higher_ed": 0.351,
+      "age_60plus": 0.2243,
+      "income_norm": 0.4001
+    },
+    {
+      "id": "57-06",
+      "dept_code": "57",
+      "urban_index": 0.2874,
+      "higher_ed": 0.3929,
+      "age_60plus": 0.3111,
+      "income_norm": 0.3892
+    },
+    {
+      "id": "57-07",
+      "dept_code": "57",
+      "urban_index": 0.1135,
+      "higher_ed": 0.3179,
+      "age_60plus": 0.2833,
+      "income_norm": 0.2614
+    },
+    {
+      "id": "57-08",
+      "dept_code": "57",
+      "urban_index": 0.1638,
+      "higher_ed": 0.4219,
+      "age_60plus": 0.305,
+      "income_norm": 0.4224
+    },
+    {
+      "id": "57-09",
+      "dept_code": "57",
+      "urban_index": 0.1159,
+      "higher_ed": 0.3128,
+      "age_60plus": 0.2791,
+      "income_norm": 0.4116
+    },
+    {
+      "id": "58-01",
+      "dept_code": "58",
+      "urban_index": 0.4073,
+      "higher_ed": 0.4843,
+      "age_60plus": 0.226,
+      "income_norm": 0.4863
+    },
+    {
+      "id": "58-02",
+      "dept_code": "58",
+      "urban_index": 0.1905,
+      "higher_ed": 0.3434,
+      "age_60plus": 0.286,
+      "income_norm": 0.5648
+    },
+    {
+      "id": "59-01",
+      "dept_code": "59",
+      "urban_index": 0.416,
+      "higher_ed": 0.4175,
+      "age_60plus": 0.2233,
+      "income_norm": 0.3869
+    },
+    {
+      "id": "59-02",
+      "dept_code": "59",
+      "urban_index": 0.4269,
+      "higher_ed": 0.4666,
+      "age_60plus": 0.2456,
+      "income_norm": 0.4004
+    },
+    {
+      "id": "59-03",
+      "dept_code": "59",
+      "urban_index": 0.4484,
+      "higher_ed": 0.5491,
+      "age_60plus": 0.1918,
+      "income_norm": 0.3056
+    },
+    {
+      "id": "59-04",
+      "dept_code": "59",
+      "urban_index": 0.3802,
+      "higher_ed": 0.5283,
+      "age_60plus": 0.2192,
+      "income_norm": 0.3856
+    },
+    {
+      "id": "59-05",
+      "dept_code": "59",
+      "urban_index": 0.5434,
+      "higher_ed": 0.5503,
+      "age_60plus": 0.1901,
+      "income_norm": 0.4215
+    },
+    {
+      "id": "59-06",
+      "dept_code": "59",
+      "urban_index": 0.4958,
+      "higher_ed": 0.4741,
+      "age_60plus": 0.246,
+      "income_norm": 0.5149
+    },
+    {
+      "id": "59-07",
+      "dept_code": "59",
+      "urban_index": 0.4456,
+      "higher_ed": 0.4949,
+      "age_60plus": 0.2919,
+      "income_norm": 0.4366
+    },
+    {
+      "id": "59-08",
+      "dept_code": "59",
+      "urban_index": 0.2258,
+      "higher_ed": 0.4181,
+      "age_60plus": 0.2888,
+      "income_norm": 0.4207
+    },
+    {
+      "id": "59-09",
+      "dept_code": "59",
+      "urban_index": 0.1631,
+      "higher_ed": 0.4194,
+      "age_60plus": 0.2461,
+      "income_norm": 0.5359
+    },
+    {
+      "id": "59-10",
+      "dept_code": "59",
+      "urban_index": 0.2746,
+      "higher_ed": 0.4217,
+      "age_60plus": 0.2384,
+      "income_norm": 0.4738
+    },
+    {
+      "id": "59-11",
+      "dept_code": "59",
+      "urban_index": 0.2879,
+      "higher_ed": 0.4067,
+      "age_60plus": 0.2662,
+      "income_norm": 0.4308
+    },
+    {
+      "id": "59-12",
+      "dept_code": "59",
+      "urban_index": 0.2616,
+      "higher_ed": 0.4222,
+      "age_60plus": 0.2984,
+      "income_norm": 0.3472
+    },
+    {
+      "id": "59-13",
+      "dept_code": "59",
+      "urban_index": 0.3387,
+      "higher_ed": 0.4262,
+      "age_60plus": 0.2139,
+      "income_norm": 0.4511
+    },
+    {
+      "id": "59-14",
+      "dept_code": "59",
+      "urban_index": 0.2938,
+      "higher_ed": 0.3937,
+      "age_60plus": 0.2122,
+      "income_norm": 0.4317
+    },
+    {
+      "id": "59-15",
+      "dept_code": "59",
+      "urban_index": 0.2182,
+      "higher_ed": 0.4053,
+      "age_60plus": 0.2834,
+      "income_norm": 0.4326
+    },
+    {
+      "id": "59-16",
+      "dept_code": "59",
+      "urban_index": 0.3466,
+      "higher_ed": 0.3961,
+      "age_60plus": 0.2266,
+      "income_norm": 0.344
+    },
+    {
+      "id": "59-17",
+      "dept_code": "59",
+      "urban_index": 0.3829,
+      "higher_ed": 0.4598,
+      "age_60plus": 0.1854,
+      "income_norm": 0.3859
+    },
+    {
+      "id": "59-18",
+      "dept_code": "59",
+      "urban_index": 0.2434,
+      "higher_ed": 0.3777,
+      "age_60plus": 0.2682,
+      "income_norm": 0.4629
+    },
+    {
+      "id": "59-19",
+      "dept_code": "59",
+      "urban_index": 0.3444,
+      "higher_ed": 0.4668,
+      "age_60plus": 0.2361,
+      "income_norm": 0.333
+    },
+    {
+      "id": "59-20",
+      "dept_code": "59",
+      "urban_index": 0.2603,
+      "higher_ed": 0.4822,
+      "age_60plus": 0.2397,
+      "income_norm": 0.4033
+    },
+    {
+      "id": "59-21",
+      "dept_code": "59",
+      "urban_index": 0.4061,
+      "higher_ed": 0.4365,
+      "age_60plus": 0.2565,
+      "income_norm": 0.4045
+    },
+    {
+      "id": "60-01",
+      "dept_code": "60",
+      "urban_index": 0.2071,
+      "higher_ed": 0.3809,
+      "age_60plus": 0.237,
+      "income_norm": 0.4485
+    },
+    {
+      "id": "60-02",
+      "dept_code": "60",
+      "urban_index": 0.1,
+      "higher_ed": 0.3569,
+      "age_60plus": 0.226,
+      "income_norm": 0.3974
+    },
+    {
+      "id": "60-03",
+      "dept_code": "60",
+      "urban_index": 0.1567,
+      "higher_ed": 0.3109,
+      "age_60plus": 0.312,
+      "income_norm": 0.2907
+    },
+    {
+      "id": "60-04",
+      "dept_code": "60",
+      "urban_index": 0.1689,
+      "higher_ed": 0.3484,
+      "age_60plus": 0.2418,
+      "income_norm": 0.4654
+    },
+    {
+      "id": "60-05",
+      "dept_code": "60",
+      "urban_index": 0.1,
+      "higher_ed": 0.3252,
+      "age_60plus": 0.2588,
+      "income_norm": 0.3357
+    },
+    {
+      "id": "60-06",
+      "dept_code": "60",
+      "urban_index": 0.2852,
+      "higher_ed": 0.429,
+      "age_60plus": 0.2452,
+      "income_norm": 0.371
+    },
+    {
+      "id": "60-07",
+      "dept_code": "60",
+      "urban_index": 0.187,
+      "higher_ed": 0.2344,
+      "age_60plus": 0.2589,
+      "income_norm": 0.3687
+    },
+    {
+      "id": "61-01",
+      "dept_code": "61",
+      "urban_index": 0.181,
+      "higher_ed": 0.3515,
+      "age_60plus": 0.2912,
+      "income_norm": 0.5574
+    },
+    {
+      "id": "61-02",
+      "dept_code": "61",
+      "urban_index": 0.4748,
+      "higher_ed": 0.4147,
+      "age_60plus": 0.2499,
+      "income_norm": 0.5436
+    },
+    {
+      "id": "61-03",
+      "dept_code": "61",
+      "urban_index": 0.2688,
+      "higher_ed": 0.4129,
+      "age_60plus": 0.2158,
+      "income_norm": 0.5487
+    },
+    {
+      "id": "62-01",
+      "dept_code": "62",
+      "urban_index": 0.2547,
+      "higher_ed": 0.4066,
+      "age_60plus": 0.2786,
+      "income_norm": 0.3841
+    },
+    {
+      "id": "62-02",
+      "dept_code": "62",
+      "urban_index": 0.2145,
+      "higher_ed": 0.3192,
+      "age_60plus": 0.2753,
+      "income_norm": 0.4595
+    },
+    {
+      "id": "62-03",
+      "dept_code": "62",
+      "urban_index": 0.1808,
+      "higher_ed": 0.3556,
+      "age_60plus": 0.2572,
+      "income_norm": 0.4243
+    },
+    {
+      "id": "62-04",
+      "dept_code": "62",
+      "urban_index": 0.3838,
+      "higher_ed": 0.4256,
+      "age_60plus": 0.2303,
+      "income_norm": 0.4243
+    },
+    {
+      "id": "62-05",
+      "dept_code": "62",
+      "urban_index": 0.2213,
+      "higher_ed": 0.3853,
+      "age_60plus": 0.2473,
+      "income_norm": 0.4069
+    },
+    {
+      "id": "62-06",
+      "dept_code": "62",
+      "urban_index": 0.1,
+      "higher_ed": 0.4002,
+      "age_60plus": 0.2705,
+      "income_norm": 0.3066
+    },
+    {
+      "id": "62-07",
+      "dept_code": "62",
+      "urban_index": 0.1123,
+      "higher_ed": 0.3001,
+      "age_60plus": 0.2275,
+      "income_norm": 0.2287
+    },
+    {
+      "id": "62-08",
+      "dept_code": "62",
+      "urban_index": 0.2132,
+      "higher_ed": 0.3403,
+      "age_60plus": 0.2117,
+      "income_norm": 0.3862
+    },
+    {
+      "id": "62-09",
+      "dept_code": "62",
+      "urban_index": 0.2517,
+      "higher_ed": 0.3907,
+      "age_60plus": 0.2586,
+      "income_norm": 0.4078
+    },
+    {
+      "id": "62-10",
+      "dept_code": "62",
+      "urban_index": 0.195,
+      "higher_ed": 0.3661,
+      "age_60plus": 0.2399,
+      "income_norm": 0.3452
+    },
+    {
+      "id": "62-11",
+      "dept_code": "62",
+      "urban_index": 0.1469,
+      "higher_ed": 0.2669,
+      "age_60plus": 0.2797,
+      "income_norm": 0.3127
+    },
+    {
+      "id": "62-12",
+      "dept_code": "62",
+      "urban_index": 0.1118,
+      "higher_ed": 0.2608,
+      "age_60plus": 0.2587,
+      "income_norm": 0.2871
+    },
+    {
+      "id": "63-01",
+      "dept_code": "63",
+      "urban_index": 0.2965,
+      "higher_ed": 0.4336,
+      "age_60plus": 0.2103,
+      "income_norm": 0.612
+    },
+    {
+      "id": "63-02",
+      "dept_code": "63",
+      "urban_index": 0.3793,
+      "higher_ed": 0.4841,
+      "age_60plus": 0.2164,
+      "income_norm": 0.4002
+    },
+    {
+      "id": "63-03",
+      "dept_code": "63",
+      "urban_index": 0.2612,
+      "higher_ed": 0.4135,
+      "age_60plus": 0.2565,
+      "income_norm": 0.3962
+    },
+    {
+      "id": "63-04",
+      "dept_code": "63",
+      "urban_index": 0.2785,
+      "higher_ed": 0.3883,
+      "age_60plus": 0.2449,
+      "income_norm": 0.4609
+    },
+    {
+      "id": "63-05",
+      "dept_code": "63",
+      "urban_index": 0.5795,
+      "higher_ed": 0.5746,
+      "age_60plus": 0.2125,
+      "income_norm": 0.5928
+    },
+    {
+      "id": "64-01",
+      "dept_code": "64",
+      "urban_index": 0.5753,
+      "higher_ed": 0.5673,
+      "age_60plus": 0.2055,
+      "income_norm": 0.5375
+    },
+    {
+      "id": "64-02",
+      "dept_code": "64",
+      "urban_index": 0.6106,
+      "higher_ed": 0.5767,
+      "age_60plus": 0.2216,
+      "income_norm": 0.6271
+    },
+    {
+      "id": "64-03",
+      "dept_code": "64",
+      "urban_index": 0.4592,
+      "higher_ed": 0.4884,
+      "age_60plus": 0.215,
+      "income_norm": 0.5634
+    },
+    {
+      "id": "64-04",
+      "dept_code": "64",
+      "urban_index": 0.4956,
+      "higher_ed": 0.5553,
+      "age_60plus": 0.2142,
+      "income_norm": 0.5906
+    },
+    {
+      "id": "64-05",
+      "dept_code": "64",
+      "urban_index": 0.4561,
+      "higher_ed": 0.549,
+      "age_60plus": 0.2425,
+      "income_norm": 0.5593
+    },
+    {
+      "id": "64-06",
+      "dept_code": "64",
+      "urban_index": 0.4611,
+      "higher_ed": 0.574,
+      "age_60plus": 0.253,
+      "income_norm": 0.5122
+    },
+    {
+      "id": "65-01",
+      "dept_code": "65",
+      "urban_index": 0.271,
+      "higher_ed": 0.426,
+      "age_60plus": 0.2405,
+      "income_norm": 0.4326
+    },
+    {
+      "id": "65-02",
+      "dept_code": "65",
+      "urban_index": 0.3667,
+      "higher_ed": 0.3697,
+      "age_60plus": 0.2567,
+      "income_norm": 0.4279
+    },
+    {
+      "id": "66-01",
+      "dept_code": "66",
+      "urban_index": 0.1,
+      "higher_ed": 0.3797,
+      "age_60plus": 0.2982,
+      "income_norm": 0.416
+    },
+    {
+      "id": "66-02",
+      "dept_code": "66",
+      "urban_index": 0.1,
+      "higher_ed": 0.3364,
+      "age_60plus": 0.2751,
+      "income_norm": 0.3392
+    },
+    {
+      "id": "66-03",
+      "dept_code": "66",
+      "urban_index": 0.2992,
+      "higher_ed": 0.3861,
+      "age_60plus": 0.2229,
+      "income_norm": 0.3961
+    },
+    {
+      "id": "66-04",
+      "dept_code": "66",
+      "urban_index": 0.2892,
+      "higher_ed": 0.3919,
+      "age_60plus": 0.208,
+      "income_norm": 0.3321
+    },
+    {
+      "id": "67-01",
+      "dept_code": "67",
+      "urban_index": 0.6213,
+      "higher_ed": 0.5327,
+      "age_60plus": 0.2317,
+      "income_norm": 0.5828
+    },
+    {
+      "id": "67-02",
+      "dept_code": "67",
+      "urban_index": 0.5789,
+      "higher_ed": 0.6163,
+      "age_60plus": 0.2793,
+      "income_norm": 0.6693
+    },
+    {
+      "id": "67-03",
+      "dept_code": "67",
+      "urban_index": 0.5915,
+      "higher_ed": 0.5144,
+      "age_60plus": 0.2602,
+      "income_norm": 0.7504
+    },
+    {
+      "id": "67-04",
+      "dept_code": "67",
+      "urban_index": 0.5576,
+      "higher_ed": 0.5337,
+      "age_60plus": 0.2725,
+      "income_norm": 0.612
+    },
+    {
+      "id": "67-05",
+      "dept_code": "67",
+      "urban_index": 0.373,
+      "higher_ed": 0.4969,
+      "age_60plus": 0.2777,
+      "income_norm": 0.6803
+    },
+    {
+      "id": "67-06",
+      "dept_code": "67",
+      "urban_index": 0.4226,
+      "higher_ed": 0.5314,
+      "age_60plus": 0.1839,
+      "income_norm": 0.626
+    },
+    {
+      "id": "67-07",
+      "dept_code": "67",
+      "urban_index": 0.4542,
+      "higher_ed": 0.6119,
+      "age_60plus": 0.2104,
+      "income_norm": 0.5095
+    },
+    {
+      "id": "67-08",
+      "dept_code": "67",
+      "urban_index": 0.3949,
+      "higher_ed": 0.5068,
+      "age_60plus": 0.2236,
+      "income_norm": 0.5778
+    },
+    {
+      "id": "67-09",
+      "dept_code": "67",
+      "urban_index": 0.4365,
+      "higher_ed": 0.4881,
+      "age_60plus": 0.2785,
+      "income_norm": 0.5053
+    },
+    {
+      "id": "68-01",
+      "dept_code": "68",
+      "urban_index": 0.2875,
+      "higher_ed": 0.3453,
+      "age_60plus": 0.3047,
+      "income_norm": 0.5881
+    },
+    {
+      "id": "68-02",
+      "dept_code": "68",
+      "urban_index": 0.4064,
+      "higher_ed": 0.4536,
+      "age_60plus": 0.2426,
+      "income_norm": 0.5386
+    },
+    {
+      "id": "68-03",
+      "dept_code": "68",
+      "urban_index": 0.1642,
+      "higher_ed": 0.3073,
+      "age_60plus": 0.2566,
+      "income_norm": 0.4126
+    },
+    {
+      "id": "68-04",
+      "dept_code": "68",
+      "urban_index": 0.2659,
+      "higher_ed": 0.3975,
+      "age_60plus": 0.27,
+      "income_norm": 0.5614
+    },
+    {
+      "id": "68-05",
+      "dept_code": "68",
+      "urban_index": 0.1206,
+      "higher_ed": 0.2982,
+      "age_60plus": 0.2293,
+      "income_norm": 0.5067
+    },
+    {
+      "id": "68-06",
+      "dept_code": "68",
+      "urban_index": 0.355,
+      "higher_ed": 0.42,
+      "age_60plus": 0.2596,
+      "income_norm": 0.4905
+    },
+    {
+      "id": "69-01",
+      "dept_code": "69",
+      "urban_index": 0.7213,
+      "higher_ed": 0.63,
+      "age_60plus": 0.1631,
+      "income_norm": 0.6276
+    },
+    {
+      "id": "69-02",
+      "dept_code": "69",
+      "urban_index": 0.6599,
+      "higher_ed": 0.5155,
+      "age_60plus": 0.2404,
+      "income_norm": 0.477
+    },
+    {
+      "id": "69-03",
+      "dept_code": "69",
+      "urban_index": 0.6677,
+      "higher_ed": 0.6387,
+      "age_60plus": 0.2412,
+      "income_norm": 0.6129
+    },
+    {
+      "id": "69-04",
+      "dept_code": "69",
+      "urban_index": 0.5649,
+      "higher_ed": 0.537,
+      "age_60plus": 0.1733,
+      "income_norm": 0.4875
+    },
+    {
+      "id": "69-05",
+      "dept_code": "69",
+      "urban_index": 0.6081,
+      "higher_ed": 0.5771,
+      "age_60plus": 0.1785,
+      "income_norm": 0.4452
+    },
+    {
+      "id": "69-06",
+      "dept_code": "69",
+      "urban_index": 0.5501,
+      "higher_ed": 0.4968,
+      "age_60plus": 0.2209,
+      "income_norm": 0.693
+    },
+    {
+      "id": "69-07",
+      "dept_code": "69",
+      "urban_index": 0.3295,
+      "higher_ed": 0.4295,
+      "age_60plus": 0.2253,
+      "income_norm": 0.4686
+    },
+    {
+      "id": "69-08",
+      "dept_code": "69",
+      "urban_index": 0.5399,
+      "higher_ed": 0.5537,
+      "age_60plus": 0.1658,
+      "income_norm": 0.5545
+    },
+    {
+      "id": "69-09",
+      "dept_code": "69",
+      "urban_index": 0.5868,
+      "higher_ed": 0.6188,
+      "age_60plus": 0.2118,
+      "income_norm": 0.5695
+    },
+    {
+      "id": "69-10",
+      "dept_code": "69",
+      "urban_index": 0.51,
+      "higher_ed": 0.5215,
+      "age_60plus": 0.1902,
+      "income_norm": 0.6063
+    },
+    {
+      "id": "69-11",
+      "dept_code": "69",
+      "urban_index": 0.5928,
+      "higher_ed": 0.6301,
+      "age_60plus": 0.2117,
+      "income_norm": 0.5275
+    },
+    {
+      "id": "69-12",
+      "dept_code": "69",
+      "urban_index": 0.2857,
+      "higher_ed": 0.4107,
+      "age_60plus": 0.2848,
+      "income_norm": 0.5332
+    },
+    {
+      "id": "69-13",
+      "dept_code": "69",
+      "urban_index": 0.6664,
+      "higher_ed": 0.6625,
+      "age_60plus": 0.1646,
+      "income_norm": 0.5376
+    },
+    {
+      "id": "69-14",
+      "dept_code": "69",
+      "urban_index": 0.6191,
+      "higher_ed": 0.6072,
+      "age_60plus": 0.1721,
+      "income_norm": 0.6144
+    },
+    {
+      "id": "70-01",
+      "dept_code": "70",
+      "urban_index": 0.1,
+      "higher_ed": 0.233,
+      "age_60plus": 0.2878,
+      "income_norm": 0.273
+    },
+    {
+      "id": "70-02",
+      "dept_code": "70",
+      "urban_index": 0.1075,
+      "higher_ed": 0.338,
+      "age_60plus": 0.2609,
+      "income_norm": 0.4565
+    },
+    {
+      "id": "71-01",
+      "dept_code": "71",
+      "urban_index": 0.3132,
+      "higher_ed": 0.4296,
+      "age_60plus": 0.1989,
+      "income_norm": 0.3584
+    },
+    {
+      "id": "71-02",
+      "dept_code": "71",
+      "urban_index": 0.3111,
+      "higher_ed": 0.4739,
+      "age_60plus": 0.257,
+      "income_norm": 0.3967
+    },
+    {
+      "id": "71-03",
+      "dept_code": "71",
+      "urban_index": 0.3716,
+      "higher_ed": 0.457,
+      "age_60plus": 0.2586,
+      "income_norm": 0.5654
+    },
+    {
+      "id": "71-04",
+      "dept_code": "71",
+      "urban_index": 0.3128,
+      "higher_ed": 0.4202,
+      "age_60plus": 0.2812,
+      "income_norm": 0.4997
+    },
+    {
+      "id": "71-05",
+      "dept_code": "71",
+      "urban_index": 0.3902,
+      "higher_ed": 0.4691,
+      "age_60plus": 0.1746,
+      "income_norm": 0.3946
+    },
+    {
+      "id": "72-01",
+      "dept_code": "72",
+      "urban_index": 0.2379,
+      "higher_ed": 0.4065,
+      "age_60plus": 0.2275,
+      "income_norm": 0.5656
+    },
+    {
+      "id": "72-02",
+      "dept_code": "72",
+      "urban_index": 0.1623,
+      "higher_ed": 0.3642,
+      "age_60plus": 0.3174,
+      "income_norm": 0.4114
+    },
+    {
+      "id": "72-03",
+      "dept_code": "72",
+      "urban_index": 0.4605,
+      "higher_ed": 0.6046,
+      "age_60plus": 0.2207,
+      "income_norm": 0.4803
+    },
+    {
+      "id": "72-04",
+      "dept_code": "72",
+      "urban_index": 0.3193,
+      "higher_ed": 0.3607,
+      "age_60plus": 0.2443,
+      "income_norm": 0.4579
+    },
+    {
+      "id": "72-05",
+      "dept_code": "72",
+      "urban_index": 0.321,
+      "higher_ed": 0.4274,
+      "age_60plus": 0.3022,
+      "income_norm": 0.618
+    },
+    {
+      "id": "73-01",
+      "dept_code": "73",
+      "urban_index": 0.5162,
+      "higher_ed": 0.5732,
+      "age_60plus": 0.2126,
+      "income_norm": 0.6057
+    },
+    {
+      "id": "73-02",
+      "dept_code": "73",
+      "urban_index": 0.4836,
+      "higher_ed": 0.5352,
+      "age_60plus": 0.1913,
+      "income_norm": 0.6023
+    },
+    {
+      "id": "73-03",
+      "dept_code": "73",
+      "urban_index": 0.456,
+      "higher_ed": 0.5091,
+      "age_60plus": 0.2306,
+      "income_norm": 0.488
+    },
+    {
+      "id": "73-04",
+      "dept_code": "73",
+      "urban_index": 0.4932,
+      "higher_ed": 0.5012,
+      "age_60plus": 0.2265,
+      "income_norm": 0.6974
+    },
+    {
+      "id": "74-01",
+      "dept_code": "74",
+      "urban_index": 0.5068,
+      "higher_ed": 0.5541,
+      "age_60plus": 0.2345,
+      "income_norm": 0.6373
+    },
+    {
+      "id": "74-02",
+      "dept_code": "74",
+      "urban_index": 0.5127,
+      "higher_ed": 0.5058,
+      "age_60plus": 0.2805,
+      "income_norm": 0.6462
+    },
+    {
+      "id": "74-03",
+      "dept_code": "74",
+      "urban_index": 0.4467,
+      "higher_ed": 0.4502,
+      "age_60plus": 0.2349,
+      "income_norm": 0.5174
+    },
+    {
+      "id": "74-04",
+      "dept_code": "74",
+      "urban_index": 0.603,
+      "higher_ed": 0.5978,
+      "age_60plus": 0.2635,
+      "income_norm": 0.6223
+    },
+    {
+      "id": "74-05",
+      "dept_code": "74",
+      "urban_index": 0.2815,
+      "higher_ed": 0.4248,
+      "age_60plus": 0.3161,
+      "income_norm": 0.5427
+    },
+    {
+      "id": "74-06",
+      "dept_code": "74",
+      "urban_index": 0.5044,
+      "higher_ed": 0.5782,
+      "age_60plus": 0.2397,
+      "income_norm": 0.5956
+    },
+    {
+      "id": "75-01",
+      "dept_code": "75",
+      "urban_index": 0.7656,
+      "higher_ed": 0.6257,
+      "age_60plus": 0.1618,
+      "income_norm": 0.6382
+    },
+    {
+      "id": "75-02",
+      "dept_code": "75",
+      "urban_index": 0.7471,
+      "higher_ed": 0.6812,
+      "age_60plus": 0.188,
+      "income_norm": 0.7232
+    },
+    {
+      "id": "75-03",
+      "dept_code": "75",
+      "urban_index": 0.7349,
+      "higher_ed": 0.6912,
+      "age_60plus": 0.1524,
+      "income_norm": 0.7598
+    },
+    {
+      "id": "75-04",
+      "dept_code": "75",
+      "urban_index": 0.7504,
+      "higher_ed": 0.5855,
+      "age_60plus": 0.2084,
+      "income_norm": 0.6983
+    },
+    {
+      "id": "75-05",
+      "dept_code": "75",
+      "urban_index": 0.705,
+      "higher_ed": 0.5928,
+      "age_60plus": 0.1928,
+      "income_norm": 0.6549
+    },
+    {
+      "id": "75-06",
+      "dept_code": "75",
+      "urban_index": 0.6505,
+      "higher_ed": 0.6105,
+      "age_60plus": 0.2152,
+      "income_norm": 0.6865
+    },
+    {
+      "id": "75-07",
+      "dept_code": "75",
+      "urban_index": 0.7533,
+      "higher_ed": 0.6155,
+      "age_60plus": 0.1953,
+      "income_norm": 0.6639
+    },
+    {
+      "id": "75-08",
+      "dept_code": "75",
+      "urban_index": 0.5426,
+      "higher_ed": 0.5931,
+      "age_60plus": 0.1683,
+      "income_norm": 0.6007
+    },
+    {
+      "id": "75-09",
+      "dept_code": "75",
+      "urban_index": 0.6166,
+      "higher_ed": 0.5798,
+      "age_60plus": 0.1898,
+      "income_norm": 0.718
+    },
+    {
+      "id": "75-10",
+      "dept_code": "75",
+      "urban_index": 0.5784,
+      "higher_ed": 0.5142,
+      "age_60plus": 0.2438,
+      "income_norm": 0.7099
+    },
+    {
+      "id": "75-11",
+      "dept_code": "75",
+      "urban_index": 0.5304,
+      "higher_ed": 0.5728,
+      "age_60plus": 0.2335,
+      "income_norm": 0.5185
+    },
+    {
+      "id": "75-12",
+      "dept_code": "75",
+      "urban_index": 0.7194,
+      "higher_ed": 0.6061,
+      "age_60plus": 0.1789,
+      "income_norm": 0.6351
+    },
+    {
+      "id": "75-13",
+      "dept_code": "75",
+      "urban_index": 0.5731,
+      "higher_ed": 0.5234,
+      "age_60plus": 0.2336,
+      "income_norm": 0.5793
+    },
+    {
+      "id": "75-14",
+      "dept_code": "75",
+      "urban_index": 0.7316,
+      "higher_ed": 0.6051,
+      "age_60plus": 0.2417,
+      "income_norm": 0.6802
+    },
+    {
+      "id": "75-15",
+      "dept_code": "75",
+      "urban_index": 0.6718,
+      "higher_ed": 0.584,
+      "age_60plus": 0.1876,
+      "income_norm": 0.6792
+    },
+    {
+      "id": "75-16",
+      "dept_code": "75",
+      "urban_index": 0.6545,
+      "higher_ed": 0.5811,
+      "age_60plus": 0.1601,
+      "income_norm": 0.6076
+    },
+    {
+      "id": "75-17",
+      "dept_code": "75",
+      "urban_index": 0.7092,
+      "higher_ed": 0.6222,
+      "age_60plus": 0.1989,
+      "income_norm": 0.5357
+    },
+    {
+      "id": "75-18",
+      "dept_code": "75",
+      "urban_index": 0.8194,
+      "higher_ed": 0.6264,
+      "age_60plus": 0.2335,
+      "income_norm": 0.6239
+    },
+    {
+      "id": "76-01",
+      "dept_code": "76",
+      "urban_index": 0.4828,
+      "higher_ed": 0.514,
+      "age_60plus": 0.1965,
+      "income_norm": 0.4348
+    },
+    {
+      "id": "76-02",
+      "dept_code": "76",
+      "urban_index": 0.4647,
+      "higher_ed": 0.4107,
+      "age_60plus": 0.1991,
+      "income_norm": 0.4265
+    },
+    {
+      "id": "76-03",
+      "dept_code": "76",
+      "urban_index": 0.4989,
+      "higher_ed": 0.5007,
+      "age_60plus": 0.189,
+      "income_norm": 0.448
+    },
+    {
+      "id": "76-04",
+      "dept_code": "76",
+      "urban_index": 0.2537,
+      "higher_ed": 0.3841,
+      "age_60plus": 0.2144,
+      "income_norm": 0.373
+    },
+    {
+      "id": "76-05",
+      "dept_code": "76",
+      "urban_index": 0.2327,
+      "higher_ed": 0.3674,
+      "age_60plus": 0.1909,
+      "income_norm": 0.3201
+    },
+    {
+      "id": "76-06",
+      "dept_code": "76",
+      "urban_index": 0.1,
+      "higher_ed": 0.2862,
+      "age_60plus": 0.3103,
+      "income_norm": 0.2475
+    },
+    {
+      "id": "76-07",
+      "dept_code": "76",
+      "urban_index": 0.3183,
+      "higher_ed": 0.4115,
+      "age_60plus": 0.2321,
+      "income_norm": 0.3629
+    },
+    {
+      "id": "76-08",
+      "dept_code": "76",
+      "urban_index": 0.3731,
+      "higher_ed": 0.4448,
+      "age_60plus": 0.2194,
+      "income_norm": 0.448
+    },
+    {
+      "id": "76-09",
+      "dept_code": "76",
+      "urban_index": 0.2149,
+      "higher_ed": 0.3658,
+      "age_60plus": 0.2601,
+      "income_norm": 0.4151
+    },
+    {
+      "id": "76-10",
+      "dept_code": "76",
+      "urban_index": 0.2932,
+      "higher_ed": 0.3758,
+      "age_60plus": 0.2481,
+      "income_norm": 0.3994
+    },
+    {
+      "id": "77-01",
+      "dept_code": "77",
+      "urban_index": 0.5398,
+      "higher_ed": 0.4816,
+      "age_60plus": 0.231,
+      "income_norm": 0.4831
+    },
+    {
+      "id": "77-02",
+      "dept_code": "77",
+      "urban_index": 0.4445,
+      "higher_ed": 0.5946,
+      "age_60plus": 0.2059,
+      "income_norm": 0.3812
+    },
+    {
+      "id": "77-03",
+      "dept_code": "77",
+      "urban_index": 0.4846,
+      "higher_ed": 0.5446,
+      "age_60plus": 0.2421,
+      "income_norm": 0.5044
+    },
+    {
+      "id": "77-04",
+      "dept_code": "77",
+      "urban_index": 0.4095,
+      "higher_ed": 0.4323,
+      "age_60plus": 0.197,
+      "income_norm": 0.5044
+    },
+    {
+      "id": "77-05",
+      "dept_code": "77",
+      "urban_index": 0.2392,
+      "higher_ed": 0.422,
+      "age_60plus": 0.2095,
+      "income_norm": 0.3192
+    },
+    {
+      "id": "77-06",
+      "dept_code": "77",
+      "urban_index": 0.389,
+      "higher_ed": 0.5343,
+      "age_60plus": 0.2914,
+      "income_norm": 0.3162
+    },
+    {
+      "id": "77-07",
+      "dept_code": "77",
+      "urban_index": 0.2602,
+      "higher_ed": 0.3824,
+      "age_60plus": 0.2247,
+      "income_norm": 0.3377
+    },
+    {
+      "id": "77-08",
+      "dept_code": "77",
+      "urban_index": 0.2927,
+      "higher_ed": 0.3795,
+      "age_60plus": 0.2205,
+      "income_norm": 0.3788
+    },
+    {
+      "id": "77-09",
+      "dept_code": "77",
+      "urban_index": 0.3168,
+      "higher_ed": 0.4165,
+      "age_60plus": 0.1968,
+      "income_norm": 0.1889
+    },
+    {
+      "id": "77-10",
+      "dept_code": "77",
+      "urban_index": 0.3019,
+      "higher_ed": 0.4225,
+      "age_60plus": 0.2678,
+      "income_norm": 0.4989
+    },
+    {
+      "id": "77-11",
+      "dept_code": "77",
+      "urban_index": 0.3207,
+      "higher_ed": 0.3929,
+      "age_60plus": 0.2321,
+      "income_norm": 0.3972
+    },
+    {
+      "id": "78-01",
+      "dept_code": "78",
+      "urban_index": 0.3896,
+      "higher_ed": 0.4874,
+      "age_60plus": 0.2353,
+      "income_norm": 0.554
+    },
+    {
+      "id": "78-02",
+      "dept_code": "78",
+      "urban_index": 0.3795,
+      "higher_ed": 0.4323,
+      "age_60plus": 0.2819,
+      "income_norm": 0.5996
+    },
+    {
+      "id": "78-03",
+      "dept_code": "78",
+      "urban_index": 0.4776,
+      "higher_ed": 0.6171,
+      "age_60plus": 0.1889,
+      "income_norm": 0.6785
+    },
+    {
+      "id": "78-04",
+      "dept_code": "78",
+      "urban_index": 0.5205,
+      "higher_ed": 0.597,
+      "age_60plus": 0.2207,
+      "income_norm": 0.6437
+    },
+    {
+      "id": "78-05",
+      "dept_code": "78",
+      "urban_index": 0.572,
+      "higher_ed": 0.5974,
+      "age_60plus": 0.1704,
+      "income_norm": 0.6236
+    },
+    {
+      "id": "78-06",
+      "dept_code": "78",
+      "urban_index": 0.497,
+      "higher_ed": 0.4916,
+      "age_60plus": 0.2126,
+      "income_norm": 0.6171
+    },
+    {
+      "id": "78-07",
+      "dept_code": "78",
+      "urban_index": 0.5653,
+      "higher_ed": 0.5489,
+      "age_60plus": 0.2349,
+      "income_norm": 0.5248
+    },
+    {
+      "id": "78-08",
+      "dept_code": "78",
+      "urban_index": 0.4328,
+      "higher_ed": 0.4864,
+      "age_60plus": 0.2233,
+      "income_norm": 0.6649
+    },
+    {
+      "id": "78-09",
+      "dept_code": "78",
+      "urban_index": 0.4898,
+      "higher_ed": 0.5481,
+      "age_60plus": 0.2223,
+      "income_norm": 0.5811
+    },
+    {
+      "id": "78-10",
+      "dept_code": "78",
+      "urban_index": 0.2723,
+      "higher_ed": 0.4178,
+      "age_60plus": 0.2941,
+      "income_norm": 0.5913
+    },
+    {
+      "id": "78-11",
+      "dept_code": "78",
+      "urban_index": 0.5255,
+      "higher_ed": 0.6198,
+      "age_60plus": 0.1763,
+      "income_norm": 0.6461
+    },
+    {
+      "id": "78-12",
+      "dept_code": "78",
+      "urban_index": 0.5452,
+      "higher_ed": 0.551,
+      "age_60plus": 0.2497,
+      "income_norm": 0.6596
+    },
+    {
+      "id": "79-01",
+      "dept_code": "79",
+      "urban_index": 0.3931,
+      "higher_ed": 0.5394,
+      "age_60plus": 0.2299,
+      "income_norm": 0.6763
+    },
+    {
+      "id": "79-02",
+      "dept_code": "79",
+      "urban_index": 0.4148,
+      "higher_ed": 0.4451,
+      "age_60plus": 0.2681,
+      "income_norm": 0.539
+    },
+    {
+      "id": "79-03",
+      "dept_code": "79",
+      "urban_index": 0.421,
+      "higher_ed": 0.5689,
+      "age_60plus": 0.2441,
+      "income_norm": 0.613
+    },
+    {
+      "id": "80-01",
+      "dept_code": "80",
+      "urban_index": 0.1851,
+      "higher_ed": 0.3156,
+      "age_60plus": 0.2597,
+      "income_norm": 0.3382
+    },
+    {
+      "id": "80-02",
+      "dept_code": "80",
+      "urban_index": 0.1,
+      "higher_ed": 0.2812,
+      "age_60plus": 0.2385,
+      "income_norm": 0.3259
+    },
+    {
+      "id": "80-03",
+      "dept_code": "80",
+      "urban_index": 0.2045,
+      "higher_ed": 0.3984,
+      "age_60plus": 0.2252,
+      "income_norm": 0.4121
+    },
+    {
+      "id": "80-04",
+      "dept_code": "80",
+      "urban_index": 0.2395,
+      "higher_ed": 0.3477,
+      "age_60plus": 0.2285,
+      "income_norm": 0.4234
+    },
+    {
+      "id": "80-05",
+      "dept_code": "80",
+      "urban_index": 0.2071,
+      "higher_ed": 0.3511,
+      "age_60plus": 0.298,
+      "income_norm": 0.4761
+    },
+    {
+      "id": "81-01",
+      "dept_code": "81",
+      "urban_index": 0.3132,
+      "higher_ed": 0.4026,
+      "age_60plus": 0.2484,
+      "income_norm": 0.4287
+    },
+    {
+      "id": "81-02",
+      "dept_code": "81",
+      "urban_index": 0.1707,
+      "higher_ed": 0.4011,
+      "age_60plus": 0.2657,
+      "income_norm": 0.436
+    },
+    {
+      "id": "81-03",
+      "dept_code": "81",
+      "urban_index": 0.3663,
+      "higher_ed": 0.3986,
+      "age_60plus": 0.215,
+      "income_norm": 0.4211
+    },
+    {
+      "id": "82-01",
+      "dept_code": "82",
+      "urban_index": 0.1384,
+      "higher_ed": 0.3121,
+      "age_60plus": 0.2693,
+      "income_norm": 0.3602
+    },
+    {
+      "id": "82-02",
+      "dept_code": "82",
+      "urban_index": 0.1288,
+      "higher_ed": 0.3013,
+      "age_60plus": 0.1952,
+      "income_norm": 0.4702
+    },
+    {
+      "id": "83-01",
+      "dept_code": "83",
+      "urban_index": 0.2845,
+      "higher_ed": 0.4402,
+      "age_60plus": 0.2534,
+      "income_norm": 0.3731
+    },
+    {
+      "id": "83-02",
+      "dept_code": "83",
+      "urban_index": 0.215,
+      "higher_ed": 0.3391,
+      "age_60plus": 0.2801,
+      "income_norm": 0.3988
+    },
+    {
+      "id": "83-03",
+      "dept_code": "83",
+      "urban_index": 0.1191,
+      "higher_ed": 0.3684,
+      "age_60plus": 0.2411,
+      "income_norm": 0.3971
+    },
+    {
+      "id": "83-04",
+      "dept_code": "83",
+      "urban_index": 0.1322,
+      "higher_ed": 0.2416,
+      "age_60plus": 0.2489,
+      "income_norm": 0.2486
+    },
+    {
+      "id": "83-05",
+      "dept_code": "83",
+      "urban_index": 0.1915,
+      "higher_ed": 0.4134,
+      "age_60plus": 0.2749,
+      "income_norm": 0.4142
+    },
+    {
+      "id": "83-06",
+      "dept_code": "83",
+      "urban_index": 0.1,
+      "higher_ed": 0.3686,
+      "age_60plus": 0.2757,
+      "income_norm": 0.3792
+    },
+    {
+      "id": "83-07",
+      "dept_code": "83",
+      "urban_index": 0.1,
+      "higher_ed": 0.3563,
+      "age_60plus": 0.2694,
+      "income_norm": 0.2223
+    },
+    {
+      "id": "83-08",
+      "dept_code": "83",
+      "urban_index": 0.1,
+      "higher_ed": 0.335,
+      "age_60plus": 0.2649,
+      "income_norm": 0.3483
+    },
+    {
+      "id": "84-01",
+      "dept_code": "84",
+      "urban_index": 0.1,
+      "higher_ed": 0.2942,
+      "age_60plus": 0.232,
+      "income_norm": 0.3542
+    },
+    {
+      "id": "84-02",
+      "dept_code": "84",
+      "urban_index": 0.1,
+      "higher_ed": 0.3487,
+      "age_60plus": 0.3267,
+      "income_norm": 0.3037
+    },
+    {
+      "id": "84-03",
+      "dept_code": "84",
+      "urban_index": 0.1,
+      "higher_ed": 0.35,
+      "age_60plus": 0.2693,
+      "income_norm": 0.3835
+    },
+    {
+      "id": "84-04",
+      "dept_code": "84",
+      "urban_index": 0.1928,
+      "higher_ed": 0.3322,
+      "age_60plus": 0.2437,
+      "income_norm": 0.4149
+    },
+    {
+      "id": "84-05",
+      "dept_code": "84",
+      "urban_index": 0.1,
+      "higher_ed": 0.3113,
+      "age_60plus": 0.2716,
+      "income_norm": 0.3719
+    },
+    {
+      "id": "85-01",
+      "dept_code": "85",
+      "urban_index": 0.5083,
+      "higher_ed": 0.5706,
+      "age_60plus": 0.2096,
+      "income_norm": 0.7265
+    },
+    {
+      "id": "85-02",
+      "dept_code": "85",
+      "urban_index": 0.5898,
+      "higher_ed": 0.5346,
+      "age_60plus": 0.15,
+      "income_norm": 0.6178
+    },
+    {
+      "id": "85-03",
+      "dept_code": "85",
+      "urban_index": 0.5628,
+      "higher_ed": 0.6157,
+      "age_60plus": 0.2364,
+      "income_norm": 0.6468
+    },
+    {
+      "id": "85-04",
+      "dept_code": "85",
+      "urban_index": 0.5015,
+      "higher_ed": 0.4937,
+      "age_60plus": 0.15,
+      "income_norm": 0.5944
+    },
+    {
+      "id": "85-05",
+      "dept_code": "85",
+      "urban_index": 0.4543,
+      "higher_ed": 0.5074,
+      "age_60plus": 0.2121,
+      "income_norm": 0.725
+    },
+    {
+      "id": "86-01",
+      "dept_code": "86",
+      "urban_index": 0.4199,
+      "higher_ed": 0.5121,
+      "age_60plus": 0.2055,
+      "income_norm": 0.4074
+    },
+    {
+      "id": "86-02",
+      "dept_code": "86",
+      "urban_index": 0.4824,
+      "higher_ed": 0.4287,
+      "age_60plus": 0.1866,
+      "income_norm": 0.5097
+    },
+    {
+      "id": "86-03",
+      "dept_code": "86",
+      "urban_index": 0.486,
+      "higher_ed": 0.4933,
+      "age_60plus": 0.1938,
+      "income_norm": 0.47
+    },
+    {
+      "id": "86-04",
+      "dept_code": "86",
+      "urban_index": 0.4311,
+      "higher_ed": 0.4708,
+      "age_60plus": 0.1936,
+      "income_norm": 0.5346
+    },
+    {
+      "id": "87-01",
+      "dept_code": "87",
+      "urban_index": 0.4822,
+      "higher_ed": 0.472,
+      "age_60plus": 0.15,
+      "income_norm": 0.5191
+    },
+    {
+      "id": "87-02",
+      "dept_code": "87",
+      "urban_index": 0.3566,
+      "higher_ed": 0.3974,
+      "age_60plus": 0.2064,
+      "income_norm": 0.513
+    },
+    {
+      "id": "87-03",
+      "dept_code": "87",
+      "urban_index": 0.2521,
+      "higher_ed": 0.3698,
+      "age_60plus": 0.187,
+      "income_norm": 0.4652
+    },
+    {
+      "id": "88-01",
+      "dept_code": "88",
+      "urban_index": 0.2276,
+      "higher_ed": 0.4276,
+      "age_60plus": 0.2723,
+      "income_norm": 0.3878
+    },
+    {
+      "id": "88-02",
+      "dept_code": "88",
+      "urban_index": 0.1,
+      "higher_ed": 0.2531,
+      "age_60plus": 0.2991,
+      "income_norm": 0.3678
+    },
+    {
+      "id": "88-03",
+      "dept_code": "88",
+      "urban_index": 0.2636,
+      "higher_ed": 0.3745,
+      "age_60plus": 0.2648,
+      "income_norm": 0.4597
+    },
+    {
+      "id": "88-04",
+      "dept_code": "88",
+      "urban_index": 0.1062,
+      "higher_ed": 0.4086,
+      "age_60plus": 0.2546,
+      "income_norm": 0.3059
+    },
+    {
+      "id": "89-01",
+      "dept_code": "89",
+      "urban_index": 0.1,
+      "higher_ed": 0.3029,
+      "age_60plus": 0.2361,
+      "income_norm": 0.3515
+    },
+    {
+      "id": "89-02",
+      "dept_code": "89",
+      "urban_index": 0.1262,
+      "higher_ed": 0.2776,
+      "age_60plus": 0.2559,
+      "income_norm": 0.2613
+    },
+    {
+      "id": "89-03",
+      "dept_code": "89",
+      "urban_index": 0.1188,
+      "higher_ed": 0.3137,
+      "age_60plus": 0.2221,
+      "income_norm": 0.2931
+    },
+    {
+      "id": "90-01",
+      "dept_code": "90",
+      "urban_index": 0.2405,
+      "higher_ed": 0.3888,
+      "age_60plus": 0.2749,
+      "income_norm": 0.4659
+    },
+    {
+      "id": "90-02",
+      "dept_code": "90",
+      "urban_index": 0.1684,
+      "higher_ed": 0.3453,
+      "age_60plus": 0.2715,
+      "income_norm": 0.4844
+    },
+    {
+      "id": "91-01",
+      "dept_code": "91",
+      "urban_index": 0.5544,
+      "higher_ed": 0.5383,
+      "age_60plus": 0.207,
+      "income_norm": 0.4882
+    },
+    {
+      "id": "91-02",
+      "dept_code": "91",
+      "urban_index": 0.7287,
+      "higher_ed": 0.557,
+      "age_60plus": 0.15,
+      "income_norm": 0.6129
+    },
+    {
+      "id": "91-03",
+      "dept_code": "91",
+      "urban_index": 0.6483,
+      "higher_ed": 0.5818,
+      "age_60plus": 0.15,
+      "income_norm": 0.6107
+    },
+    {
+      "id": "91-04",
+      "dept_code": "91",
+      "urban_index": 0.6029,
+      "higher_ed": 0.5267,
+      "age_60plus": 0.1622,
+      "income_norm": 0.4964
+    },
+    {
+      "id": "91-05",
+      "dept_code": "91",
+      "urban_index": 0.5482,
+      "higher_ed": 0.5085,
+      "age_60plus": 0.2147,
+      "income_norm": 0.5704
+    },
+    {
+      "id": "91-06",
+      "dept_code": "91",
+      "urban_index": 0.571,
+      "higher_ed": 0.5048,
+      "age_60plus": 0.196,
+      "income_norm": 0.5465
+    },
+    {
+      "id": "91-07",
+      "dept_code": "91",
+      "urban_index": 0.4557,
+      "higher_ed": 0.5053,
+      "age_60plus": 0.2586,
+      "income_norm": 0.4687
+    },
+    {
+      "id": "91-08",
+      "dept_code": "91",
+      "urban_index": 0.4266,
+      "higher_ed": 0.4358,
+      "age_60plus": 0.1674,
+      "income_norm": 0.5469
+    },
+    {
+      "id": "91-09",
+      "dept_code": "91",
+      "urban_index": 0.6488,
+      "higher_ed": 0.5647,
+      "age_60plus": 0.1718,
+      "income_norm": 0.4286
+    },
+    {
+      "id": "91-10",
+      "dept_code": "91",
+      "urban_index": 0.339,
+      "higher_ed": 0.4582,
+      "age_60plus": 0.1768,
+      "income_norm": 0.4309
+    },
+    {
+      "id": "92-01",
+      "dept_code": "92",
+      "urban_index": 0.3071,
+      "higher_ed": 0.422,
+      "age_60plus": 0.2405,
+      "income_norm": 0.6799
+    },
+    {
+      "id": "92-02",
+      "dept_code": "92",
+      "urban_index": 0.4867,
+      "higher_ed": 0.4947,
+      "age_60plus": 0.2648,
+      "income_norm": 0.6604
+    },
+    {
+      "id": "92-03",
+      "dept_code": "92",
+      "urban_index": 0.5801,
+      "higher_ed": 0.6267,
+      "age_60plus": 0.2109,
+      "income_norm": 0.5888
+    },
+    {
+      "id": "92-04",
+      "dept_code": "92",
+      "urban_index": 0.6018,
+      "higher_ed": 0.5316,
+      "age_60plus": 0.1863,
+      "income_norm": 0.6118
+    },
+    {
+      "id": "92-05",
+      "dept_code": "92",
+      "urban_index": 0.3378,
+      "higher_ed": 0.4968,
+      "age_60plus": 0.2775,
+      "income_norm": 0.5071
+    },
+    {
+      "id": "92-06",
+      "dept_code": "92",
+      "urban_index": 0.4264,
+      "higher_ed": 0.4963,
+      "age_60plus": 0.325,
+      "income_norm": 0.6012
+    },
+    {
+      "id": "92-07",
+      "dept_code": "92",
+      "urban_index": 0.6472,
+      "higher_ed": 0.5405,
+      "age_60plus": 0.206,
+      "income_norm": 0.6951
+    },
+    {
+      "id": "92-08",
+      "dept_code": "92",
+      "urban_index": 0.6034,
+      "higher_ed": 0.6672,
+      "age_60plus": 0.2248,
+      "income_norm": 0.5636
+    },
+    {
+      "id": "92-09",
+      "dept_code": "92",
+      "urban_index": 0.5818,
+      "higher_ed": 0.5466,
+      "age_60plus": 0.247,
+      "income_norm": 0.6464
+    },
+    {
+      "id": "92-10",
+      "dept_code": "92",
+      "urban_index": 0.5851,
+      "higher_ed": 0.5863,
+      "age_60plus": 0.1714,
+      "income_norm": 0.6072
+    },
+    {
+      "id": "92-11",
+      "dept_code": "92",
+      "urban_index": 0.7044,
+      "higher_ed": 0.6595,
+      "age_60plus": 0.231,
+      "income_norm": 0.6657
+    },
+    {
+      "id": "92-12",
+      "dept_code": "92",
+      "urban_index": 0.3319,
+      "higher_ed": 0.4225,
+      "age_60plus": 0.2234,
+      "income_norm": 0.5975
+    },
+    {
+      "id": "92-13",
+      "dept_code": "92",
+      "urban_index": 0.4243,
+      "higher_ed": 0.4557,
+      "age_60plus": 0.2844,
+      "income_norm": 0.5853
+    },
+    {
+      "id": "93-01",
+      "dept_code": "93",
+      "urban_index": 0.8985,
+      "higher_ed": 0.6297,
+      "age_60plus": 0.1954,
+      "income_norm": 0.2995
+    },
+    {
+      "id": "93-02",
+      "dept_code": "93",
+      "urban_index": 0.8693,
+      "higher_ed": 0.5925,
+      "age_60plus": 0.15,
+      "income_norm": 0.4465
+    },
+    {
+      "id": "93-03",
+      "dept_code": "93",
+      "urban_index": 0.7749,
+      "higher_ed": 0.5804,
+      "age_60plus": 0.1936,
+      "income_norm": 0.2303
+    },
+    {
+      "id": "93-04",
+      "dept_code": "93",
+      "urban_index": 0.9306,
+      "higher_ed": 0.6103,
+      "age_60plus": 0.15,
+      "income_norm": 0.2847
+    },
+    {
+      "id": "93-05",
+      "dept_code": "93",
+      "urban_index": 0.7371,
+      "higher_ed": 0.525,
+      "age_60plus": 0.15,
+      "income_norm": 0.272
+    },
+    {
+      "id": "93-06",
+      "dept_code": "93",
+      "urban_index": 0.6684,
+      "higher_ed": 0.5354,
+      "age_60plus": 0.1578,
+      "income_norm": 0.2662
+    },
+    {
+      "id": "93-07",
+      "dept_code": "93",
+      "urban_index": 0.7964,
+      "higher_ed": 0.6026,
+      "age_60plus": 0.15,
+      "income_norm": 0.3574
+    },
+    {
+      "id": "93-08",
+      "dept_code": "93",
+      "urban_index": 0.5322,
+      "higher_ed": 0.5077,
+      "age_60plus": 0.1772,
+      "income_norm": 0.3524
+    },
+    {
+      "id": "93-09",
+      "dept_code": "93",
+      "urban_index": 0.626,
+      "higher_ed": 0.5914,
+      "age_60plus": 0.1972,
+      "income_norm": 0.4364
+    },
+    {
+      "id": "93-10",
+      "dept_code": "93",
+      "urban_index": 0.7988,
+      "higher_ed": 0.57,
+      "age_60plus": 0.1976,
+      "income_norm": 0.2674
+    },
+    {
+      "id": "93-11",
+      "dept_code": "93",
+      "urban_index": 0.7005,
+      "higher_ed": 0.5791,
+      "age_60plus": 0.182,
+      "income_norm": 0.3825
+    },
+    {
+      "id": "93-12",
+      "dept_code": "93",
+      "urban_index": 0.6654,
+      "higher_ed": 0.6027,
+      "age_60plus": 0.1696,
+      "income_norm": 0.2899
+    },
+    {
+      "id": "94-01",
+      "dept_code": "94",
+      "urban_index": 0.5764,
+      "higher_ed": 0.5228,
+      "age_60plus": 0.1929,
+      "income_norm": 0.4502
+    },
+    {
+      "id": "94-02",
+      "dept_code": "94",
+      "urban_index": 0.5936,
+      "higher_ed": 0.6114,
+      "age_60plus": 0.1905,
+      "income_norm": 0.5255
+    },
+    {
+      "id": "94-03",
+      "dept_code": "94",
+      "urban_index": 0.6324,
+      "higher_ed": 0.5457,
+      "age_60plus": 0.2297,
+      "income_norm": 0.5985
+    },
+    {
+      "id": "94-04",
+      "dept_code": "94",
+      "urban_index": 0.5089,
+      "higher_ed": 0.5447,
+      "age_60plus": 0.2169,
+      "income_norm": 0.4804
+    },
+    {
+      "id": "94-05",
+      "dept_code": "94",
+      "urban_index": 0.6373,
+      "higher_ed": 0.5152,
+      "age_60plus": 0.1872,
+      "income_norm": 0.5433
+    },
+    {
+      "id": "94-06",
+      "dept_code": "94",
+      "urban_index": 0.5633,
+      "higher_ed": 0.5798,
+      "age_60plus": 0.2013,
+      "income_norm": 0.4537
+    },
+    {
+      "id": "94-07",
+      "dept_code": "94",
+      "urban_index": 0.3699,
+      "higher_ed": 0.4152,
+      "age_60plus": 0.2047,
+      "income_norm": 0.4876
+    },
+    {
+      "id": "94-08",
+      "dept_code": "94",
+      "urban_index": 0.5664,
+      "higher_ed": 0.5811,
+      "age_60plus": 0.1537,
+      "income_norm": 0.4511
+    },
+    {
+      "id": "94-09",
+      "dept_code": "94",
+      "urban_index": 0.5845,
+      "higher_ed": 0.6145,
+      "age_60plus": 0.2024,
+      "income_norm": 0.5308
+    },
+    {
+      "id": "94-10",
+      "dept_code": "94",
+      "urban_index": 0.687,
+      "higher_ed": 0.564,
+      "age_60plus": 0.1982,
+      "income_norm": 0.4313
+    },
+    {
+      "id": "94-11",
+      "dept_code": "94",
+      "urban_index": 0.5455,
+      "higher_ed": 0.4844,
+      "age_60plus": 0.2068,
+      "income_norm": 0.4776
+    },
+    {
+      "id": "95-01",
+      "dept_code": "95",
+      "urban_index": 0.6757,
+      "higher_ed": 0.5693,
+      "age_60plus": 0.2195,
+      "income_norm": 0.4712
+    },
+    {
+      "id": "95-02",
+      "dept_code": "95",
+      "urban_index": 0.6455,
+      "higher_ed": 0.6387,
+      "age_60plus": 0.1981,
+      "income_norm": 0.519
+    },
+    {
+      "id": "95-03",
+      "dept_code": "95",
+      "urban_index": 0.6274,
+      "higher_ed": 0.5673,
+      "age_60plus": 0.156,
+      "income_norm": 0.5185
+    },
+    {
+      "id": "95-04",
+      "dept_code": "95",
+      "urban_index": 0.5314,
+      "higher_ed": 0.5861,
+      "age_60plus": 0.2495,
+      "income_norm": 0.4589
+    },
+    {
+      "id": "95-05",
+      "dept_code": "95",
+      "urban_index": 0.3884,
+      "higher_ed": 0.4724,
+      "age_60plus": 0.2493,
+      "income_norm": 0.4169
+    },
+    {
+      "id": "95-06",
+      "dept_code": "95",
+      "urban_index": 0.5758,
+      "higher_ed": 0.5176,
+      "age_60plus": 0.2177,
+      "income_norm": 0.5015
+    },
+    {
+      "id": "95-07",
+      "dept_code": "95",
+      "urban_index": 0.6455,
+      "higher_ed": 0.6164,
+      "age_60plus": 0.1768,
+      "income_norm": 0.513
+    },
+    {
+      "id": "95-08",
+      "dept_code": "95",
+      "urban_index": 0.3307,
+      "higher_ed": 0.516,
+      "age_60plus": 0.1688,
+      "income_norm": 0.4067
+    },
+    {
+      "id": "95-09",
+      "dept_code": "95",
+      "urban_index": 0.5037,
+      "higher_ed": 0.4125,
+      "age_60plus": 0.2406,
+      "income_norm": 0.3674
+    },
+    {
+      "id": "95-10",
+      "dept_code": "95",
+      "urban_index": 0.4475,
+      "higher_ed": 0.4367,
+      "age_60plus": 0.2258,
+      "income_norm": 0.5091
+    },
+    {
+      "id": "971-01",
+      "dept_code": "971",
+      "urban_index": 0.3868,
+      "higher_ed": 0.412,
+      "age_60plus": 0.2309,
+      "income_norm": 0.4446
+    },
+    {
+      "id": "971-02",
+      "dept_code": "971",
+      "urban_index": 0.5519,
+      "higher_ed": 0.4577,
+      "age_60plus": 0.2077,
+      "income_norm": 0.4698
+    },
+    {
+      "id": "971-03",
+      "dept_code": "971",
+      "urban_index": 0.4549,
+      "higher_ed": 0.4681,
+      "age_60plus": 0.243,
+      "income_norm": 0.4769
+    },
+    {
+      "id": "971-04",
+      "dept_code": "971",
+      "urban_index": 0.365,
+      "higher_ed": 0.4063,
+      "age_60plus": 0.2217,
+      "income_norm": 0.4121
+    },
+    {
+      "id": "972-01",
+      "dept_code": "972",
+      "urban_index": 0.4544,
+      "higher_ed": 0.4727,
+      "age_60plus": 0.2241,
+      "income_norm": 0.4405
+    },
+    {
+      "id": "972-02",
+      "dept_code": "972",
+      "urban_index": 0.613,
+      "higher_ed": 0.4879,
+      "age_60plus": 0.195,
+      "income_norm": 0.4769
+    },
+    {
+      "id": "972-03",
+      "dept_code": "972",
+      "urban_index": 0.3892,
+      "higher_ed": 0.3847,
+      "age_60plus": 0.2272,
+      "income_norm": 0.4614
+    },
+    {
+      "id": "972-04",
+      "dept_code": "972",
+      "urban_index": 0.5217,
+      "higher_ed": 0.4933,
+      "age_60plus": 0.1928,
+      "income_norm": 0.4203
+    },
+    {
+      "id": "973-01",
+      "dept_code": "973",
+      "urban_index": 0.5857,
+      "higher_ed": 0.4318,
+      "age_60plus": 0.1888,
+      "income_norm": 0.4952
+    },
+    {
+      "id": "973-02",
+      "dept_code": "973",
+      "urban_index": 0.3875,
+      "higher_ed": 0.5021,
+      "age_60plus": 0.2421,
+      "income_norm": 0.4645
+    },
+    {
+      "id": "974-01",
+      "dept_code": "974",
+      "urban_index": 0.4127,
+      "higher_ed": 0.4061,
+      "age_60plus": 0.1643,
+      "income_norm": 0.5101
+    },
+    {
+      "id": "974-02",
+      "dept_code": "974",
+      "urban_index": 0.5317,
+      "higher_ed": 0.5,
+      "age_60plus": 0.2442,
+      "income_norm": 0.5323
+    },
+    {
+      "id": "974-03",
+      "dept_code": "974",
+      "urban_index": 0.3846,
+      "higher_ed": 0.3913,
+      "age_60plus": 0.1901,
+      "income_norm": 0.3541
+    },
+    {
+      "id": "974-04",
+      "dept_code": "974",
+      "urban_index": 0.4658,
+      "higher_ed": 0.4376,
+      "age_60plus": 0.2553,
+      "income_norm": 0.4652
+    },
+    {
+      "id": "974-05",
+      "dept_code": "974",
+      "urban_index": 0.495,
+      "higher_ed": 0.4413,
+      "age_60plus": 0.1971,
+      "income_norm": 0.5808
+    },
+    {
+      "id": "974-06",
+      "dept_code": "974",
+      "urban_index": 0.388,
+      "higher_ed": 0.39,
+      "age_60plus": 0.2092,
+      "income_norm": 0.5362
+    },
+    {
+      "id": "974-07",
+      "dept_code": "974",
+      "urban_index": 0.2462,
+      "higher_ed": 0.339,
+      "age_60plus": 0.1627,
+      "income_norm": 0.3379
+    },
+    {
+      "id": "975-01",
+      "dept_code": "975",
+      "urban_index": 0.4263,
+      "higher_ed": 0.5224,
+      "age_60plus": 0.238,
+      "income_norm": 0.6103
+    },
+    {
+      "id": "976-01",
+      "dept_code": "976",
+      "urban_index": 0.1877,
+      "higher_ed": 0.3766,
+      "age_60plus": 0.1989,
+      "income_norm": 0.4372
+    },
+    {
+      "id": "976-02",
+      "dept_code": "976",
+      "urban_index": 0.355,
+      "higher_ed": 0.4386,
+      "age_60plus": 0.2403,
+      "income_norm": 0.5646
+    },
+    {
+      "id": "977-01",
+      "dept_code": "977",
+      "urban_index": 0.4138,
+      "higher_ed": 0.4955,
+      "age_60plus": 0.2388,
+      "income_norm": 0.4819
+    },
+    {
+      "id": "986-01",
+      "dept_code": "986",
+      "urban_index": 0.4909,
+      "higher_ed": 0.5923,
+      "age_60plus": 0.1766,
+      "income_norm": 0.708
+    },
+    {
+      "id": "987-01",
+      "dept_code": "987",
+      "urban_index": 0.4452,
+      "higher_ed": 0.4219,
+      "age_60plus": 0.1547,
+      "income_norm": 0.6118
+    },
+    {
+      "id": "987-02",
+      "dept_code": "987",
+      "urban_index": 0.4537,
+      "higher_ed": 0.4604,
+      "age_60plus": 0.2692,
+      "income_norm": 0.6257
+    },
+    {
+      "id": "987-03",
+      "dept_code": "987",
+      "urban_index": 0.4399,
+      "higher_ed": 0.4254,
+      "age_60plus": 0.2187,
+      "income_norm": 0.6858
+    },
+    {
+      "id": "988-01",
+      "dept_code": "988",
+      "urban_index": 0.487,
+      "higher_ed": 0.494,
+      "age_60plus": 0.2593,
+      "income_norm": 0.5484
+    },
+    {
+      "id": "988-02",
+      "dept_code": "988",
+      "urban_index": 0.4231,
+      "higher_ed": 0.5309,
+      "age_60plus": 0.2123,
+      "income_norm": 0.5882
+    },
+    {
+      "id": "99-01",
+      "dept_code": "99",
+      "urban_index": 0.8531,
+      "higher_ed": 0.72,
+      "age_60plus": 0.15,
+      "income_norm": 0.6103
+    },
+    {
+      "id": "99-02",
+      "dept_code": "99",
+      "urban_index": 0.8645,
+      "higher_ed": 0.7166,
+      "age_60plus": 0.1529,
+      "income_norm": 0.4848
+    },
+    {
+      "id": "99-03",
+      "dept_code": "99",
+      "urban_index": 0.9389,
+      "higher_ed": 0.72,
+      "age_60plus": 0.15,
+      "income_norm": 0.7143
+    },
+    {
+      "id": "99-04",
+      "dept_code": "99",
+      "urban_index": 0.6114,
+      "higher_ed": 0.6112,
+      "age_60plus": 0.1918,
+      "income_norm": 0.5102
+    },
+    {
+      "id": "99-05",
+      "dept_code": "99",
+      "urban_index": 0.6728,
+      "higher_ed": 0.6552,
+      "age_60plus": 0.207,
+      "income_norm": 0.692
+    },
+    {
+      "id": "99-06",
+      "dept_code": "99",
+      "urban_index": 0.7427,
+      "higher_ed": 0.6548,
+      "age_60plus": 0.15,
+      "income_norm": 0.6302
+    },
+    {
+      "id": "99-07",
+      "dept_code": "99",
+      "urban_index": 0.6527,
+      "higher_ed": 0.6715,
+      "age_60plus": 0.2183,
+      "income_norm": 0.5976
+    },
+    {
+      "id": "99-08",
+      "dept_code": "99",
+      "urban_index": 0.7199,
+      "higher_ed": 0.6667,
+      "age_60plus": 0.1747,
+      "income_norm": 0.65
+    },
+    {
+      "id": "99-09",
+      "dept_code": "99",
+      "urban_index": 0.6118,
+      "higher_ed": 0.6261,
+      "age_60plus": 0.196,
+      "income_norm": 0.6153
+    },
+    {
+      "id": "99-10",
+      "dept_code": "99",
+      "urban_index": 0.6431,
+      "higher_ed": 0.5327,
+      "age_60plus": 0.1981,
+      "income_norm": 0.6328
+    },
+    {
+      "id": "99-11",
+      "dept_code": "99",
+      "urban_index": 0.7078,
+      "higher_ed": 0.6297,
+      "age_60plus": 0.2688,
+      "income_norm": 0.7238
+    }
+  ]
+}

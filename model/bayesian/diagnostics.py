@@ -9,9 +9,18 @@ import numpy as np
 
 def compute_mcmc_diagnostics(idata: az.InferenceData) -> dict[str, Any]:
     """Compute R-hat, bulk/tail ESS, divergence count, and overall health check."""
-    var_names = [v for v in ("sigma_rw", "house_effect_raw", "house_effect", "tau_pollster", "init_alr") if v in idata.posterior]
+    candidate_vars = [
+        "mu_elec",
+        "rw_chol_stds",
+        "house_effect",
+        "tau_pollster",
+        "sigma_scen",
+        "fr_strength",
+        "r2_temp_log",
+    ]
+    var_names = [v for v in candidate_vars if v in idata.posterior]
     if not var_names:
-        var_names = list(idata.posterior.data_vars)
+        var_names = [v for v in idata.posterior.data_vars if not v.endswith("_corr") and "raw" not in v]
 
     rhat_ds = az.rhat(idata, var_names=var_names)
     ess_bulk_ds = az.ess(idata, var_names=var_names, method="bulk")
@@ -37,7 +46,7 @@ def compute_mcmc_diagnostics(idata: az.InferenceData) -> dict[str, Any]:
     n_draws = int(idata.posterior.sizes.get("draw", 0))
 
     status = "pass"
-    if max_rhat > 1.08 or min_ess_bulk < 100 or divergences > max(5, int(0.02 * n_chains * n_draws)):
+    if max_rhat > 1.05 or min_ess_bulk < 120 or divergences > max(5, int(0.02 * n_chains * n_draws)):
         status = "warn"
 
     return {

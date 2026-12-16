@@ -63,3 +63,50 @@ def test_load_all_polls_includes_seed_and_manual():
     df = load_all_polls(fetch_online=False, save_processed=False)
     assert not df.empty
     assert set(df["election"]).issuperset({"presidential_r1", "legislative_r1"})
+
+
+def test_r2_candidate_matchups_auto_resolve_and_preserve_distinct_duels():
+    from model.ingest.schema import infer_scenario_id, resolve_candidate_bloc
+
+    cfg = load_config()
+    assert resolve_candidate_bloc("Marine Le Pen", cfg) == "RN"
+    assert resolve_candidate_bloc("Édouard Philippe", cfg) == "CEN"
+    assert resolve_candidate_bloc("UXD", cfg) == "RN"
+    assert resolve_candidate_bloc("NFP", cfg) == "SOC_ECO"
+
+    assert infer_scenario_id(["Marine Le Pen", "Édouard Philippe", "Jean-Luc Mélenchon"]) == "philippe_lepen"
+    assert infer_scenario_id(["Jordan Bardella", "Gabriel Attal", "Raphaël Glucksmann"]) == "united_left_bardella"
+
+    raw = pd.DataFrame(
+        [
+            {
+                "election": "presidential_r2",
+                "pollster": "Ifop",
+                "fieldwork_end": "2026-11-10",
+                "sample_size": 1500,
+                "candidate_a": "Marine Le Pen",
+                "candidate_b": "Édouard Philippe",
+                "share_a": 47.0,
+                "share_b": 53.0,
+                "source": "wikipedia_fr",
+            },
+            {
+                "election": "presidential_r2",
+                "pollster": "Ifop",
+                "fieldwork_end": "2026-11-10",
+                "sample_size": 1500,
+                "candidate_a": "Jordan Bardella",
+                "candidate_b": "Édouard Philippe",
+                "share_a": 49.0,
+                "share_b": 51.0,
+                "source": "wikipedia_fr",
+            },
+        ]
+    )
+    out = validate_and_normalize_polls(raw, cfg)
+    assert len(out) == 2
+    assert set(out["bloc_a"]) == {"RN"}
+    assert set(out["bloc_b"]) == {"CEN"}
+    assert set(out["candidate_a"]) == {"Le Pen", "Bardella"}
+    assert abs(out["share_a"].iloc[0] + out["share_b"].iloc[0] - 1.0) < 1e-6
+

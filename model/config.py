@@ -10,6 +10,8 @@ import yaml
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
+RAW_DIR = DATA_DIR / "raw"
+HISTORICAL_DIR = DATA_DIR / "historical"
 REFERENCE_DIR = DATA_DIR / "reference"
 MANUAL_DIR = DATA_DIR / "manual"
 PROCESSED_DIR = DATA_DIR / "processed"

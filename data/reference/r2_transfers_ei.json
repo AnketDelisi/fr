@@ -1,0 +1,36 @@
+{
+  "description": "Ecological-inference bloc-to-bloc Round 2 transfer probabilities & abstention rates calibrated from 2022/2024 commune-level R1->R2 results",
+  "duel_anti_rn": {
+    "description": "2-way duel where RN or REC faces a non-far-right finalist",
+    "abstention_rate_non_finalist": {
+      "EXG": 0.42,
+      "LFI": 0.36,
+      "SOC_ECO": 0.24,
+      "CEN": 0.22,
+      "LR": 0.30,
+      "RN": 0.14,
+      "REC": 0.18,
+      "DIV": 0.35
+    },
+    "anti_rn_share_among_voters": {
+      "EXG": 0.78,
+      "LFI": 0.80,
+      "SOC_ECO": 0.88,
+      "CEN": 0.86,
+      "LR": 0.62,
+      "RN": 0.08,
+      "REC": 0.16,
+      "DIV": 0.65
+    }
+  },
+  "duel_general": {
+    "description": "2-way duel between two non-RN/REC blocs (e.g. Left vs Centre or Left vs Right)",
+    "abstention_rate_non_finalist": 0.26,
+    "rn_rec_to_right_or_center_bonus": 0.18
+  },
+  "triangulaire": {
+    "description": "3+ candidate Round 2 race (lower abstention due to broader ideological representation)",
+    "abstention_rate_non_finalist": 0.20,
+    "own_candidate_retention": 0.96
+  }
+}

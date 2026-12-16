@@ -25,10 +25,14 @@ export const LegislativeView: React.FC<LegislativeViewProps> = ({ data, polls, b
     [data.seat_summary]
   );
   const [selectedBloc, setSelectedBloc] = useState<string>(sortedSeats[0]?.bloc ?? 'RN');
+  const [selectedPres, setSelectedPres] = useState<string>(
+    data.conditional_by_president?.[0]?.president_bloc ?? 'CEN'
+  );
   const [deptSearch, setDeptSearch] = useState('');
 
   const blocMeta = blocs.find((b) => b.id === selectedBloc);
   const histData = data.histograms[selectedBloc] ?? [];
+  const activeCond = data.conditional_by_president?.find((c) => c.president_bloc === selectedPres);
 
   const filteredDepts = useMemo(() => {
     const q = deptSearch.trim().toLowerCase();
@@ -42,6 +46,7 @@ export const LegislativeView: React.FC<LegislativeViewProps> = ({ data, polls, b
   }, [data.departements, deptSearch]);
 
   const r2 = data.round2_structure;
+  const cohab = data.cohabitation_probabilities;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -52,7 +57,7 @@ export const LegislativeView: React.FC<LegislativeViewProps> = ({ data, polls, b
             Assemblée Nationale Projection (577 Seats)
           </h3>
           <p style={{ margin: '0 0 10px', fontSize: 13, color: 'var(--text-subtle)' }}>
-            Simulated constituency-by-constituency under French two-round rules (12.5% inscrits threshold &amp; désistements).
+            Jointly coupled with Presidential coattails, endogenous turnout, 12.5% inscrits threshold &amp; correlated désistements.
           </p>
           <Hemicycle seats={data.seat_summary} totalSeats={data.total_seats} />
         </div>
@@ -99,7 +104,7 @@ export const LegislativeView: React.FC<LegislativeViewProps> = ({ data, polls, b
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(4, 1fr)',
+              gridTemplateColumns: 'repeat(3, 1fr)',
               gap: 8,
               marginTop: 14,
               padding: 12,
@@ -110,31 +115,128 @@ export const LegislativeView: React.FC<LegislativeViewProps> = ({ data, polls, b
           >
             <div>
               <div style={{ color: 'var(--text-subtle)' }}>R1 Wins</div>
-              <div className="mono" style={{ fontWeight: 700, fontSize: 15 }}>
-                {r2.avg_r1_outright_wins}
-              </div>
+              <div className="mono" style={{ fontWeight: 700, fontSize: 14 }}>{r2.avg_r1_outright_wins}</div>
             </div>
             <div>
               <div style={{ color: 'var(--text-subtle)' }}>Duels</div>
-              <div className="mono" style={{ fontWeight: 700, fontSize: 15 }}>
-                {r2.avg_duels}
-              </div>
+              <div className="mono" style={{ fontWeight: 700, fontSize: 14 }}>{r2.avg_duels}</div>
             </div>
             <div>
               <div style={{ color: 'var(--text-subtle)' }}>Triangulaires</div>
-              <div className="mono" style={{ fontWeight: 700, fontSize: 15 }}>
-                {r2.avg_triangulaires}
-              </div>
+              <div className="mono" style={{ fontWeight: 700, fontSize: 14 }}>{r2.avg_triangulaires}</div>
             </div>
             <div>
               <div style={{ color: 'var(--text-subtle)' }}>Quad+</div>
-              <div className="mono" style={{ fontWeight: 700, fontSize: 15 }}>
-                {r2.avg_quadrangulaires}
+              <div className="mono" style={{ fontWeight: 700, fontSize: 14 }}>{r2.avg_quadrangulaires}</div>
+            </div>
+            <div>
+              <div style={{ color: 'var(--text-subtle)' }}>R1 Turnout</div>
+              <div className="mono" style={{ fontWeight: 700, fontSize: 14 }}>
+                {r2.mean_turnout_r1 !== undefined ? `${(r2.mean_turnout_r1 * 100).toFixed(1)}%` : '—'}
+              </div>
+            </div>
+            <div>
+              <div style={{ color: 'var(--text-subtle)' }}>Désistement Rate</div>
+              <div className="mono" style={{ fontWeight: 700, fontSize: 14 }}>
+                {r2.mean_desistement_rate !== undefined ? `${(r2.mean_desistement_rate * 100).toFixed(0)}%` : '—'}
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Cohabitation & Conditional on Presidential Winner */}
+      {cohab && data.conditional_by_president && (
+        <div className="grid-2">
+          <div className="card">
+            <h3 style={{ margin: '0 0 4px', fontSize: 19 }}>Cohabitation &amp; Governance Odds</h3>
+            <p style={{ margin: '0 0 14px', fontSize: 13, color: 'var(--text-subtle)' }}>
+              Coupled simulation with Presidential <em>effet d&apos;entraînement</em> coattails (+
+              <span className="mono">{data.mean_coattail_alr ?? 0.18}</span> log-odds boost).
+            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {[
+                { label: 'Aligned Parliamentary Majority (≥ 289)', val: cohab.aligned_majority, color: '#16a34a' },
+                { label: 'Minority Government (No 289 Majority)', val: cohab.minority_government, color: '#f59e0b' },
+                { label: 'Cohabitation (Opposition Control)', val: cohab.cohabitation, color: '#dc2626' },
+              ].map((item) => (
+                <div key={item.label} style={{ border: '1px solid var(--border)', borderRadius: 10, padding: '10px 14px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5, marginBottom: 6 }}>
+                    <span style={{ fontWeight: 600 }}>{item.label}</span>
+                    <strong className="mono">{(item.val * 100).toFixed(1)}%</strong>
+                  </div>
+                  <div style={{ height: 8, background: '#f1f5f9', borderRadius: 999, overflow: 'hidden' }}>
+                    <div style={{ width: `${item.val * 100}%`, height: '100%', background: item.color }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="card">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
+              <div>
+                <h3 style={{ margin: 0, fontSize: 19 }}>Conditional on Élysée Winner</h3>
+                <p style={{ margin: '2px 0 0', fontSize: 13, color: 'var(--text-subtle)' }}>
+                  Explore June legislative seats given who wins the Presidency
+                </p>
+              </div>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                {data.conditional_by_president.map((c) => (
+                  <button
+                    key={c.president_bloc}
+                    type="button"
+                    className={`pill-toggle ${selectedPres === c.president_bloc ? '' : 'off'}`}
+                    onClick={() => setSelectedPres(c.president_bloc)}
+                  >
+                    <span className="dot" style={{ background: c.color }} />
+                    If {c.president_bloc} ({(c.win_prob * 100).toFixed(0)}%)
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {activeCond && (
+              <div>
+                <div style={{ display: 'flex', gap: 10, marginBottom: 10, flexWrap: 'wrap' }}>
+                  <span className="badge badge-pass mono">
+                    Aligned ≥289: {(activeCond.prob_aligned_majority * 100).toFixed(1)}%
+                  </span>
+                  <span className="badge badge-warn mono">
+                    Opposition ≥289 (Cohabitation): {(activeCond.prob_cohabitation * 100).toFixed(1)}%
+                  </span>
+                </div>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Bloc</th>
+                      <th>Conditional Median</th>
+                      <th>90% CrI</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[...activeCond.seats]
+                      .sort((a, b) => b.median - a.median)
+                      .filter((s) => s.q95 > 0)
+                      .map((s) => (
+                        <tr key={s.bloc}>
+                          <td style={{ fontWeight: 600 }}>
+                            <span className="dot" style={{ background: s.color, marginRight: 8 }} />
+                            {s.short_name}
+                          </td>
+                          <td className="mono" style={{ fontWeight: 700 }}>{s.median}</td>
+                          <td className="mono" style={{ color: 'var(--text-muted)' }}>
+                            {s.q05}–{s.q95}
+                          </td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Seat Histogram & Coalitions */}
       <div className="grid-2">
