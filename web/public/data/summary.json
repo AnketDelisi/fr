@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-12-16T20:20:21Z",
+  "mode": "fast",
+  "cycle": 2027,
+  "presidential_r1_date": "2027-04-11",
+  "legislative_r1_date": "2027-06-13",
+  "blocs": [
+    {
+      "id": "EXG",
+      "name": "Extrême gauche",
+      "short_name": "EXG",
+      "description": "Lutte Ouvrière, NPA, anticapitalistes",
+      "color": "#991b1b",
+      "coalition": "left_far"
+    },
+    {
+      "id": "LFI",
+      "name": "La France Insoumise",
+      "short_name": "LFI",
+      "description": "La France Insoumise & alliés",
+      "color": "#cc2443",
+      "coalition": "left"
+    },
+    {
+      "id": "SOC_ECO",
+      "name": "Socialistes & Écologistes",
+      "short_name": "PS-Écolos",
+      "description": "Parti Socialiste, Les Écologistes, PCF, Place Publique",
+      "color": "#e84c8a",
+      "coalition": "left"
+    },
+    {
+      "id": "CEN",
+      "name": "Bloc central",
+      "short_name": "Centre",
+      "description": "Renaissance, Horizons, MoDem, Ensemble",
+      "color": "#f59e0b",
+      "coalition": "center"
+    },
+    {
+      "id": "LR",
+      "name": "Les Républicains",
+      "short_name": "LR",
+      "description": "Les Républicains & droite parlementaire",
+      "color": "#0066cc",
+      "coalition": "right"
+    },
+    {
+      "id": "RN",
+      "name": "Rassemblement National",
+      "short_name": "RN",
+      "description": "Rassemblement National & alliés UDR",
+      "color": "#0d378a",
+      "coalition": "far_right"
+    },
+    {
+      "id": "REC",
+      "name": "Reconquête",
+      "short_name": "REC",
+      "description": "Reconquête & droite souverainiste",
+      "color": "#1e1b4b",
+      "coalition": "far_right"
+    },
+    {
+      "id": "DIV",
+      "name": "Divers & Autres",
+      "short_name": "Divers",
+      "description": "Régionalistes, divers, candidats indépendants",
+      "color": "#64748b",
+      "coalition": "other"
+    }
+  ],
+  "headline": {
+    "presidential_favorite": {
+      "bloc": "CEN",
+      "name": "Bloc central",
+      "color": "#f59e0b",
+      "prob_win": 0.696,
+      "r1_median": 0.195
+    },
+    "legislative_largest_bloc": {
+      "bloc": "RN",
+      "name": "Rassemblement National",
+      "color": "#0d378a",
+      "median_seats": 220,
+      "q05": 162,
+      "q95": 279,
+      "prob_289": 0.032
+    },
+    "prob_hung_parliament": 0.946,
+    "total_polls_used": 66
+  },
+  "diagnostics": {
+    "presidential": {
+      "status": "warn",
+      "max_rhat": 1.0406,
+      "min_ess_bulk": 35.5,
+      "min_ess_tail": 23.1,
+      "divergences": 0,
+      "chains": 2,
+      "draws_per_chain": 250,
+      "total_draws": 500
+    },
+    "legislative": {
+      "status": "pass",
+      "max_rhat": 1.0338,
+      "min_ess_bulk": 105.9,
+      "min_ess_tail": 131.7,
+      "divergences": 0,
+      "chains": 2,
+      "draws_per_chain": 250,
+      "total_draws": 500
+    }
+  }
+}

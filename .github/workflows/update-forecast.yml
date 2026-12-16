@@ -1,0 +1,48 @@
+name: Update Forecast & Publish Data
+
+on:
+  schedule:
+    # Weekly Monday at 06:00 UTC
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Sampling mode (fast or full)"
+        required: false
+        default: "full"
+
+permissions:
+  contents: write
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+
+      - name: Run Bayesian forecasting pipeline
+        run: |
+          python -m model.pipeline --mode ${{ github.event.inputs.mode || 'full' }} --fetch
+
+      - name: Commit updated forecast JSON artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/public/data/*.json
+          if git diff --staged --quiet; then
+            echo "No forecast changes to commit."
+          else
+            git commit -m "chore: update France 2027 Bayesian forecast"
+            git push
+          fi

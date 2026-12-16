@@ -1,0 +1,213 @@
+export interface BlocMeta {
+  id: string;
+  name: string;
+  short_name: string;
+  description: string;
+  color: string;
+  coalition: string;
+}
+
+export interface QuantileBand {
+  median: number;
+  q05: number;
+  q25: number;
+  q75: number;
+  q95: number;
+}
+
+export interface TrajectoryPoint {
+  date: string;
+  blocs: Record<string, QuantileBand>;
+}
+
+export interface Diagnostics {
+  status: 'pass' | 'warn';
+  max_rhat: number;
+  min_ess_bulk: number;
+  min_ess_tail: number;
+  divergences: number;
+  chains: number;
+  draws_per_chain: number;
+  total_draws: number;
+}
+
+export interface SummaryData {
+  generated_at: string;
+  mode: string;
+  cycle: number;
+  presidential_r1_date: string;
+  legislative_r1_date: string;
+  blocs: BlocMeta[];
+  headline: {
+    presidential_favorite: {
+      bloc: string;
+      name: string;
+      color: string;
+      prob_win: number;
+      r1_median: number;
+    };
+    legislative_largest_bloc: {
+      bloc: string;
+      name: string;
+      color: string;
+      median_seats: number;
+      q05: number;
+      q95: number;
+      prob_289: number;
+    };
+    prob_hung_parliament: number;
+    total_polls_used: number;
+  };
+  diagnostics: {
+    presidential: Diagnostics;
+    legislative: Diagnostics;
+  };
+}
+
+export interface PresidentialR1Summary extends QuantileBand {
+  bloc: string;
+  name: string;
+  short_name: string;
+  color: string;
+  mean: number;
+  prob_first: number;
+  prob_r2: number;
+  prob_win: number;
+}
+
+export interface PresidentialR2Matchup {
+  bloc_a: string;
+  bloc_b: string;
+  prob_matchup: number;
+  prob_a_wins: number;
+  prob_b_wins: number;
+  a_share_median: number;
+  a_share_q05: number;
+  a_share_q95: number;
+}
+
+export interface PresidentialData {
+  generated_at: string;
+  election_r1_date: string;
+  election_r2_date: string;
+  n_polls: number;
+  latest_latent: TrajectoryPoint;
+  trajectory: TrajectoryPoint[];
+  r1_summary: PresidentialR1Summary[];
+  r2_matchups: PresidentialR2Matchup[];
+  diagnostics: Diagnostics;
+}
+
+export interface SeatSummary {
+  bloc: string;
+  name: string;
+  short_name: string;
+  color: string;
+  coalition: string;
+  mean: number;
+  median: number;
+  q05: number;
+  q25: number;
+  q75: number;
+  q95: number;
+  prob_abs_majority: number;
+  prob_rel_majority: number;
+}
+
+export interface CoalitionSummary {
+  id: string;
+  name: string;
+  median_seats: number;
+  q05: number;
+  q95: number;
+  prob_289: number;
+}
+
+export interface HistogramBin {
+  seats: number;
+  range?: string;
+  prob: number;
+}
+
+export interface DepartementForecast {
+  dept_code: string;
+  dept_name: string;
+  region: string;
+  total_seats: number;
+  leading_bloc: string;
+  expected_seats: Record<string, number>;
+}
+
+export interface LegislativeData {
+  generated_at: string;
+  election_r1_date: string;
+  election_r2_date: string;
+  n_polls: number;
+  latest_latent: TrajectoryPoint;
+  trajectory: TrajectoryPoint[];
+  diagnostics: Diagnostics;
+  total_seats: number;
+  majority_threshold: number;
+  seat_summary: SeatSummary[];
+  coalitions: CoalitionSummary[];
+  histograms: Record<string, HistogramBin[]>;
+  round2_structure: {
+    avg_r1_outright_wins: number;
+    avg_duels: number;
+    avg_triangulaires: number;
+    avg_quadrangulaires: number;
+  };
+  departements: DepartementForecast[];
+}
+
+export interface HouseEffectQuantile {
+  mean_pp: number;
+  median_pp: number;
+  q05_pp: number;
+  q95_pp: number;
+}
+
+export interface PollsterHouseEffect {
+  pollster: string;
+  n_polls: number;
+  tau_mean_pp: number;
+  effects: Record<string, HouseEffectQuantile>;
+}
+
+export interface HouseEffectsData {
+  generated_at: string;
+  presidential: {
+    house_effects: PollsterHouseEffect[];
+    pollster_tau: { pollster: string; tau_mean_pp: number; n_polls: number }[];
+  };
+  legislative: {
+    house_effects: PollsterHouseEffect[];
+    pollster_tau: { pollster: string; tau_mean_pp: number; n_polls: number }[];
+  };
+  backtest_2022: {
+    election: string;
+    r1_date: string;
+    rmse_pp: number;
+    mae_pp: number;
+    mean_industry_bias_2022: Record<string, number>;
+  };
+}
+
+export interface PollRecord {
+  poll_id: string;
+  election: string;
+  pollster: string;
+  fieldwork_start: string;
+  fieldwork_end: string;
+  mid_date: string;
+  sample_size: number;
+  source: string;
+  raw: Record<string, number>;
+  adjusted: Record<string, number>;
+}
+
+export interface PollsData {
+  generated_at: string;
+  presidential_r1: PollRecord[];
+  legislative_r1: PollRecord[];
+}

@@ -1,0 +1,2 @@
+poll_id,election,pollster,fieldwork_start,fieldwork_end,sample_size,methodology,source,EXG,LFI,SOC_ECO,CEN,LR,RN,REC,DIV
+manual_pres_2026_12_01,presidential_r1,Ifop,2026-12-01,2026-12-03,1500,online,manual_example,1.5,13.5,17.0,21.0,9.5,32.0,3.5,2.0

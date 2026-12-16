@@ -1,0 +1,197 @@
+# Canonical political blocs for the France 2027 Electoral Model
+cycle: 2027
+presidential_r1_date: "2027-04-11"
+presidential_r2_date: "2027-04-25"
+legislative_r1_date: "2027-06-13"
+legislative_r2_date: "2027-06-20"
+
+# Ordered left-to-right on the political spectrum (used in Hemicycle & charts)
+blocs:
+  - id: EXG
+    name: "Extrême gauche"
+    short_name: "EXG"
+    description: "Lutte Ouvrière, NPA, anticapitalistes"
+    color: "#991b1b"
+    coalition: "left_far"
+    prior_2027_pres: 0.015
+    prior_2027_leg: 0.015
+    aliases: ["EXG", "LO", "NPA", "Arthaud", "Poutou", "Extrême gauche", "Extreme gauche"]
+
+  - id: LFI
+    name: "La France Insoumise"
+    short_name: "LFI"
+    description: "La France Insoumise & alliés"
+    color: "#cc2443"
+    coalition: "left"
+    prior_2027_pres: 0.140
+    prior_2027_leg: 0.125
+    aliases: ["LFI", "Mélenchon", "Melenchon", "Bompard", "Panot", "La France insoumise", "FI"]
+
+  - id: SOC_ECO
+    name: "Socialistes & Écologistes"
+    short_name: "PS-Écolos"
+    description: "Parti Socialiste, Les Écologistes, PCF, Place Publique"
+    color: "#e84c8a"
+    coalition: "left"
+    prior_2027_pres: 0.165
+    prior_2027_leg: 0.180
+    aliases:
+      - "SOC_ECO"
+      - "PS"
+      - "EELV"
+      - "LE"
+      - "PCF"
+      - "Glucksmann"
+      - "Faure"
+      - "Tondelier"
+      - "Roussel"
+      - "Hollande"
+      - "Ruffin"
+      - "Cazeneuve"
+      - "UG"
+      - "NFP"
+      - "SOC"
+      - "ECO"
+
+  - id: CEN
+    name: "Bloc central"
+    short_name: "Centre"
+    description: "Renaissance, Horizons, MoDem, Ensemble"
+    color: "#f59e0b"
+    coalition: "center"
+    prior_2027_pres: 0.210
+    prior_2027_leg: 0.195
+    aliases:
+      - "CEN"
+      - "ENS"
+      - "Renaissance"
+      - "Horizons"
+      - "MoDem"
+      - "Philippe"
+      - "Attal"
+      - "Darmanin"
+      - "Bayrou"
+      - "Macron"
+      - "Ensemble"
+      - "DVC"
+
+  - id: LR
+    name: "Les Républicains"
+    short_name: "LR"
+    description: "Les Républicains & droite parlementaire"
+    color: "#0066cc"
+    coalition: "right"
+    prior_2027_pres: 0.095
+    prior_2027_leg: 0.105
+    aliases:
+      - "LR"
+      - "Les Républicains"
+      - "Retailleau"
+      - "Wauquiez"
+      - "Bertrand"
+      - "Pécresse"
+      - "DVD"
+      - "UDC"
+
+  - id: RN
+    name: "Rassemblement National"
+    short_name: "RN"
+    description: "Rassemblement National & alliés UDR"
+    color: "#0d378a"
+    coalition: "far_right"
+    prior_2027_pres: 0.315
+    prior_2027_leg: 0.320
+    aliases:
+      - "RN"
+      - "Rassemblement National"
+      - "Le Pen"
+      - "Bardella"
+      - "UXD"
+      - "UDR"
+      - "Ciotti"
+
+  - id: REC
+    name: "Reconquête"
+    short_name: "REC"
+    description: "Reconquête & droite souverainiste"
+    color: "#1e1b4b"
+    coalition: "far_right"
+    prior_2027_pres: 0.035
+    prior_2027_leg: 0.020
+    aliases:
+      - "REC"
+      - "Reconquête"
+      - "Reconquete"
+      - "Zemmour"
+      - "Maréchal"
+      - "Knafo"
+      - "DLF"
+      - "Dupont-Aignan"
+
+  - id: DIV
+    name: "Divers & Autres"
+    short_name: "Divers"
+    description: "Régionalistes, divers, candidats indépendants"
+    color: "#64748b"
+    coalition: "other"
+    prior_2027_pres: 0.025
+    prior_2027_leg: 0.040
+    aliases:
+      - "DIV"
+      - "REG"
+      - "Autres"
+      - "Lassalle"
+      - "Divers"
+      - "Other"
+
+reference_bloc: "DIV"
+
+pollsters:
+  Ifop:
+    aliases: ["Ifop", "Ifop-Fiducial", "IFOP"]
+    default_methodology: "online"
+  Ipsos:
+    aliases: ["Ipsos", "Ipsos-Sopra Steria", "IPSOS", "Ipsos bva"]
+    default_methodology: "online"
+  Elabe:
+    aliases: ["Elabe", "ELABE"]
+    default_methodology: "online"
+  OpinionWay:
+    aliases: ["OpinionWay", "Opinion Way", "OPINIONWAY"]
+    default_methodology: "online"
+  Cluster17:
+    aliases: ["Cluster17", "Cluster 17"]
+    default_methodology: "online"
+  "Harris Interactive":
+    aliases: ["Harris Interactive", "Toluna Harris Interactive", "Harris", "Toluna - Harris Interactive"]
+    default_methodology: "online"
+  Odoxa:
+    aliases: ["Odoxa", "Odoxa-Backbone", "ODOXA"]
+    default_methodology: "online"
+  CSA:
+    aliases: ["CSA", "Institut CSA"]
+    default_methodology: "online"
+  "BVA Xsight":
+    aliases: ["BVA", "BVA Xsight", "BVA-Xsight"]
+    default_methodology: "online"
+
+# Second-round bloc-to-bloc vote transfer matrix (report de voix)
+# Rows = R1 bloc voted for; Columns = candidate A bloc vs candidate B bloc affinity score (0..1)
+# Higher affinity between two blocs means voters transfer more readily when one faces an opponent.
+# Also used via ideological distance + Front Républicain friction for RN/REC matchups.
+ideological_positions:
+  EXG: 0.05
+  LFI: 0.15
+  SOC_ECO: 0.30
+  CEN: 0.52
+  LR: 0.70
+  RN: 0.90
+  REC: 0.96
+  DIV: 0.50
+
+# Empirical French R2 transfer calibration:
+# Probability a R1 voter turns out & picks the closer R2 finalist vs abstaining
+turnout_retention_matrix:
+  front_republicain_anti_rn_bonus: 0.10
+  abstention_base: 0.22
+  national_polling_error_sd: 0.018
