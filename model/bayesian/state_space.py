@@ -37,7 +37,7 @@ import pytensor.tensor as pt  # noqa: E402
 
 from model.bayesian.diagnostics import compute_mcmc_diagnostics  # noqa: E402
 from model.bayesian.fundamentals import compute_fundamentals_prior  # noqa: E402
-from model.config import REFERENCE_DIR, ModelConfig, load_config  # noqa: E402
+from model.config import HISTORICAL_DIR, REFERENCE_DIR, ModelConfig, load_config  # noqa: E402
 
 logger = logging.getLogger(__name__)
 
@@ -73,8 +73,9 @@ def _load_historical_house_priors(
     pollsters: list[str],
     non_ref_blocs: list[str],
 ) -> np.ndarray:
-    """Load centered historical ALR house-effect offsets for active pollsters."""
-    path = REFERENCE_DIR / "historical_house_priors.json"
+    """Load centered empirical ALR house-effect offsets (preferring 2017/2022/2024 historical calibration)."""
+    hist_path = HISTORICAL_DIR / "polls" / "empirical_house_priors.json"
+    path = hist_path if hist_path.exists() else (REFERENCE_DIR / "historical_house_priors.json")
     mat = np.zeros((len(pollsters), len(non_ref_blocs)), dtype=float)
     if not path.exists() or len(pollsters) < 2:
         return mat
@@ -84,7 +85,6 @@ def _load_historical_house_priors(
         p_map = raw.get(p, {})
         for j, b in enumerate(non_ref_blocs):
             mat[i, j] = float(p_map.get(b, 0.0))
-    # Center across pollsters to preserve strict zero-sum identifiability
     mat -= mat.mean(axis=0, keepdims=True)
     return mat
 
@@ -150,9 +150,12 @@ def fit_state_space_model(
     n_pollsters = len(pollsters)
     pollster_idx = np.array([pollsters.index(p) for p in df["pollster"]], dtype=int)
 
-    scenarios = sorted(df["scenario"].fillna("baseline").astype(str).unique().tolist()) if "scenario" in df.columns else ["baseline"]
+    scen_series = df["scenario"].fillna("baseline").astype(str) if "scenario" in df.columns else pd.Series(["baseline"] * len(df))
+    scen_counts = scen_series.value_counts()
+    scen_series = scen_series.where(scen_series.map(scen_counts) >= 4, "other_scenarios")
+    scenarios = sorted(scen_series.unique().tolist())
     n_scenarios = len(scenarios)
-    scen_idx = np.array([scenarios.index(str(s)) for s in df.get("scenario", ["baseline"] * len(df))], dtype=int)
+    scen_idx = np.array([scenarios.index(s) for s in scen_series], dtype=int)
 
     modes_raw = df["mode"].fillna("online").astype(str) if "mode" in df.columns else pd.Series(["online"] * len(df))
     non_ref_modes = sorted([m for m in modes_raw.unique().tolist() if m != "online"])
@@ -259,7 +262,10 @@ def fit_state_space_model(
         theta_poll = _alr_to_simplex_pt(poll_alr, ref_idx=ref_idx, n_blocs=n_blocs)
 
         sampling_var = theta_poll * (1.0 - theta_poll) / sample_sizes[:, None]
-        obs_sigma = pt.sqrt(sampling_var + (tau_pollster[pollster_idx, None] ** 2) + 1e-6)
+        raw_sigma = pt.sqrt(sampling_var + (tau_pollster[pollster_idx, None] ** 2) + 1e-6)
+        # Do not penalize blocs omitted in a poll scenario (where normalized share hits epsilon 1e-4)
+        unfielded_mask = Y <= 5e-4
+        obs_sigma = pt.switch(unfielded_mask, 2.0, raw_sigma)
 
         pm.StudentT("y_obs", nu=7.0, mu=theta_poll, sigma=obs_sigma, observed=Y)
 
@@ -420,7 +426,7 @@ def fit_state_space_model(
         scenario_effects_out.append(
             {
                 "scenario": s_name,
-                "n_polls": int((df.get("scenario", "baseline") == s_name).sum()) if "scenario" in df.columns else len(df),
+                "n_polls": int((scen_series == s_name).sum()),
                 "effects_pp": {b: round(float(np.mean(diff_pp[:, b_i])), 2) for b_i, b in enumerate(blocs)},
             }
         )

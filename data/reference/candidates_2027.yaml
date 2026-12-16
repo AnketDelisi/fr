@@ -1,0 +1,273 @@
+# Complete 2027 French Presidential Candidate Registry
+# Used for hierarchical candidate-within-bloc modeling, entry/nomination uncertainty,
+# vote-splitting, and candidate-specific Round 2 report de voix.
+
+cycle: 2027
+
+# Primary / mutual-exclusion constraints inside each bloc:
+# - exclusive_groups: at most one candidate per group typically runs in Round 1
+exclusive_groups:
+  rn_lead: ["le_pen", "bardella"]
+  lfi_lead: ["melenchon", "bompard"]
+  ps_lead: ["faure", "hollande"]
+
+candidates:
+  # --- EXG ---
+  - id: arthaud
+    name: "Nathalie Arthaud"
+    party: "Lutte Ouvrière"
+    bloc: EXG
+    ideology: 0.04
+    entry_prob: 0.90
+    within_bloc_prior_share: 0.50
+    aliases: ["Arthaud", "Nathalie Arthaud", "LO"]
+
+  - id: poutou
+    name: "Philippe Poutou"
+    party: "NPA"
+    bloc: EXG
+    ideology: 0.06
+    entry_prob: 0.75
+    within_bloc_prior_share: 0.50
+    aliases: ["Poutou", "Philippe Poutou", "NPA"]
+
+  # --- LFI ---
+  - id: melenchon
+    name: "Jean-Luc Mélenchon"
+    party: "La France Insoumise"
+    bloc: LFI
+    ideology: 0.14
+    entry_prob: 0.78
+    within_bloc_prior_share: 0.92
+    aliases: ["Mélenchon", "Melenchon", "Jean-Luc Mélenchon", "JLM", "LFI"]
+
+  - id: bompard
+    name: "Manuel Bompard"
+    party: "La France Insoumise"
+    bloc: LFI
+    ideology: 0.15
+    entry_prob: 0.22
+    within_bloc_prior_share: 0.78
+    aliases: ["Bompard", "Manuel Bompard", "Panot", "Guetté"]
+
+  # --- SOC_ECO ---
+  - id: glucksmann
+    name: "Raphaël Glucksmann"
+    party: "Place Publique / PS"
+    bloc: SOC_ECO
+    ideology: 0.34
+    entry_prob: 0.72
+    within_bloc_prior_share: 0.44
+    aliases: ["Glucksmann", "Raphaël Glucksmann", "Raphael Glucksmann", "Place Publique"]
+
+  - id: faure
+    name: "Olivier Faure"
+    party: "Parti Socialiste"
+    bloc: SOC_ECO
+    ideology: 0.31
+    entry_prob: 0.30
+    within_bloc_prior_share: 0.22
+    aliases: ["Faure", "Olivier Faure"]
+
+  - id: tondelier
+    name: "Marine Tondelier"
+    party: "Les Écologistes"
+    bloc: SOC_ECO
+    ideology: 0.27
+    entry_prob: 0.65
+    within_bloc_prior_share: 0.20
+    aliases: ["Tondelier", "Marine Tondelier", "EELV", "Les Écologistes"]
+
+  - id: roussel
+    name: "Fabien Roussel"
+    party: "PCF"
+    bloc: SOC_ECO
+    ideology: 0.23
+    entry_prob: 0.60
+    within_bloc_prior_share: 0.14
+    aliases: ["Roussel", "Fabien Roussel", "PCF"]
+
+  - id: ruffin
+    name: "François Ruffin"
+    party: "Debout!"
+    bloc: SOC_ECO
+    ideology: 0.22
+    entry_prob: 0.45
+    within_bloc_prior_share: 0.20
+    aliases: ["Ruffin", "François Ruffin", "Francois Ruffin", "Picardie Debout"]
+
+  - id: cazeneuve
+    name: "Bernard Cazeneuve"
+    party: "La Convention"
+    bloc: SOC_ECO
+    ideology: 0.39
+    entry_prob: 0.22
+    within_bloc_prior_share: 0.12
+    aliases: ["Cazeneuve", "Bernard Cazeneuve"]
+
+  - id: hollande
+    name: "François Hollande"
+    party: "Parti Socialiste"
+    bloc: SOC_ECO
+    ideology: 0.35
+    entry_prob: 0.15
+    within_bloc_prior_share: 0.20
+    aliases: ["Hollande", "François Hollande"]
+
+  # --- CEN ---
+  - id: philippe
+    name: "Édouard Philippe"
+    party: "Horizons"
+    bloc: CEN
+    ideology: 0.56
+    entry_prob: 0.78
+    within_bloc_prior_share: 0.62
+    aliases: ["Philippe", "Édouard Philippe", "Edouard Philippe", "Horizons"]
+
+  - id: attal
+    name: "Gabriel Attal"
+    party: "Renaissance"
+    bloc: CEN
+    ideology: 0.52
+    entry_prob: 0.48
+    within_bloc_prior_share: 0.48
+    aliases: ["Attal", "Gabriel Attal", "Renaissance"]
+
+  - id: darmanin
+    name: "Gérald Darmanin"
+    party: "Renaissance (Populaires)"
+    bloc: CEN
+    ideology: 0.61
+    entry_prob: 0.25
+    within_bloc_prior_share: 0.26
+    aliases: ["Darmanin", "Gérald Darmanin", "Gerald Darmanin"]
+
+  - id: bayrou
+    name: "François Bayrou"
+    party: "MoDem"
+    bloc: CEN
+    ideology: 0.51
+    entry_prob: 0.20
+    within_bloc_prior_share: 0.18
+    aliases: ["Bayrou", "François Bayrou", "MoDem"]
+
+  # --- LR ---
+  - id: retailleau
+    name: "Bruno Retailleau"
+    party: "Les Républicains"
+    bloc: LR
+    ideology: 0.75
+    entry_prob: 0.50
+    within_bloc_prior_share: 0.30
+    aliases: ["Retailleau", "Bruno Retailleau"]
+
+  - id: wauquiez
+    name: "Laurent Wauquiez"
+    party: "Les Républicains"
+    bloc: LR
+    ideology: 0.73
+    entry_prob: 0.40
+    within_bloc_prior_share: 0.25
+    aliases: ["Wauquiez", "Laurent Wauquiez"]
+
+  - id: lisnard
+    name: "David Lisnard"
+    party: "Nouvelle Énergie / LR"
+    bloc: LR
+    ideology: 0.71
+    entry_prob: 0.65
+    within_bloc_prior_share: 0.55
+    aliases: ["Lisnard", "David Lisnard", "Nouvelle Énergie", "Nouvelle Energie"]
+
+  - id: bertrand
+    name: "Xavier Bertrand"
+    party: "Les Républicains / Nous France"
+    bloc: LR
+    ideology: 0.66
+    entry_prob: 0.28
+    within_bloc_prior_share: 0.22
+    aliases: ["Bertrand", "Xavier Bertrand"]
+
+  - id: bellamy
+    name: "François-Xavier Bellamy"
+    party: "Les Républicains"
+    bloc: LR
+    ideology: 0.76
+    entry_prob: 0.12
+    within_bloc_prior_share: 0.15
+    aliases: ["Bellamy", "François-Xavier Bellamy", "Francois-Xavier Bellamy"]
+
+  # --- RN ---
+  - id: le_pen
+    name: "Marine Le Pen"
+    party: "Rassemblement National"
+    bloc: RN
+    ideology: 0.89
+    entry_prob: 0.55
+    within_bloc_prior_share: 0.96
+    aliases: ["Le Pen", "Marine Le Pen", "MLP"]
+
+  - id: bardella
+    name: "Jordan Bardella"
+    party: "Rassemblement National"
+    bloc: RN
+    ideology: 0.90
+    entry_prob: 0.45
+    within_bloc_prior_share: 0.96
+    aliases: ["Bardella", "Jordan Bardella"]
+
+  # --- REC ---
+  - id: zemmour
+    name: "Éric Zemmour"
+    party: "Reconquête"
+    bloc: REC
+    ideology: 0.96
+    entry_prob: 0.55
+    within_bloc_prior_share: 0.58
+    aliases: ["Zemmour", "Éric Zemmour", "Eric Zemmour"]
+
+  - id: knafo
+    name: "Sarah Knafo"
+    party: "Reconquête"
+    bloc: REC
+    ideology: 0.95
+    entry_prob: 0.45
+    within_bloc_prior_share: 0.52
+    aliases: ["Knafo", "Sarah Knafo"]
+
+  - id: marechal
+    name: "Marion Maréchal"
+    party: "Identité-Libertés"
+    bloc: REC
+    ideology: 0.94
+    entry_prob: 0.30
+    within_bloc_prior_share: 0.45
+    aliases: ["Maréchal", "Marion Maréchal", "Marechal"]
+
+  - id: dupont_aignan
+    name: "Nicolas Dupont-Aignan"
+    party: "Debout la France"
+    bloc: REC
+    ideology: 0.91
+    entry_prob: 0.55
+    within_bloc_prior_share: 0.30
+    aliases: ["Dupont-Aignan", "Nicolas Dupont-Aignan", "DLF"]
+
+  # --- DIV ---
+  - id: villepin
+    name: "Dominique de Villepin"
+    party: "La France humaniste"
+    bloc: DIV
+    ideology: 0.46
+    entry_prob: 0.45
+    within_bloc_prior_share: 0.55
+    aliases: ["Villepin", "Dominique de Villepin"]
+
+  - id: lassalle
+    name: "Jean Lassalle"
+    party: "Résistons!"
+    bloc: DIV
+    ideology: 0.55
+    entry_prob: 0.50
+    within_bloc_prior_share: 0.45
+    aliases: ["Lassalle", "Jean Lassalle"]

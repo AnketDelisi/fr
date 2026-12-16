@@ -1,566 +1,668 @@
 {
-  "generated_at": "2026-12-16T20:41:13Z",
+  "generated_at": "2026-12-16T21:07:40Z",
   "presidential": {
     "house_effects": [
       {
-        "pollster": "CSA",
-        "n_polls": 4,
-        "tau_mean_pp": 0.33,
-        "effects": {
-          "EXG": {
-            "mean_pp": 0.1,
-            "median_pp": 0.1,
-            "q05_pp": -0.11,
-            "q95_pp": 0.33
-          },
-          "LFI": {
-            "mean_pp": 0.28,
-            "median_pp": 0.29,
-            "q05_pp": -0.52,
-            "q95_pp": 1.1
-          },
-          "SOC_ECO": {
-            "mean_pp": -0.51,
-            "median_pp": -0.52,
-            "q05_pp": -1.39,
-            "q95_pp": 0.35
-          },
-          "CEN": {
-            "mean_pp": -0.75,
-            "median_pp": -0.73,
-            "q05_pp": -1.56,
-            "q95_pp": 0.08
-          },
-          "LR": {
-            "mean_pp": -0.17,
-            "median_pp": -0.18,
-            "q05_pp": -0.81,
-            "q95_pp": 0.48
-          },
-          "RN": {
-            "mean_pp": 0.66,
-            "median_pp": 0.65,
-            "q05_pp": -0.29,
-            "q95_pp": 1.59
-          },
-          "REC": {
-            "mean_pp": 0.25,
-            "median_pp": 0.24,
-            "q05_pp": -0.16,
-            "q95_pp": 0.71
-          },
-          "DIV": {
-            "mean_pp": 0.14,
-            "median_pp": 0.14,
-            "q05_pp": -0.06,
-            "q95_pp": 0.33
-          }
-        }
-      },
-      {
         "pollster": "Cluster17",
-        "n_polls": 4,
-        "tau_mean_pp": 0.37,
+        "n_polls": 20,
+        "tau_mean_pp": 0.89,
         "effects": {
           "EXG": {
-            "mean_pp": 0.07,
-            "median_pp": 0.07,
-            "q05_pp": -0.14,
-            "q95_pp": 0.3
+            "mean_pp": 0.01,
+            "median_pp": 0.01,
+            "q05_pp": -0.11,
+            "q95_pp": 0.14
           },
           "LFI": {
-            "mean_pp": 2.56,
-            "median_pp": 2.55,
-            "q05_pp": 1.77,
-            "q95_pp": 3.36
+            "mean_pp": 4.23,
+            "median_pp": 4.23,
+            "q05_pp": 3.44,
+            "q95_pp": 4.98
           },
           "SOC_ECO": {
-            "mean_pp": -0.81,
-            "median_pp": -0.81,
-            "q05_pp": -1.56,
-            "q95_pp": -0.09
-          },
-          "CEN": {
-            "mean_pp": -0.5,
-            "median_pp": -0.51,
-            "q05_pp": -1.27,
-            "q95_pp": 0.32
-          },
-          "LR": {
-            "mean_pp": -0.62,
-            "median_pp": -0.62,
-            "q05_pp": -1.17,
-            "q95_pp": -0.05
-          },
-          "RN": {
             "mean_pp": -0.97,
             "median_pp": -0.96,
-            "q05_pp": -1.85,
-            "q95_pp": -0.1
+            "q05_pp": -1.56,
+            "q95_pp": -0.39
+          },
+          "CEN": {
+            "mean_pp": -0.42,
+            "median_pp": -0.43,
+            "q05_pp": -0.75,
+            "q95_pp": -0.09
+          },
+          "LR": {
+            "mean_pp": 0.51,
+            "median_pp": 0.48,
+            "q05_pp": -0.44,
+            "q95_pp": 1.42
+          },
+          "RN": {
+            "mean_pp": -3.64,
+            "median_pp": -3.63,
+            "q05_pp": -4.34,
+            "q95_pp": -2.96
           },
           "REC": {
-            "mean_pp": 0.22,
-            "median_pp": 0.22,
-            "q05_pp": -0.18,
-            "q95_pp": 0.64
+            "mean_pp": 0.44,
+            "median_pp": 0.45,
+            "q05_pp": 0.07,
+            "q95_pp": 0.83
           },
           "DIV": {
-            "mean_pp": 0.05,
-            "median_pp": 0.05,
-            "q05_pp": -0.12,
-            "q95_pp": 0.22
+            "mean_pp": -0.16,
+            "median_pp": -0.16,
+            "q05_pp": -0.29,
+            "q95_pp": -0.02
           }
         }
       },
       {
         "pollster": "Elabe",
-        "n_polls": 5,
-        "tau_mean_pp": 0.25,
+        "n_polls": 23,
+        "tau_mean_pp": 1.14,
         "effects": {
           "EXG": {
-            "mean_pp": -0.12,
-            "median_pp": -0.12,
-            "q05_pp": -0.31,
-            "q95_pp": 0.08
+            "mean_pp": 0.04,
+            "median_pp": 0.03,
+            "q05_pp": -0.09,
+            "q95_pp": 0.18
           },
           "LFI": {
-            "mean_pp": 0.74,
-            "median_pp": 0.72,
-            "q05_pp": 0.05,
-            "q95_pp": 1.43
+            "mean_pp": 1.11,
+            "median_pp": 1.11,
+            "q05_pp": 0.32,
+            "q95_pp": 1.92
           },
           "SOC_ECO": {
-            "mean_pp": 1.77,
-            "median_pp": 1.76,
-            "q05_pp": 1.04,
-            "q95_pp": 2.51
+            "mean_pp": 1.35,
+            "median_pp": 1.36,
+            "q05_pp": 0.69,
+            "q95_pp": 1.97
           },
           "CEN": {
-            "mean_pp": 0.09,
-            "median_pp": 0.11,
-            "q05_pp": -0.61,
-            "q95_pp": 0.79
+            "mean_pp": -0.43,
+            "median_pp": -0.43,
+            "q05_pp": -0.79,
+            "q95_pp": -0.08
           },
           "LR": {
-            "mean_pp": -1.13,
-            "median_pp": -1.13,
-            "q05_pp": -1.62,
+            "mean_pp": -1.65,
+            "median_pp": -1.65,
+            "q05_pp": -2.64,
             "q95_pp": -0.6
           },
           "RN": {
-            "mean_pp": -1.55,
-            "median_pp": -1.57,
-            "q05_pp": -2.35,
-            "q95_pp": -0.73
+            "mean_pp": -0.56,
+            "median_pp": -0.56,
+            "q05_pp": -1.31,
+            "q95_pp": 0.2
           },
           "REC": {
-            "mean_pp": 0.22,
-            "median_pp": 0.22,
-            "q05_pp": -0.15,
-            "q95_pp": 0.58
+            "mean_pp": 0.26,
+            "median_pp": 0.26,
+            "q05_pp": -0.11,
+            "q95_pp": 0.65
           },
           "DIV": {
-            "mean_pp": -0.03,
-            "median_pp": -0.03,
-            "q05_pp": -0.2,
-            "q95_pp": 0.14
+            "mean_pp": -0.12,
+            "median_pp": -0.12,
+            "q05_pp": -0.25,
+            "q95_pp": 0.01
           }
         }
       },
       {
         "pollster": "Harris Interactive",
-        "n_polls": 4,
-        "tau_mean_pp": 0.36,
+        "n_polls": 40,
+        "tau_mean_pp": 0.37,
         "effects": {
           "EXG": {
-            "mean_pp": -0.11,
-            "median_pp": -0.12,
-            "q05_pp": -0.31,
-            "q95_pp": 0.1
+            "mean_pp": -0.06,
+            "median_pp": -0.06,
+            "q05_pp": -0.17,
+            "q95_pp": 0.05
           },
           "LFI": {
-            "mean_pp": 0.16,
-            "median_pp": 0.15,
-            "q05_pp": -0.63,
-            "q95_pp": 0.97
+            "mean_pp": 2.78,
+            "median_pp": 2.78,
+            "q05_pp": 2.14,
+            "q95_pp": 3.44
           },
           "SOC_ECO": {
-            "mean_pp": -1.07,
-            "median_pp": -1.07,
-            "q05_pp": -1.93,
-            "q95_pp": -0.21
+            "mean_pp": -0.84,
+            "median_pp": -0.83,
+            "q05_pp": -1.32,
+            "q95_pp": -0.36
           },
           "CEN": {
-            "mean_pp": -0.53,
-            "median_pp": -0.52,
-            "q05_pp": -1.32,
-            "q95_pp": 0.28
+            "mean_pp": -0.3,
+            "median_pp": -0.29,
+            "q05_pp": -0.57,
+            "q95_pp": -0.06
           },
           "LR": {
-            "mean_pp": 0.32,
-            "median_pp": 0.31,
-            "q05_pp": -0.3,
-            "q95_pp": 0.96
+            "mean_pp": 0.29,
+            "median_pp": 0.28,
+            "q05_pp": -0.44,
+            "q95_pp": 1.03
           },
           "RN": {
-            "mean_pp": 0.87,
-            "median_pp": 0.85,
-            "q05_pp": -0.1,
-            "q95_pp": 1.84
+            "mean_pp": -1.2,
+            "median_pp": -1.19,
+            "q05_pp": -1.77,
+            "q95_pp": -0.64
           },
           "REC": {
-            "mean_pp": 0.33,
-            "median_pp": 0.32,
-            "q05_pp": -0.07,
-            "q95_pp": 0.75
+            "mean_pp": -0.01,
+            "median_pp": -0.01,
+            "q05_pp": -0.26,
+            "q95_pp": 0.23
           },
           "DIV": {
-            "mean_pp": 0.04,
-            "median_pp": 0.04,
-            "q05_pp": -0.13,
-            "q95_pp": 0.22
+            "mean_pp": -0.67,
+            "median_pp": -0.66,
+            "q05_pp": -0.79,
+            "q95_pp": -0.54
           }
         }
       },
       {
         "pollster": "Ifop",
-        "n_polls": 6,
-        "tau_mean_pp": 0.25,
+        "n_polls": 56,
+        "tau_mean_pp": 1.05,
         "effects": {
           "EXG": {
-            "mean_pp": 0.31,
-            "median_pp": 0.31,
-            "q05_pp": 0.09,
-            "q95_pp": 0.54
+            "mean_pp": -0.03,
+            "median_pp": -0.04,
+            "q05_pp": -0.14,
+            "q95_pp": 0.08
           },
           "LFI": {
-            "mean_pp": -0.49,
-            "median_pp": -0.49,
-            "q05_pp": -1.13,
-            "q95_pp": 0.18
+            "mean_pp": 1.68,
+            "median_pp": 1.67,
+            "q05_pp": 1.02,
+            "q95_pp": 2.36
           },
           "SOC_ECO": {
-            "mean_pp": -0.86,
-            "median_pp": -0.86,
-            "q05_pp": -1.51,
-            "q95_pp": -0.15
+            "mean_pp": -0.26,
+            "median_pp": -0.26,
+            "q05_pp": -0.77,
+            "q95_pp": 0.25
           },
           "CEN": {
-            "mean_pp": -0.22,
-            "median_pp": -0.21,
-            "q05_pp": -0.91,
+            "mean_pp": 0.2,
+            "median_pp": 0.2,
+            "q05_pp": -0.07,
             "q95_pp": 0.45
           },
           "LR": {
-            "mean_pp": 0.32,
-            "median_pp": 0.32,
-            "q05_pp": -0.2,
-            "q95_pp": 0.86
+            "mean_pp": -0.67,
+            "median_pp": -0.67,
+            "q05_pp": -1.43,
+            "q95_pp": 0.11
           },
           "RN": {
-            "mean_pp": 1.08,
-            "median_pp": 1.06,
-            "q05_pp": 0.29,
-            "q95_pp": 1.88
+            "mean_pp": -0.11,
+            "median_pp": -0.12,
+            "q05_pp": -0.7,
+            "q95_pp": 0.5
           },
           "REC": {
-            "mean_pp": -0.19,
-            "median_pp": -0.19,
-            "q05_pp": -0.51,
-            "q95_pp": 0.15
+            "mean_pp": -0.37,
+            "median_pp": -0.37,
+            "q05_pp": -0.64,
+            "q95_pp": -0.1
           },
           "DIV": {
-            "mean_pp": 0.05,
-            "median_pp": 0.04,
-            "q05_pp": -0.11,
-            "q95_pp": 0.22
+            "mean_pp": -0.43,
+            "median_pp": -0.43,
+            "q05_pp": -0.57,
+            "q95_pp": -0.31
           }
         }
       },
       {
         "pollster": "Ipsos",
-        "n_polls": 5,
-        "tau_mean_pp": 0.19,
+        "n_polls": 11,
+        "tau_mean_pp": 0.66,
         "effects": {
           "EXG": {
-            "mean_pp": 0.01,
-            "median_pp": 0.01,
-            "q05_pp": -0.18,
-            "q95_pp": 0.21
+            "mean_pp": -0.02,
+            "median_pp": -0.03,
+            "q05_pp": -0.14,
+            "q95_pp": 0.11
           },
           "LFI": {
-            "mean_pp": -0.97,
-            "median_pp": -0.96,
-            "q05_pp": -1.67,
-            "q95_pp": -0.33
+            "mean_pp": 1.33,
+            "median_pp": 1.33,
+            "q05_pp": 0.66,
+            "q95_pp": 2.06
           },
           "SOC_ECO": {
-            "mean_pp": 0.14,
-            "median_pp": 0.14,
-            "q05_pp": -0.54,
-            "q95_pp": 0.82
+            "mean_pp": 1.07,
+            "median_pp": 1.08,
+            "q05_pp": 0.4,
+            "q95_pp": 1.73
           },
           "CEN": {
-            "mean_pp": 1.15,
-            "median_pp": 1.16,
-            "q05_pp": 0.41,
-            "q95_pp": 1.9
+            "mean_pp": 0.38,
+            "median_pp": 0.38,
+            "q05_pp": 0.01,
+            "q95_pp": 0.79
           },
           "LR": {
-            "mean_pp": 0.45,
-            "median_pp": 0.44,
-            "q05_pp": -0.06,
-            "q95_pp": 0.94
+            "mean_pp": -1.65,
+            "median_pp": -1.63,
+            "q05_pp": -2.58,
+            "q95_pp": -0.82
           },
           "RN": {
-            "mean_pp": -0.58,
-            "median_pp": -0.57,
-            "q05_pp": -1.42,
-            "q95_pp": 0.3
+            "mean_pp": -1.23,
+            "median_pp": -1.24,
+            "q05_pp": -1.89,
+            "q95_pp": -0.53
           },
           "REC": {
-            "mean_pp": -0.16,
-            "median_pp": -0.16,
-            "q05_pp": -0.47,
-            "q95_pp": 0.18
+            "mean_pp": -0.29,
+            "median_pp": -0.3,
+            "q05_pp": -0.65,
+            "q95_pp": 0.08
           },
           "DIV": {
-            "mean_pp": -0.04,
-            "median_pp": -0.05,
-            "q05_pp": -0.2,
-            "q95_pp": 0.13
+            "mean_pp": 0.39,
+            "median_pp": 0.38,
+            "q05_pp": 0.23,
+            "q95_pp": 0.57
           }
         }
       },
       {
         "pollster": "Odoxa",
-        "n_polls": 4,
-        "tau_mean_pp": 0.36,
+        "n_polls": 10,
+        "tau_mean_pp": 0.9,
         "effects": {
           "EXG": {
-            "mean_pp": -0.08,
-            "median_pp": -0.09,
-            "q05_pp": -0.28,
-            "q95_pp": 0.13
+            "mean_pp": -0.14,
+            "median_pp": -0.14,
+            "q05_pp": -0.25,
+            "q95_pp": -0.03
           },
           "LFI": {
-            "mean_pp": -0.59,
-            "median_pp": -0.59,
-            "q05_pp": -1.31,
-            "q95_pp": 0.13
+            "mean_pp": 4.02,
+            "median_pp": 4.01,
+            "q05_pp": 3.06,
+            "q95_pp": 5.05
           },
           "SOC_ECO": {
-            "mean_pp": 0.9,
-            "median_pp": 0.89,
-            "q05_pp": 0.07,
-            "q95_pp": 1.74
+            "mean_pp": 0.42,
+            "median_pp": 0.41,
+            "q05_pp": -0.28,
+            "q95_pp": 1.17
           },
           "CEN": {
-            "mean_pp": -0.38,
-            "median_pp": -0.38,
-            "q05_pp": -1.25,
-            "q95_pp": 0.47
+            "mean_pp": -1.2,
+            "median_pp": -1.18,
+            "q05_pp": -1.64,
+            "q95_pp": -0.81
           },
           "LR": {
-            "mean_pp": 0.25,
-            "median_pp": 0.24,
-            "q05_pp": -0.39,
-            "q95_pp": 0.91
+            "mean_pp": -1.55,
+            "median_pp": -1.5,
+            "q05_pp": -2.78,
+            "q95_pp": -0.36
           },
           "RN": {
-            "mean_pp": 0.41,
-            "median_pp": 0.43,
-            "q05_pp": -0.55,
-            "q95_pp": 1.32
+            "mean_pp": -0.32,
+            "median_pp": -0.31,
+            "q05_pp": -1.23,
+            "q95_pp": 0.58
           },
           "REC": {
-            "mean_pp": -0.36,
-            "median_pp": -0.36,
-            "q05_pp": -0.71,
-            "q95_pp": 0.02
+            "mean_pp": -0.38,
+            "median_pp": -0.38,
+            "q05_pp": -0.81,
+            "q95_pp": 0.07
           },
           "DIV": {
-            "mean_pp": -0.15,
-            "median_pp": -0.15,
-            "q05_pp": -0.31,
-            "q95_pp": 0.03
+            "mean_pp": -0.86,
+            "median_pp": -0.86,
+            "q05_pp": -1.0,
+            "q95_pp": -0.74
           }
         }
       },
       {
         "pollster": "OpinionWay",
-        "n_polls": 5,
-        "tau_mean_pp": 0.25,
+        "n_polls": 24,
+        "tau_mean_pp": 0.15,
         "effects": {
           "EXG": {
-            "mean_pp": -0.1,
-            "median_pp": -0.1,
-            "q05_pp": -0.28,
-            "q95_pp": 0.09
+            "mean_pp": 0.04,
+            "median_pp": 0.04,
+            "q05_pp": -0.06,
+            "q95_pp": 0.14
           },
           "LFI": {
-            "mean_pp": -1.46,
-            "median_pp": -1.46,
-            "q05_pp": -2.15,
-            "q95_pp": -0.73
+            "mean_pp": 0.85,
+            "median_pp": 0.85,
+            "q05_pp": 0.18,
+            "q95_pp": 1.51
           },
           "SOC_ECO": {
-            "mean_pp": 0.43,
-            "median_pp": 0.44,
-            "q05_pp": -0.33,
-            "q95_pp": 1.2
+            "mean_pp": -0.65,
+            "median_pp": -0.65,
+            "q05_pp": -1.17,
+            "q95_pp": -0.1
           },
           "CEN": {
-            "mean_pp": 0.97,
-            "median_pp": 0.97,
-            "q05_pp": 0.16,
-            "q95_pp": 1.8
+            "mean_pp": 0.26,
+            "median_pp": 0.27,
+            "q05_pp": -0.03,
+            "q95_pp": 0.55
           },
           "LR": {
-            "mean_pp": 0.66,
-            "median_pp": 0.65,
-            "q05_pp": -0.07,
-            "q95_pp": 1.39
+            "mean_pp": 0.77,
+            "median_pp": 0.75,
+            "q05_pp": -0.05,
+            "q95_pp": 1.64
           },
           "RN": {
-            "mean_pp": -0.21,
-            "median_pp": -0.2,
-            "q05_pp": -1.21,
-            "q95_pp": 0.69
+            "mean_pp": -0.39,
+            "median_pp": -0.39,
+            "q05_pp": -1.05,
+            "q95_pp": 0.27
           },
           "REC": {
-            "mean_pp": -0.24,
-            "median_pp": -0.24,
-            "q05_pp": -0.57,
-            "q95_pp": 0.1
+            "mean_pp": -1.04,
+            "median_pp": -1.04,
+            "q05_pp": -1.33,
+            "q95_pp": -0.74
           },
           "DIV": {
-            "mean_pp": -0.06,
-            "median_pp": -0.05,
-            "q05_pp": -0.21,
-            "q95_pp": 0.1
+            "mean_pp": 0.15,
+            "median_pp": 0.15,
+            "q05_pp": 0.01,
+            "q95_pp": 0.3
+          }
+        }
+      },
+      {
+        "pollster": "Verian",
+        "n_polls": 2,
+        "tau_mean_pp": 2.07,
+        "effects": {
+          "EXG": {
+            "mean_pp": 0.01,
+            "median_pp": 0.0,
+            "q05_pp": -0.12,
+            "q95_pp": 0.16
+          },
+          "LFI": {
+            "mean_pp": -2.51,
+            "median_pp": -2.57,
+            "q05_pp": -4.68,
+            "q95_pp": -0.38
+          },
+          "SOC_ECO": {
+            "mean_pp": -1.35,
+            "median_pp": -1.39,
+            "q05_pp": -2.97,
+            "q95_pp": 0.39
+          },
+          "CEN": {
+            "mean_pp": 0.62,
+            "median_pp": 0.59,
+            "q05_pp": -0.24,
+            "q95_pp": 1.59
+          },
+          "LR": {
+            "mean_pp": 0.16,
+            "median_pp": 0.13,
+            "q05_pp": -2.33,
+            "q95_pp": 2.82
+          },
+          "RN": {
+            "mean_pp": 2.74,
+            "median_pp": 2.66,
+            "q05_pp": 0.39,
+            "q95_pp": 5.09
+          },
+          "REC": {
+            "mean_pp": -0.01,
+            "median_pp": -0.06,
+            "q05_pp": -0.77,
+            "q95_pp": 0.85
+          },
+          "DIV": {
+            "mean_pp": 0.35,
+            "median_pp": 0.34,
+            "q05_pp": 0.15,
+            "q95_pp": 0.54
+          }
+        }
+      },
+      {
+        "pollster": "YouGov",
+        "n_polls": 6,
+        "tau_mean_pp": 3.18,
+        "effects": {
+          "EXG": {
+            "mean_pp": 0.16,
+            "median_pp": 0.15,
+            "q05_pp": -0.01,
+            "q95_pp": 0.34
+          },
+          "LFI": {
+            "mean_pp": -8.95,
+            "median_pp": -9.0,
+            "q05_pp": -10.26,
+            "q95_pp": -7.53
+          },
+          "SOC_ECO": {
+            "mean_pp": 0.17,
+            "median_pp": 0.16,
+            "q05_pp": -1.3,
+            "q95_pp": 1.71
+          },
+          "CEN": {
+            "mean_pp": 0.51,
+            "median_pp": 0.51,
+            "q05_pp": -0.24,
+            "q95_pp": 1.3
+          },
+          "LR": {
+            "mean_pp": 2.31,
+            "median_pp": 2.25,
+            "q05_pp": -0.06,
+            "q95_pp": 4.76
+          },
+          "RN": {
+            "mean_pp": 2.09,
+            "median_pp": 2.06,
+            "q05_pp": 0.11,
+            "q95_pp": 4.23
+          },
+          "REC": {
+            "mean_pp": 1.33,
+            "median_pp": 1.3,
+            "q05_pp": 0.45,
+            "q95_pp": 2.32
+          },
+          "DIV": {
+            "mean_pp": 2.37,
+            "median_pp": 2.36,
+            "q05_pp": 1.99,
+            "q95_pp": 2.82
           }
         }
       }
     ],
     "pollster_tau": [
       {
-        "pollster": "CSA",
-        "tau_mean_pp": 0.33,
-        "n_polls": 4
-      },
-      {
         "pollster": "Cluster17",
-        "tau_mean_pp": 0.37,
-        "n_polls": 4
+        "tau_mean_pp": 0.89,
+        "n_polls": 20
       },
       {
         "pollster": "Elabe",
-        "tau_mean_pp": 0.25,
-        "n_polls": 5
+        "tau_mean_pp": 1.14,
+        "n_polls": 23
       },
       {
         "pollster": "Harris Interactive",
-        "tau_mean_pp": 0.36,
-        "n_polls": 4
+        "tau_mean_pp": 0.37,
+        "n_polls": 40
       },
       {
         "pollster": "Ifop",
-        "tau_mean_pp": 0.25,
-        "n_polls": 6
+        "tau_mean_pp": 1.05,
+        "n_polls": 56
       },
       {
         "pollster": "Ipsos",
-        "tau_mean_pp": 0.19,
-        "n_polls": 5
+        "tau_mean_pp": 0.66,
+        "n_polls": 11
       },
       {
         "pollster": "Odoxa",
-        "tau_mean_pp": 0.36,
-        "n_polls": 4
+        "tau_mean_pp": 0.9,
+        "n_polls": 10
       },
       {
         "pollster": "OpinionWay",
-        "tau_mean_pp": 0.25,
-        "n_polls": 5
+        "tau_mean_pp": 0.15,
+        "n_polls": 24
+      },
+      {
+        "pollster": "Verian",
+        "tau_mean_pp": 2.07,
+        "n_polls": 2
+      },
+      {
+        "pollster": "YouGov",
+        "tau_mean_pp": 3.18,
+        "n_polls": 6
       }
     ],
     "scenario_effects": [
       {
         "scenario": "attal_bardella",
-        "n_polls": 7,
+        "n_polls": 16,
         "effects_pp": {
-          "EXG": -0.02,
-          "LFI": 0.31,
-          "SOC_ECO": -0.07,
-          "CEN": -0.65,
-          "LR": 0.24,
-          "RN": 0.21,
-          "REC": -0.01,
-          "DIV": 0.0
+          "EXG": 0.01,
+          "LFI": -0.05,
+          "SOC_ECO": -0.9,
+          "CEN": 1.0,
+          "LR": -0.13,
+          "RN": -0.01,
+          "REC": 0.06,
+          "DIV": 0.04
         }
       },
       {
-        "scenario": "baseline",
-        "n_polls": 1,
+        "scenario": "attal_lepen",
+        "n_polls": 67,
         "effects_pp": {
-          "EXG": -0.01,
-          "LFI": 0.2,
-          "SOC_ECO": -0.11,
-          "CEN": 0.22,
-          "LR": 0.08,
-          "RN": -0.37,
-          "REC": 0.0,
-          "DIV": -0.0
+          "EXG": 0.02,
+          "LFI": 0.51,
+          "SOC_ECO": -0.82,
+          "CEN": 2.26,
+          "LR": -0.52,
+          "RN": -1.64,
+          "REC": 0.11,
+          "DIV": 0.07
+        }
+      },
+      {
+        "scenario": "darmanin_bardella",
+        "n_polls": 4,
+        "effects_pp": {
+          "EXG": 0.0,
+          "LFI": -0.53,
+          "SOC_ECO": 0.03,
+          "CEN": -1.69,
+          "LR": 1.18,
+          "RN": 1.55,
+          "REC": -0.53,
+          "DIV": 0.01
+        }
+      },
+      {
+        "scenario": "other_scenarios",
+        "n_polls": 4,
+        "effects_pp": {
+          "EXG": 0.12,
+          "LFI": -2.06,
+          "SOC_ECO": 1.33,
+          "CEN": -1.33,
+          "LR": 0.48,
+          "RN": 1.45,
+          "REC": -0.02,
+          "DIV": 0.02
         }
       },
       {
         "scenario": "philippe_bardella",
-        "n_polls": 7,
+        "n_polls": 26,
         "effects_pp": {
-          "EXG": 0.0,
-          "LFI": -0.24,
-          "SOC_ECO": -0.11,
-          "CEN": 0.23,
-          "LR": 0.19,
-          "RN": 0.12,
-          "REC": -0.18,
-          "DIV": -0.02
+          "EXG": 0.02,
+          "LFI": 0.21,
+          "SOC_ECO": -1.9,
+          "CEN": 3.59,
+          "LR": -2.15,
+          "RN": -0.06,
+          "REC": 0.25,
+          "DIV": 0.04
         }
       },
       {
         "scenario": "philippe_lepen",
-        "n_polls": 15,
+        "n_polls": 63,
         "effects_pp": {
-          "EXG": -0.01,
-          "LFI": 0.03,
-          "SOC_ECO": -0.82,
-          "CEN": 0.86,
-          "LR": -0.6,
-          "RN": 0.48,
-          "REC": 0.08,
-          "DIV": -0.02
+          "EXG": 0.0,
+          "LFI": 0.52,
+          "SOC_ECO": -0.58,
+          "CEN": 2.78,
+          "LR": -1.49,
+          "RN": -1.41,
+          "REC": 0.13,
+          "DIV": 0.03
         }
       },
       {
-        "scenario": "united_left_lepen",
+        "scenario": "retailleau_lepen",
+        "n_polls": 5,
+        "effects_pp": {
+          "EXG": -0.07,
+          "LFI": 0.6,
+          "SOC_ECO": 1.25,
+          "CEN": -1.93,
+          "LR": 0.5,
+          "RN": -0.08,
+          "REC": -0.13,
+          "DIV": -0.14
+        }
+      },
+      {
+        "scenario": "scenario_lepen",
         "n_polls": 7,
         "effects_pp": {
-          "EXG": 0.05,
-          "LFI": -0.3,
-          "SOC_ECO": 1.14,
-          "CEN": -0.66,
-          "LR": 0.12,
-          "RN": -0.5,
-          "REC": 0.11,
-          "DIV": 0.03
+          "EXG": -0.07,
+          "LFI": 0.39,
+          "SOC_ECO": 1.37,
+          "CEN": -2.1,
+          "LR": 1.6,
+          "RN": -1.08,
+          "REC": 0.03,
+          "DIV": -0.14
         }
       }
     ],
     "mode_effects": [
       {
         "mode": "online",
-        "n_polls": 23,
+        "n_polls": 192,
         "effects_pp": {
           "EXG": 0.0,
           "LFI": 0.0,
@@ -570,34 +672,6 @@
           "RN": 0.0,
           "REC": 0.0,
           "DIV": 0.0
-        }
-      },
-      {
-        "mode": "cati",
-        "n_polls": 7,
-        "effects_pp": {
-          "EXG": 0.03,
-          "LFI": -0.48,
-          "SOC_ECO": 0.8,
-          "CEN": -0.43,
-          "LR": 0.08,
-          "RN": -0.11,
-          "REC": 0.09,
-          "DIV": 0.02
-        }
-      },
-      {
-        "mode": "likely_voter",
-        "n_polls": 7,
-        "effects_pp": {
-          "EXG": -0.0,
-          "LFI": -0.47,
-          "SOC_ECO": -0.25,
-          "CEN": 0.34,
-          "LR": 0.1,
-          "RN": 0.47,
-          "REC": -0.17,
-          "DIV": -0.02
         }
       }
     ]
@@ -605,492 +679,312 @@
   "legislative": {
     "house_effects": [
       {
-        "pollster": "CSA",
-        "n_polls": 3,
-        "tau_mean_pp": 0.4,
-        "effects": {
-          "EXG": {
-            "mean_pp": 0.02,
-            "median_pp": 0.01,
-            "q05_pp": -0.19,
-            "q95_pp": 0.23
-          },
-          "LFI": {
-            "mean_pp": -0.55,
-            "median_pp": -0.56,
-            "q05_pp": -1.31,
-            "q95_pp": 0.26
-          },
-          "SOC_ECO": {
-            "mean_pp": -0.66,
-            "median_pp": -0.67,
-            "q05_pp": -1.6,
-            "q95_pp": 0.28
-          },
-          "CEN": {
-            "mean_pp": 0.51,
-            "median_pp": 0.52,
-            "q05_pp": -0.53,
-            "q95_pp": 1.45
-          },
-          "LR": {
-            "mean_pp": -0.21,
-            "median_pp": -0.22,
-            "q05_pp": -0.86,
-            "q95_pp": 0.47
-          },
-          "RN": {
-            "mean_pp": 1.0,
-            "median_pp": 0.98,
-            "q05_pp": -0.11,
-            "q95_pp": 2.02
-          },
-          "REC": {
-            "mean_pp": 0.01,
-            "median_pp": 0.01,
-            "q05_pp": -0.26,
-            "q95_pp": 0.28
-          },
-          "DIV": {
-            "mean_pp": -0.12,
-            "median_pp": -0.12,
-            "q05_pp": -0.34,
-            "q95_pp": 0.11
-          }
-        }
-      },
-      {
         "pollster": "Cluster17",
-        "n_polls": 3,
-        "tau_mean_pp": 0.27,
+        "n_polls": 1,
+        "tau_mean_pp": 0.54,
         "effects": {
           "EXG": {
-            "mean_pp": -0.08,
-            "median_pp": -0.09,
-            "q05_pp": -0.28,
-            "q95_pp": 0.14
+            "mean_pp": 0.07,
+            "median_pp": 0.07,
+            "q05_pp": -0.04,
+            "q95_pp": 0.2
           },
           "LFI": {
-            "mean_pp": 2.37,
-            "median_pp": 2.36,
-            "q05_pp": 1.39,
-            "q95_pp": 3.39
+            "mean_pp": 0.06,
+            "median_pp": 0.05,
+            "q05_pp": -1.21,
+            "q95_pp": 1.41
           },
           "SOC_ECO": {
-            "mean_pp": -0.94,
-            "median_pp": -0.96,
-            "q05_pp": -1.88,
-            "q95_pp": -0.02
+            "mean_pp": 1.93,
+            "median_pp": 1.95,
+            "q05_pp": 0.04,
+            "q95_pp": 3.94
           },
           "CEN": {
-            "mean_pp": -1.41,
-            "median_pp": -1.42,
-            "q05_pp": -2.35,
-            "q95_pp": -0.43
+            "mean_pp": -0.51,
+            "median_pp": -0.52,
+            "q05_pp": -1.41,
+            "q95_pp": 0.39
           },
           "LR": {
-            "mean_pp": 0.35,
-            "median_pp": 0.33,
-            "q05_pp": -0.4,
-            "q95_pp": 1.15
+            "mean_pp": -0.25,
+            "median_pp": -0.26,
+            "q05_pp": -1.1,
+            "q95_pp": 0.63
           },
           "RN": {
-            "mean_pp": -0.31,
-            "median_pp": -0.32,
-            "q05_pp": -1.43,
-            "q95_pp": 0.81
+            "mean_pp": -1.73,
+            "median_pp": -1.79,
+            "q05_pp": -3.47,
+            "q95_pp": 0.2
           },
           "REC": {
-            "mean_pp": 0.08,
-            "median_pp": 0.08,
-            "q05_pp": -0.2,
-            "q95_pp": 0.37
+            "mean_pp": 0.31,
+            "median_pp": 0.29,
+            "q05_pp": -0.08,
+            "q95_pp": 0.76
           },
           "DIV": {
-            "mean_pp": -0.05,
-            "median_pp": -0.05,
-            "q05_pp": -0.3,
-            "q95_pp": 0.2
+            "mean_pp": 0.12,
+            "median_pp": 0.12,
+            "q05_pp": -0.08,
+            "q95_pp": 0.34
           }
         }
       },
       {
         "pollster": "Elabe",
-        "n_polls": 4,
-        "tau_mean_pp": 0.57,
+        "n_polls": 2,
+        "tau_mean_pp": 0.45,
         "effects": {
           "EXG": {
-            "mean_pp": -0.02,
-            "median_pp": -0.03,
-            "q05_pp": -0.23,
-            "q95_pp": 0.2
+            "mean_pp": 0.02,
+            "median_pp": 0.02,
+            "q05_pp": -0.09,
+            "q95_pp": 0.14
           },
           "LFI": {
-            "mean_pp": -0.22,
-            "median_pp": -0.24,
-            "q05_pp": -1.06,
-            "q95_pp": 0.65
+            "mean_pp": -0.63,
+            "median_pp": -0.62,
+            "q05_pp": -1.63,
+            "q95_pp": 0.33
           },
           "SOC_ECO": {
-            "mean_pp": 1.85,
-            "median_pp": 1.84,
-            "q05_pp": 0.81,
-            "q95_pp": 2.89
+            "mean_pp": -0.62,
+            "median_pp": -0.57,
+            "q05_pp": -2.35,
+            "q95_pp": 1.01
           },
           "CEN": {
-            "mean_pp": 0.73,
-            "median_pp": 0.74,
-            "q05_pp": -0.23,
-            "q95_pp": 1.71
+            "mean_pp": -0.18,
+            "median_pp": -0.19,
+            "q05_pp": -0.96,
+            "q95_pp": 0.63
           },
           "LR": {
-            "mean_pp": -0.91,
-            "median_pp": -0.91,
-            "q05_pp": -1.7,
-            "q95_pp": -0.14
+            "mean_pp": 0.17,
+            "median_pp": 0.17,
+            "q05_pp": -0.53,
+            "q95_pp": 0.88
           },
           "RN": {
-            "mean_pp": -1.35,
-            "median_pp": -1.37,
-            "q05_pp": -2.44,
-            "q95_pp": -0.21
+            "mean_pp": 1.36,
+            "median_pp": 1.3,
+            "q05_pp": -0.31,
+            "q95_pp": 3.16
           },
           "REC": {
-            "mean_pp": -0.1,
-            "median_pp": -0.11,
-            "q05_pp": -0.35,
-            "q95_pp": 0.18
+            "mean_pp": -0.17,
+            "median_pp": -0.18,
+            "q05_pp": -0.5,
+            "q95_pp": 0.17
           },
           "DIV": {
-            "mean_pp": 0.03,
-            "median_pp": 0.04,
-            "q05_pp": -0.23,
-            "q95_pp": 0.28
+            "mean_pp": 0.05,
+            "median_pp": 0.05,
+            "q05_pp": -0.16,
+            "q95_pp": 0.27
           }
         }
       },
       {
         "pollster": "Harris Interactive",
-        "n_polls": 3,
-        "tau_mean_pp": 0.23,
+        "n_polls": 1,
+        "tau_mean_pp": 0.72,
         "effects": {
           "EXG": {
-            "mean_pp": 0.08,
-            "median_pp": 0.08,
-            "q05_pp": -0.14,
-            "q95_pp": 0.29
+            "mean_pp": -0.14,
+            "median_pp": -0.13,
+            "q05_pp": -0.23,
+            "q95_pp": -0.05
           },
           "LFI": {
-            "mean_pp": 1.15,
-            "median_pp": 1.16,
-            "q05_pp": 0.29,
-            "q95_pp": 2.03
+            "mean_pp": 1.64,
+            "median_pp": 1.54,
+            "q05_pp": 0.39,
+            "q95_pp": 3.25
           },
           "SOC_ECO": {
-            "mean_pp": -0.97,
-            "median_pp": -0.98,
-            "q05_pp": -1.76,
-            "q95_pp": -0.12
+            "mean_pp": -0.21,
+            "median_pp": -0.05,
+            "q05_pp": -2.82,
+            "q95_pp": 1.85
           },
           "CEN": {
-            "mean_pp": -0.09,
-            "median_pp": -0.09,
-            "q05_pp": -0.93,
-            "q95_pp": 0.79
+            "mean_pp": 1.09,
+            "median_pp": 1.01,
+            "q05_pp": 0.1,
+            "q95_pp": 2.27
           },
           "LR": {
-            "mean_pp": -0.44,
-            "median_pp": -0.45,
-            "q05_pp": -1.13,
-            "q95_pp": 0.27
+            "mean_pp": -0.33,
+            "median_pp": -0.4,
+            "q05_pp": -1.2,
+            "q95_pp": 0.81
           },
           "RN": {
-            "mean_pp": 0.09,
-            "median_pp": 0.1,
-            "q05_pp": -0.89,
-            "q95_pp": 1.08
+            "mean_pp": -1.49,
+            "median_pp": -1.41,
+            "q05_pp": -3.84,
+            "q95_pp": 0.54
           },
           "REC": {
-            "mean_pp": 0.13,
-            "median_pp": 0.12,
-            "q05_pp": -0.13,
-            "q95_pp": 0.39
+            "mean_pp": -0.0,
+            "median_pp": -0.01,
+            "q05_pp": -0.35,
+            "q95_pp": 0.38
           },
           "DIV": {
-            "mean_pp": 0.05,
-            "median_pp": 0.04,
-            "q05_pp": -0.23,
-            "q95_pp": 0.31
+            "mean_pp": -0.55,
+            "median_pp": -0.54,
+            "q05_pp": -0.77,
+            "q95_pp": -0.33
           }
         }
       },
       {
         "pollster": "Ifop",
-        "n_polls": 4,
-        "tau_mean_pp": 0.52,
-        "effects": {
-          "EXG": {
-            "mean_pp": 0.07,
-            "median_pp": 0.06,
-            "q05_pp": -0.17,
-            "q95_pp": 0.31
-          },
-          "LFI": {
-            "mean_pp": -1.3,
-            "median_pp": -1.32,
-            "q05_pp": -2.07,
-            "q95_pp": -0.53
-          },
-          "SOC_ECO": {
-            "mean_pp": -0.19,
-            "median_pp": -0.2,
-            "q05_pp": -1.08,
-            "q95_pp": 0.81
-          },
-          "CEN": {
-            "mean_pp": -0.72,
-            "median_pp": -0.73,
-            "q05_pp": -1.57,
-            "q95_pp": 0.19
-          },
-          "LR": {
-            "mean_pp": 1.05,
-            "median_pp": 1.04,
-            "q05_pp": 0.29,
-            "q95_pp": 1.84
-          },
-          "RN": {
-            "mean_pp": 1.03,
-            "median_pp": 1.02,
-            "q05_pp": -0.05,
-            "q95_pp": 2.1
-          },
-          "REC": {
-            "mean_pp": 0.01,
-            "median_pp": 0.01,
-            "q05_pp": -0.23,
-            "q95_pp": 0.3
-          },
-          "DIV": {
-            "mean_pp": 0.05,
-            "median_pp": 0.05,
-            "q05_pp": -0.22,
-            "q95_pp": 0.33
-          }
-        }
-      },
-      {
-        "pollster": "Ipsos",
         "n_polls": 5,
-        "tau_mean_pp": 0.16,
+        "tau_mean_pp": 0.22,
         "effects": {
           "EXG": {
-            "mean_pp": -0.02,
-            "median_pp": -0.02,
-            "q05_pp": -0.22,
-            "q95_pp": 0.16
+            "mean_pp": 0.0,
+            "median_pp": 0.0,
+            "q05_pp": -0.1,
+            "q95_pp": 0.1
           },
           "LFI": {
-            "mean_pp": -0.35,
-            "median_pp": -0.34,
-            "q05_pp": -1.0,
-            "q95_pp": 0.36
+            "mean_pp": 0.35,
+            "median_pp": 0.36,
+            "q05_pp": -0.49,
+            "q95_pp": 1.15
           },
           "SOC_ECO": {
-            "mean_pp": 1.75,
-            "median_pp": 1.76,
-            "q05_pp": 0.81,
-            "q95_pp": 2.66
+            "mean_pp": -0.65,
+            "median_pp": -0.66,
+            "q05_pp": -1.91,
+            "q95_pp": 0.7
           },
           "CEN": {
-            "mean_pp": 1.04,
-            "median_pp": 1.04,
-            "q05_pp": 0.18,
-            "q95_pp": 1.94
+            "mean_pp": -0.09,
+            "median_pp": -0.1,
+            "q05_pp": -0.75,
+            "q95_pp": 0.58
           },
           "LR": {
-            "mean_pp": -0.37,
-            "median_pp": -0.37,
-            "q05_pp": -0.98,
-            "q95_pp": 0.24
+            "mean_pp": 0.67,
+            "median_pp": 0.69,
+            "q05_pp": -0.0,
+            "q95_pp": 1.33
           },
           "RN": {
-            "mean_pp": -1.99,
-            "median_pp": -1.97,
-            "q05_pp": -2.92,
-            "q95_pp": -1.09
-          },
-          "REC": {
-            "mean_pp": -0.02,
-            "median_pp": -0.02,
-            "q05_pp": -0.25,
-            "q95_pp": 0.2
-          },
-          "DIV": {
-            "mean_pp": -0.04,
-            "median_pp": -0.05,
-            "q05_pp": -0.28,
-            "q95_pp": 0.2
-          }
-        }
-      },
-      {
-        "pollster": "Odoxa",
-        "n_polls": 3,
-        "tau_mean_pp": 0.59,
-        "effects": {
-          "EXG": {
             "mean_pp": 0.06,
             "median_pp": 0.06,
-            "q05_pp": -0.17,
-            "q95_pp": 0.32
-          },
-          "LFI": {
-            "mean_pp": 0.09,
-            "median_pp": 0.08,
-            "q05_pp": -0.79,
-            "q95_pp": 0.93
-          },
-          "SOC_ECO": {
-            "mean_pp": -0.22,
-            "median_pp": -0.24,
-            "q05_pp": -1.32,
-            "q95_pp": 0.92
-          },
-          "CEN": {
-            "mean_pp": -0.92,
-            "median_pp": -0.94,
-            "q05_pp": -1.91,
-            "q95_pp": 0.15
-          },
-          "LR": {
-            "mean_pp": 0.03,
-            "median_pp": 0.02,
-            "q05_pp": -0.86,
-            "q95_pp": 0.98
-          },
-          "RN": {
-            "mean_pp": 1.1,
-            "median_pp": 1.1,
-            "q05_pp": -0.18,
-            "q95_pp": 2.41
+            "q05_pp": -1.31,
+            "q95_pp": 1.4
           },
           "REC": {
-            "mean_pp": -0.13,
-            "median_pp": -0.13,
-            "q05_pp": -0.38,
-            "q95_pp": 0.15
+            "mean_pp": -0.09,
+            "median_pp": -0.09,
+            "q05_pp": -0.39,
+            "q95_pp": 0.22
           },
           "DIV": {
-            "mean_pp": -0.0,
-            "median_pp": -0.0,
-            "q05_pp": -0.28,
-            "q95_pp": 0.27
+            "mean_pp": -0.26,
+            "median_pp": -0.25,
+            "q05_pp": -0.46,
+            "q95_pp": -0.08
           }
         }
       },
       {
         "pollster": "OpinionWay",
-        "n_polls": 4,
-        "tau_mean_pp": 0.39,
+        "n_polls": 1,
+        "tau_mean_pp": 0.51,
         "effects": {
           "EXG": {
-            "mean_pp": -0.06,
-            "median_pp": -0.06,
-            "q05_pp": -0.24,
-            "q95_pp": 0.14
+            "mean_pp": 0.08,
+            "median_pp": 0.07,
+            "q05_pp": -0.04,
+            "q95_pp": 0.21
           },
           "LFI": {
-            "mean_pp": -0.91,
-            "median_pp": -0.89,
-            "q05_pp": -1.72,
-            "q95_pp": -0.15
+            "mean_pp": -1.25,
+            "median_pp": -1.28,
+            "q05_pp": -2.49,
+            "q95_pp": 0.04
           },
           "SOC_ECO": {
-            "mean_pp": -0.55,
-            "median_pp": -0.56,
-            "q05_pp": -1.47,
-            "q95_pp": 0.38
+            "mean_pp": -0.81,
+            "median_pp": -0.84,
+            "q05_pp": -2.96,
+            "q95_pp": 1.5
           },
           "CEN": {
-            "mean_pp": 0.76,
-            "median_pp": 0.76,
-            "q05_pp": -0.19,
-            "q95_pp": 1.75
+            "mean_pp": -0.21,
+            "median_pp": -0.23,
+            "q05_pp": -1.16,
+            "q95_pp": 0.73
           },
           "LR": {
-            "mean_pp": 0.55,
-            "median_pp": 0.55,
-            "q05_pp": -0.16,
-            "q95_pp": 1.27
+            "mean_pp": -0.19,
+            "median_pp": -0.23,
+            "q05_pp": -1.02,
+            "q95_pp": 0.69
           },
           "RN": {
-            "mean_pp": 0.08,
-            "median_pp": 0.08,
-            "q05_pp": -0.96,
-            "q95_pp": 1.17
+            "mean_pp": 1.62,
+            "median_pp": 1.65,
+            "q05_pp": -0.51,
+            "q95_pp": 3.61
           },
           "REC": {
-            "mean_pp": 0.07,
-            "median_pp": 0.06,
-            "q05_pp": -0.2,
-            "q95_pp": 0.36
+            "mean_pp": 0.0,
+            "median_pp": -0.02,
+            "q05_pp": -0.33,
+            "q95_pp": 0.39
           },
           "DIV": {
-            "mean_pp": 0.05,
-            "median_pp": 0.05,
-            "q05_pp": -0.21,
-            "q95_pp": 0.29
+            "mean_pp": 0.76,
+            "median_pp": 0.76,
+            "q05_pp": 0.47,
+            "q95_pp": 1.1
           }
         }
       }
     ],
     "pollster_tau": [
       {
-        "pollster": "CSA",
-        "tau_mean_pp": 0.4,
-        "n_polls": 3
-      },
-      {
         "pollster": "Cluster17",
-        "tau_mean_pp": 0.27,
-        "n_polls": 3
+        "tau_mean_pp": 0.54,
+        "n_polls": 1
       },
       {
         "pollster": "Elabe",
-        "tau_mean_pp": 0.57,
-        "n_polls": 4
+        "tau_mean_pp": 0.45,
+        "n_polls": 2
       },
       {
         "pollster": "Harris Interactive",
-        "tau_mean_pp": 0.23,
-        "n_polls": 3
+        "tau_mean_pp": 0.72,
+        "n_polls": 1
       },
       {
         "pollster": "Ifop",
-        "tau_mean_pp": 0.52,
-        "n_polls": 4
-      },
-      {
-        "pollster": "Ipsos",
-        "tau_mean_pp": 0.16,
+        "tau_mean_pp": 0.22,
         "n_polls": 5
       },
       {
-        "pollster": "Odoxa",
-        "tau_mean_pp": 0.59,
-        "n_polls": 3
-      },
-      {
         "pollster": "OpinionWay",
-        "tau_mean_pp": 0.39,
-        "n_polls": 4
+        "tau_mean_pp": 0.51,
+        "n_polls": 1
       }
     ],
     "mode_effects": [
       {
         "mode": "online",
-        "n_polls": 19,
+        "n_polls": 10,
         "effects_pp": {
           "EXG": 0.0,
           "LFI": 0.0,
@@ -1100,34 +994,6 @@
           "RN": 0.0,
           "REC": 0.0,
           "DIV": 0.0
-        }
-      },
-      {
-        "mode": "cati",
-        "n_polls": 5,
-        "effects_pp": {
-          "EXG": 0.01,
-          "LFI": 0.03,
-          "SOC_ECO": -0.28,
-          "CEN": 0.63,
-          "LR": -0.01,
-          "RN": -0.35,
-          "REC": -0.01,
-          "DIV": -0.01
-        }
-      },
-      {
-        "mode": "likely_voter",
-        "n_polls": 5,
-        "effects_pp": {
-          "EXG": 0.0,
-          "LFI": -0.2,
-          "SOC_ECO": 0.19,
-          "CEN": -0.65,
-          "LR": 0.27,
-          "RN": 0.34,
-          "REC": 0.03,
-          "DIV": 0.02
         }
       }
     ]
@@ -1137,6 +1003,9 @@
     "r1_date": "2022-04-10",
     "rmse_pp": 2.16,
     "mae_pp": 1.64,
+    "brier_top2": 0.0006,
+    "log_loss_top2": 0.0124,
+    "coverage_90": 0.875,
     "mean_industry_bias_2022": {
       "EXG": 0.0017,
       "LFI": -0.0407,
@@ -1260,6 +1129,10 @@
           "DIV": -0.0071
         }
       }
+    ],
+    "consensus_top2": [
+      "CEN",
+      "RN"
     ]
   }
 }

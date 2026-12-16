@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Building2, Info, Landmark, Scale } from 'lucide-react';
+import { Building2, Info, Landmark, Scale, Users } from 'lucide-react';
 import {
+  CandidatesData,
   HouseEffectsData,
   LegislativeData,
   PollsData,
@@ -8,16 +9,18 @@ import {
   SummaryData,
 } from './types';
 import { PresidentialView } from './components/PresidentialView';
+import { CandidatesView } from './components/CandidatesView';
 import { LegislativeView } from './components/LegislativeView';
 import { HouseEffectsView } from './components/HouseEffectsView';
 import { MethodologyView } from './components/MethodologyView';
 
-type TabId = 'presidential' | 'legislative' | 'house_effects' | 'methodology';
+type TabId = 'presidential' | 'candidates' | 'legislative' | 'house_effects' | 'methodology';
 
 export const App: React.FC = () => {
   const [tab, setTab] = useState<TabId>('presidential');
   const [summary, setSummary] = useState<SummaryData | null>(null);
   const [presidential, setPresidential] = useState<PresidentialData | null>(null);
+  const [candidates, setCandidates] = useState<CandidatesData | null>(null);
   const [legislative, setLegislative] = useState<LegislativeData | null>(null);
   const [houseEffects, setHouseEffects] = useState<HouseEffectsData | null>(null);
   const [polls, setPolls] = useState<PollsData | null>(null);
@@ -27,19 +30,21 @@ export const App: React.FC = () => {
     let cancelled = false;
     async function loadAll() {
       try {
-        const [sRes, pRes, lRes, hRes, pollsRes] = await Promise.all([
+        const [sRes, pRes, cRes, lRes, hRes, pollsRes] = await Promise.all([
           fetch('./data/summary.json'),
           fetch('./data/presidential.json'),
+          fetch('./data/candidates.json'),
           fetch('./data/legislative.json'),
           fetch('./data/house_effects.json'),
           fetch('./data/polls.json'),
         ]);
-        if (!sRes.ok || !pRes.ok || !lRes.ok || !hRes.ok || !pollsRes.ok) {
+        if (!sRes.ok || !pRes.ok || !cRes.ok || !lRes.ok || !hRes.ok || !pollsRes.ok) {
           throw new Error('Forecast JSON artifacts not found. Run python -m model.pipeline first.');
         }
-        const [s, p, l, h, pl] = await Promise.all([
+        const [s, p, c, l, h, pl] = await Promise.all([
           sRes.json(),
           pRes.json(),
+          cRes.json(),
           lRes.json(),
           hRes.json(),
           pollsRes.json(),
@@ -47,6 +52,7 @@ export const App: React.FC = () => {
         if (!cancelled) {
           setSummary(s);
           setPresidential(p);
+          setCandidates(c);
           setLegislative(l);
           setHouseEffects(h);
           setPolls(pl);
@@ -77,7 +83,7 @@ export const App: React.FC = () => {
     );
   }
 
-  if (!summary || !presidential || !legislative || !houseEffects || !polls) {
+  if (!summary || !presidential || !candidates || !legislative || !houseEffects || !polls) {
     return (
       <div>
         <div className="tricolor-bar" />
@@ -125,9 +131,19 @@ export const App: React.FC = () => {
               </p>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}>
-              <span className="badge">
-                {summary.headline.total_polls_used} polls · {summary.mode} MCMC
-              </span>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                <span className={`badge ${summary.data_provenance?.polls_source === 'live_wikipedia' ? 'badge-pass' : ''}`}>
+                  {summary.data_provenance?.polls_source === 'live_wikipedia'
+                    ? `${summary.data_provenance.n_live_polls} Live Polls`
+                    : `${summary.headline.total_polls_used} Polls`}
+                </span>
+                <span className="badge">
+                  {summary.data_provenance?.constituencies_source === 'datagouv_official_2024'
+                    ? 'data.gouv.fr 577 Seats'
+                    : '577 Seats'}
+                </span>
+                <span className="badge">{summary.mode} MCMC</span>
+              </div>
               <span style={{ fontSize: 12, color: 'var(--text-subtle)' }}>
                 Updated {new Date(summary.generated_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
               </span>
@@ -201,6 +217,13 @@ export const App: React.FC = () => {
           </button>
           <button
             type="button"
+            className={`tab-btn ${tab === 'candidates' ? 'active' : ''}`}
+            onClick={() => setTab('candidates')}
+          >
+            <Users size={16} /> Candidates ({candidates.n_candidates})
+          </button>
+          <button
+            type="button"
             className={`tab-btn ${tab === 'legislative' ? 'active' : ''}`}
             onClick={() => setTab('legislative')}
           >
@@ -228,6 +251,9 @@ export const App: React.FC = () => {
             polls={polls.presidential_r1}
             blocs={summary.blocs}
           />
+        )}
+        {tab === 'candidates' && (
+          <CandidatesView data={candidates} blocs={summary.blocs} />
         )}
         {tab === 'legislative' && (
           <LegislativeView

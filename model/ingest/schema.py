@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import unicodedata
 from typing import Sequence
@@ -119,6 +120,7 @@ CANONICAL_CANDIDATES: tuple[tuple[str, str, str], ...] = (
     ("pecresse", "Pécresse", "LR"),
     ("barnier", "Barnier", "LR"),
     ("lisnard", "Lisnard", "LR"),
+    ("bellamy", "Bellamy", "LR"),
     ("fillon", "Fillon", "LR"),
     ("ciotti", "Ciotti", "RN"),
     ("zemmour", "Zemmour", "REC"),
@@ -323,6 +325,7 @@ def validate_and_normalize_polls(
         "mode",
         "scenario",
         "candidates",
+        "candidate_shares",
         "source",
         "candidate_a",
         "candidate_b",
@@ -386,6 +389,11 @@ def validate_and_normalize_polls(
     if "candidates" not in out.columns:
         out["candidates"] = ""
     out["candidates"] = out["candidates"].fillna("").astype(str).str.strip()
+
+    if "candidate_shares" not in out.columns:
+        out["candidate_shares"] = "{}"
+    out["candidate_shares"] = out["candidate_shares"].fillna("{}").astype(str).str.strip()
+    out.loc[out["candidate_shares"] == "", "candidate_shares"] = "{}"
 
     if "source" not in out.columns:
         out["source"] = "unknown"
@@ -467,10 +475,10 @@ def validate_and_normalize_polls(
     source_priority = {
         "manual": 0,
         "manual_example": 1,
-        "seed": 2,
-        "wikipedia_fr": 3,
-        "wikipedia_en": 4,
-        "wikipedia": 5,
+        "wikipedia_fr": 2,
+        "wikipedia_en": 3,
+        "wikipedia": 4,
+        "seed": 5,
     }
     out["_prio"] = out["source"].map(lambda s: source_priority.get(s, 6))
     out = out.sort_values(["_prio", "mid_date", "pollster"]).drop_duplicates(
@@ -511,6 +519,7 @@ def map_candidate_columns_to_blocs(
         "mode",
         "scenario",
         "candidates",
+        "candidate_shares",
         "source",
         "candidate_a",
         "candidate_b",
@@ -537,26 +546,35 @@ def map_candidate_columns_to_blocs(
             out[matched_bloc] = out[matched_bloc] + vals
             matched_cols.append((col_str, matched_bloc))
 
-    # Populate per-row active candidate list and infer scenario if not already specified
-    if matched_cols and ("candidates" not in out.columns or (out["candidates"].fillna("") == "").all()):
+    # Populate per-row active candidate list, normalized candidate_shares JSON, and infer scenario
+    if matched_cols:
         cand_lists: list[str] = []
+        cand_share_jsons: list[str] = []
         inferred_scenarios: list[str] = []
         existing_scen = out["scenario"].fillna("baseline").astype(str) if "scenario" in out.columns else pd.Series("baseline", index=out.index)
         for idx in out.index:
-            active = [
-                normalize_candidate_name(col_name)
-                for col_name, _ in matched_cols
-                if pd.to_numeric(raw_df.at[idx, col_name], errors="coerce") > 0
-            ]
-            # Deduplicate preserving order
-            seen: set[str] = set()
-            uniq = [c for c in active if c and not (c in seen or seen.add(c))]
-            cand_lists.append("|".join(uniq))
+            c_map: dict[str, float] = {}
+            active: list[str] = []
+            for col_name, _ in matched_cols:
+                v = pd.to_numeric(raw_df.at[idx, col_name], errors="coerce")
+                if pd.notna(v) and float(v) > 0:
+                    cname = normalize_candidate_name(col_name)
+                    if cname:
+                        c_map[cname] = c_map.get(cname, 0.0) + float(v)
+                        if cname not in active:
+                            active.append(cname)
+            tot_c = sum(c_map.values())
+            if tot_c > 0:
+                c_map = {k: round(val / tot_c, 5) for k, val in c_map.items()}
+            cand_share_jsons.append(json.dumps(c_map, ensure_ascii=False))
+            cand_lists.append("|".join(active))
             if existing_scen.at[idx] in ("", "baseline"):
-                inferred_scenarios.append(infer_scenario_id(uniq))
+                inferred_scenarios.append(infer_scenario_id(active))
             else:
                 inferred_scenarios.append(existing_scen.at[idx])
-        out["candidates"] = cand_lists
+        if "candidates" not in out.columns or (out["candidates"].fillna("") == "").all():
+            out["candidates"] = cand_lists
+        out["candidate_shares"] = cand_share_jsons
         if "election" in out.columns:
             is_pres_r1 = out["election"].astype(str) == "presidential_r1"
             if "scenario" not in out.columns:

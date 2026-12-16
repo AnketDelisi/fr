@@ -10,11 +10,13 @@ from pathlib import Path
 from typing import Any
 
 from model.backtest import compute_2022_backtest
+from model.bayesian.candidates import simulate_candidates
+from model.bayesian.ei_calibration import calibrate_ei_from_communes
 from model.bayesian.joint import simulate_joint_coattails
 from model.bayesian.mrp import compute_dynamic_mrp_offsets
 from model.bayesian.presidential import simulate_presidential
 from model.bayesian.state_space import fit_state_space_model
-from model.config import WEB_PUBLIC_DATA_DIR, ModelConfig, load_config
+from model.config import HISTORICAL_DIR, WEB_PUBLIC_DATA_DIR, ModelConfig, load_config
 from model.ingest.datagouv import load_577_constituencies
 from model.ingest.loader import load_all_polls
 
@@ -33,7 +35,7 @@ def run_pipeline(
     output_dir: Path | None = None,
     config: ModelConfig | None = None,
 ) -> dict[str, Any]:
-    """Run full ingestion -> Phase 2 PyMC (Reverse RW + LKJ + Joint R1/R2) -> Phase 3/4 Coupled 577-seat."""
+    """Run full ingestion -> PyMC (Reverse RW + LKJ + Joint R1/R2) -> Candidate & 577-seat Coupled Sim."""
     cfg = config or load_config()
     out_dir = output_dir or WEB_PUBLIC_DATA_DIR
 
@@ -48,6 +50,9 @@ def run_pipeline(
     pres_r1_polls = polls_df[polls_df["election"] == "presidential_r1"].copy()
     pres_r2_polls = polls_df[polls_df["election"] == "presidential_r2"].copy()
     leg_polls = polls_df[polls_df["election"] == "legislative_r1"].copy()
+
+    # Run commune-level EI calibration if historical commune tables are available
+    ei_cal = calibrate_ei_from_communes(config=cfg)
 
     logger.info(
         "Fitting Phase 2 PyMC model for Presidential R1 (%d polls) + R2 (%d polls)...",
@@ -79,9 +84,15 @@ def run_pipeline(
         random_seed=202706,
     )
 
-    logger.info("Simulating Presidential R1 & R2 with jointly estimated transfer posterior...")
+    logger.info("Simulating Presidential R1 & R2 (bloc + individual 2027 candidates)...")
     pres_sim = simulate_presidential(
         pres_fit["election_day_draws"],
+        r2_posterior_params=pres_fit["r2_posterior_params"],
+        config=cfg,
+    )
+    cand_sim = simulate_candidates(
+        r1_draws=pres_fit["election_day_draws"],
+        polls_df=pres_r1_polls,
         r2_posterior_params=pres_fit["r2_posterior_params"],
         config=cfg,
     )
@@ -108,6 +119,23 @@ def run_pipeline(
         "blend_weight": mrp_info["blend_weight"],
         "n_crosstab_rows": mrp_info["n_crosstab_rows"],
         "subgroups_used": mrp_info.get("subgroups_used", []),
+    }
+
+    n_live_polls = int(polls_df["source"].astype(str).str.startswith("wikipedia").sum())
+    n_seed_polls = int((polls_df["source"].astype(str) == "seed").sum())
+    data_provenance = {
+        "polls_source": "live_wikipedia" if n_live_polls > 0 and n_seed_polls == 0 else (
+            "mixed_live_and_seed" if n_live_polls > 0 else "seed_fallback"
+        ),
+        "n_live_polls": n_live_polls,
+        "n_seed_polls": n_seed_polls,
+        "constituencies_source": const_data.get("source", "archetype_reference"),
+        "house_priors_source": (
+            "empirical_2017_2022_2024"
+            if (HISTORICAL_DIR / "polls" / "empirical_house_priors.json").exists()
+            else "reference_priors"
+        ),
+        "ei_commune_calibrated": ei_cal["calibrated_from_communes"],
     }
 
     backtest = compute_2022_backtest(cfg)
@@ -143,7 +171,14 @@ def run_pipeline(
         "transfer_summary": pres_sim["transfer_summary"],
         "r1_summary": pres_sim["r1_summary"],
         "r2_matchups": pres_sim["r2_matchups"],
+        "candidates_top": cand_sim["candidates"][:10],
         "diagnostics": pres_fit["diagnostics"],
+    }
+
+    candidates_payload = {
+        "generated_at": generated_at,
+        "election_r1_date": cfg.presidential_r1_date,
+        **cand_sim,
     }
 
     legislative_payload = {
@@ -196,6 +231,8 @@ def run_pipeline(
             "fieldwork_end": row["fieldwork_end"],
             "mid_date": row["mid_date"],
             "sample_size": int(row["sample_size"]),
+            "candidate_a": str(row.get("candidate_a", "")),
+            "candidate_b": str(row.get("candidate_b", "")),
             "bloc_a": row["bloc_a"],
             "bloc_b": row["bloc_b"],
             "share_a": float(row["share_a"]),
@@ -212,17 +249,19 @@ def run_pipeline(
     }
 
     top_pres_winner = max(pres_sim["r1_summary"], key=lambda x: x["prob_win"])
+    top_cand = cand_sim["candidates"][0] if cand_sim["candidates"] else None
     top_leg_bloc = max(leg_sim["seat_summary"], key=lambda x: x["median"])
     hung_coalition = next(c for c in leg_sim["coalitions"] if c["id"] == "hung_parliament")
 
     summary_payload = {
         "generated_at": generated_at,
         "mode": mode,
-        "model_version": "v2",
+        "model_version": "v2.1-candidates",
         "cycle": cfg.cycle,
         "presidential_r1_date": cfg.presidential_r1_date,
         "legislative_r1_date": cfg.legislative_r1_date,
         "blocs": blocs_meta,
+        "data_provenance": data_provenance,
         "headline": {
             "presidential_favorite": {
                 "bloc": top_pres_winner["bloc"],
@@ -231,6 +270,7 @@ def run_pipeline(
                 "prob_win": top_pres_winner["prob_win"],
                 "r1_median": top_pres_winner["median"],
             },
+            "top_candidate": top_cand,
             "legislative_largest_bloc": {
                 "bloc": top_leg_bloc["bloc"],
                 "name": top_leg_bloc["name"],
@@ -253,12 +293,13 @@ def run_pipeline(
 
     _write_json(out_dir / "summary.json", summary_payload)
     _write_json(out_dir / "presidential.json", presidential_payload)
+    _write_json(out_dir / "candidates.json", candidates_payload)
     _write_json(out_dir / "legislative.json", legislative_payload)
     _write_json(out_dir / "joint.json", joint_payload)
     _write_json(out_dir / "house_effects.json", house_effects_payload)
     _write_json(out_dir / "polls.json", polls_payload)
 
-    logger.info("Exported all v2 forecast JSON artifacts to %s", out_dir)
+    logger.info("Exported all forecast JSON artifacts to %s", out_dir)
     return summary_payload
 
 

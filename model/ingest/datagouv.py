@@ -859,9 +859,32 @@ def constituency_reference_from_results_df(
     df: pd.DataFrame,
     config: ModelConfig | None = None,
 ) -> dict[str, Any]:
-    """Convert a parsed 2024 Legislative R1 circonscription DataFrame into the 577-seat JSON structure."""
+    """Convert a parsed 2024 Legislative R1 circonscription DataFrame into the 577-seat JSON structure.
+
+    Disaggregates 2024 united NFP (`UG`) votes into `LFI` vs `SOC_ECO` using each
+    constituency's official 2022 Presidential R1 `LFI / (LFI + SOC_ECO)` ratio when
+    `presidential_2022_r1_circonscription.parquet` is available.
+    """
     cfg = config or load_config()
     blocs = list(cfg.bloc_ids)
+
+    # Load 2022 R1 constituency ratio for LFI vs SOC_ECO disaggregation of 2024 NFP
+    lfi_ratio_by_circo: dict[str, float] = {}
+    p22_pq = HISTORICAL_DIR / "elections" / "presidential_2022_r1_circonscription.parquet"
+    if p22_pq.exists():
+        try:
+            df22 = pd.read_parquet(p22_pq)
+            for _, r22 in df22.iterrows():
+                cid = str(r22["circo_id"])
+                v_lfi = float(r22.get("votes_LFI", 0.0))
+                v_se = float(r22.get("votes_SOC_ECO", 0.0))
+                if v_lfi + v_se > 0:
+                    # Shrink slightly toward 0.36 (2024 national LFI share of NFP)
+                    raw_r = v_lfi / (v_lfi + v_se)
+                    lfi_ratio_by_circo[cid] = float(np.clip(0.55 * raw_r + 0.45 * 0.36, 0.15, 0.72))
+        except Exception:
+            pass
+
     constituencies: list[dict[str, Any]] = []
 
     for _, row in df.sort_values("circo_id").iterrows():
@@ -873,6 +896,13 @@ def constituency_reference_from_results_df(
         dept_name = meta.get("dept_name", dept_code)
         region = meta.get("region", "Autre")
         shares = {b: round(float(row[b]), 6) for b in blocs}
+        # Disaggregate united NFP if LFI is missing (< 0.01) while SOC_ECO carries the NFP total
+        if shares.get("LFI", 0.0) < 0.01 and shares.get("SOC_ECO", 0.0) > 0.05 and circo_id in lfi_ratio_by_circo:
+            nfp_tot = shares["LFI"] + shares["SOC_ECO"]
+            r_lfi = lfi_ratio_by_circo[circo_id]
+            shares["LFI"] = round(nfp_tot * r_lfi, 6)
+            shares["SOC_ECO"] = round(nfp_tot * (1.0 - r_lfi), 6)
+
         constituencies.append(
             {
                 "id": circo_id,
@@ -893,7 +923,7 @@ def constituency_reference_from_results_df(
 
     return {
         "election": "legislative_2024",
-        "source": "data.gouv.fr",
+        "source": "datagouv_official_2024",
         "total_constituencies": len(constituencies),
         "national_r1_shares": {b: round(float(nat_shares[i]), 5) for i, b in enumerate(blocs)},
         "constituencies": constituencies,
@@ -975,8 +1005,10 @@ def build_577_constituency_reference(
 
 
 def load_577_constituencies(fetch_online: bool = False) -> dict[str, Any]:
-    """Load the 577-constituency reference dataset, optionally refreshing from official data.gouv.fr."""
+    """Load the 577-constituency reference dataset, preferring official data.gouv.fr 2024 parquet."""
     ref_path = REFERENCE_DIR / "historical_2024_leg_577.json"
+    local_2024_pq = HISTORICAL_DIR / "elections" / "legislative_2024_r1_circonscription.parquet"
+
     if fetch_online:
         try:
             df_2024 = fetch_election_results(
@@ -990,15 +1022,20 @@ def load_577_constituencies(fetch_online: bool = False) -> dict[str, Any]:
                 payload = constituency_reference_from_results_df(df_2024)
                 logger.info("Loaded official 577-seat 2024 Legislative R1 dataset from data.gouv.fr")
                 return payload
-            if not df_2024.empty:
-                logger.warning(
-                    "Parsed %d constituencies (expected 577) from data.gouv.fr; using bundled reference.",
-                    len(df_2024),
-                )
         except Exception as exc:
-            logger.warning("data.gouv.fr unreachable (%s); using bundled 577-seat reference.", exc)
+            logger.warning("data.gouv.fr unreachable (%s); checking cached official parquet.", exc)
+
+    if local_2024_pq.exists():
+        try:
+            df_2024 = pd.read_parquet(local_2024_pq)
+            if len(df_2024) == 577:
+                return constituency_reference_from_results_df(df_2024)
+        except Exception as exc:
+            logger.warning("Failed reading local 2024 official parquet (%s).", exc)
 
     if ref_path.exists():
         with ref_path.open("r", encoding="utf-8") as f:
-            return json.load(f)
+            payload = json.load(f)
+            payload.setdefault("source", "archetype_reference")
+            return payload
     return build_577_constituency_reference(ref_path)

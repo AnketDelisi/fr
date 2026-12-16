@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-16T20:41:13Z",
+  "generated_at": "2026-12-16T21:07:40Z",
   "mode": "full",
-  "model_version": "v2",
+  "model_version": "v2.1-candidates",
   "cycle": 2027,
   "presidential_r1_date": "2027-04-11",
   "legislative_r1_date": "2027-06-13",
@@ -71,38 +71,64 @@
       "coalition": "other"
     }
   ],
+  "data_provenance": {
+    "polls_source": "live_wikipedia",
+    "n_live_polls": 289,
+    "n_seed_polls": 0,
+    "constituencies_source": "datagouv_official_2024",
+    "house_priors_source": "empirical_2017_2022_2024",
+    "ei_commune_calibrated": false
+  },
   "headline": {
     "presidential_favorite": {
-      "bloc": "CEN",
-      "name": "Bloc central",
-      "color": "#f59e0b",
-      "prob_win": 0.69,
-      "r1_median": 0.1998
+      "bloc": "RN",
+      "name": "Rassemblement National",
+      "color": "#0d378a",
+      "prob_win": 0.974,
+      "r1_median": 0.3651
+    },
+    "top_candidate": {
+      "id": "le_pen",
+      "name": "Marine Le Pen",
+      "party": "Rassemblement National",
+      "bloc": "RN",
+      "color": "#0d378a",
+      "ideology": 0.89,
+      "entry_prob": 0.546,
+      "n_polls_observed": 142,
+      "polled_mean": 0.3343,
+      "cond_r1_median": 0.3653,
+      "cond_r1_q05": 0.3098,
+      "cond_r1_q95": 0.4307,
+      "uncond_r1_median": 0.3171,
+      "prob_first": 0.546,
+      "prob_r2": 0.546,
+      "prob_win": 0.543
     },
     "legislative_largest_bloc": {
       "bloc": "RN",
       "name": "Rassemblement National",
       "color": "#0d378a",
-      "median_seats": 204,
-      "q05": 149,
-      "q95": 285,
-      "prob_289": 0.044
+      "median_seats": 280,
+      "q05": 118,
+      "q95": 404,
+      "prob_289": 0.457
     },
-    "prob_hung_parliament": 0.878,
+    "prob_hung_parliament": 0.263,
     "cohabitation_probabilities": {
-      "aligned_majority": 0.145,
-      "minority_government": 0.498,
-      "cohabitation": 0.357
+      "aligned_majority": 0.48,
+      "minority_government": 0.173,
+      "cohabitation": 0.347
     },
     "mrp_active": true,
-    "total_polls_used": 86
+    "total_polls_used": 289
   },
   "diagnostics": {
     "presidential": {
       "status": "pass",
-      "max_rhat": 1.015,
-      "min_ess_bulk": 146.9,
-      "min_ess_tail": 321.1,
+      "max_rhat": 1.0245,
+      "min_ess_bulk": 220.1,
+      "min_ess_tail": 328.1,
       "divergences": 0,
       "chains": 2,
       "draws_per_chain": 500,
@@ -110,9 +136,9 @@
     },
     "legislative": {
       "status": "pass",
-      "max_rhat": 1.01,
-      "min_ess_bulk": 169.5,
-      "min_ess_tail": 243.1,
+      "max_rhat": 1.0196,
+      "min_ess_bulk": 143.4,
+      "min_ess_tail": 195.9,
       "divergences": 0,
       "chains": 2,
       "draws_per_chain": 500,

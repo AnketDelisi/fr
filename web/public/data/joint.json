@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-16T20:41:13Z",
+  "generated_at": "2026-12-16T21:07:40Z",
   "cohabitation_probabilities": {
-    "aligned_majority": 0.145,
-    "minority_government": 0.498,
-    "cohabitation": 0.357
+    "aligned_majority": 0.48,
+    "minority_government": 0.173,
+    "cohabitation": 0.347
   },
   "conditional_by_president": [
     {
-      "president_bloc": "CEN",
-      "president_name": "Bloc central",
-      "color": "#f59e0b",
-      "win_prob": 0.69,
-      "prob_aligned_majority": 0.1348,
-      "prob_cohabitation": 0.8652,
+      "president_bloc": "RN",
+      "president_name": "Rassemblement National",
+      "color": "#0d378a",
+      "win_prob": 0.974,
+      "prob_aligned_majority": 0.4815,
+      "prob_cohabitation": 0.5185,
       "seats": [
         {
           "bloc": "EXG",
@@ -26,57 +26,57 @@
           "bloc": "LFI",
           "short_name": "LFI",
           "color": "#cc2443",
-          "median": 30,
-          "q05": 15,
-          "q95": 60
+          "median": 0,
+          "q05": 0,
+          "q95": 35
         },
         {
           "bloc": "SOC_ECO",
           "short_name": "PS-Écolos",
           "color": "#e84c8a",
-          "median": 92,
-          "q05": 33,
-          "q95": 180
+          "median": 233,
+          "q05": 76,
+          "q95": 390
         },
         {
           "bloc": "CEN",
           "short_name": "Centre",
           "color": "#f59e0b",
-          "median": 220,
-          "q05": 126,
-          "q95": 305
+          "median": 4,
+          "q05": 1,
+          "q95": 48
         },
         {
           "bloc": "LR",
           "short_name": "LR",
           "color": "#0066cc",
-          "median": 9,
-          "q05": 1,
-          "q95": 28
+          "median": 22,
+          "q05": 4,
+          "q95": 66
         },
         {
           "bloc": "RN",
           "short_name": "RN",
           "color": "#0d378a",
-          "median": 200,
-          "q05": 145,
-          "q95": 269
+          "median": 283,
+          "q05": 127,
+          "q95": 404
         },
         {
           "bloc": "REC",
           "short_name": "REC",
           "color": "#1e1b4b",
-          "median": 0,
-          "q05": 0,
-          "q95": 0
+          "median": 3,
+          "q05": 1,
+          "q95": 3
         },
         {
           "bloc": "DIV",
           "short_name": "Divers",
           "color": "#64748b",
-          "median": 11,
-          "q05": 8,
-          "q95": 16
+          "median": 20,
+          "q05": 18,
+          "q95": 23
         }
       ]
     },
@@ -84,9 +84,9 @@
       "president_bloc": "SOC_ECO",
       "president_name": "Socialistes & Écologistes",
       "color": "#e84c8a",
-      "win_prob": 0.229,
-      "prob_aligned_majority": 0.1004,
-      "prob_cohabitation": 0.8996,
+      "win_prob": 0.013,
+      "prob_aligned_majority": 0.8462,
+      "prob_cohabitation": 0.1538,
       "seats": [
         {
           "bloc": "EXG",
@@ -100,67 +100,67 @@
           "bloc": "LFI",
           "short_name": "LFI",
           "color": "#cc2443",
-          "median": 25,
-          "q05": 11,
-          "q95": 51
-        },
-        {
-          "bloc": "SOC_ECO",
-          "short_name": "PS-Écolos",
-          "color": "#e84c8a",
-          "median": 183,
-          "q05": 86,
-          "q95": 283
-        },
-        {
-          "bloc": "CEN",
-          "short_name": "Centre",
-          "color": "#f59e0b",
-          "median": 127,
-          "q05": 57,
-          "q95": 226
-        },
-        {
-          "bloc": "LR",
-          "short_name": "LR",
-          "color": "#0066cc",
-          "median": 16,
-          "q05": 5,
-          "q95": 36
-        },
-        {
-          "bloc": "RN",
-          "short_name": "RN",
-          "color": "#0d378a",
-          "median": 204,
-          "q05": 150,
-          "q95": 272
-        },
-        {
-          "bloc": "REC",
-          "short_name": "REC",
-          "color": "#1e1b4b",
           "median": 0,
           "q05": 0,
           "q95": 0
         },
         {
+          "bloc": "SOC_ECO",
+          "short_name": "PS-Écolos",
+          "color": "#e84c8a",
+          "median": 383,
+          "q05": 265,
+          "q95": 456
+        },
+        {
+          "bloc": "CEN",
+          "short_name": "Centre",
+          "color": "#f59e0b",
+          "median": 4,
+          "q05": 1,
+          "q95": 26
+        },
+        {
+          "bloc": "LR",
+          "short_name": "LR",
+          "color": "#0066cc",
+          "median": 31,
+          "q05": 7,
+          "q95": 50
+        },
+        {
+          "bloc": "RN",
+          "short_name": "RN",
+          "color": "#0d378a",
+          "median": 140,
+          "q05": 52,
+          "q95": 252
+        },
+        {
+          "bloc": "REC",
+          "short_name": "REC",
+          "color": "#1e1b4b",
+          "median": 2,
+          "q05": 1,
+          "q95": 3
+        },
+        {
           "bloc": "DIV",
           "short_name": "Divers",
           "color": "#64748b",
-          "median": 10,
-          "q05": 8,
-          "q95": 13
+          "median": 20,
+          "q05": 18,
+          "q95": 21
         }
       ]
     },
     {
-      "president_bloc": "RN",
-      "president_name": "Rassemblement National",
-      "color": "#0d378a",
-      "win_prob": 0.076,
-      "prob_aligned_majority": 0.3816,
-      "prob_cohabitation": 0.6184,
+      "president_bloc": "LR",
+      "president_name": "Les Républicains",
+      "color": "#0066cc",
+      "win_prob": 0.013,
+      "prob_aligned_majority": 0.0,
+      "prob_cohabitation": 1.0,
       "seats": [
         {
           "bloc": "EXG",
@@ -174,57 +174,57 @@
           "bloc": "LFI",
           "short_name": "LFI",
           "color": "#cc2443",
-          "median": 35,
-          "q05": 19,
-          "q95": 71
+          "median": 0,
+          "q05": 0,
+          "q95": 4
         },
         {
           "bloc": "SOC_ECO",
           "short_name": "PS-Écolos",
           "color": "#e84c8a",
-          "median": 96,
-          "q05": 37,
-          "q95": 155
+          "median": 310,
+          "q05": 227,
+          "q95": 397
         },
         {
           "bloc": "CEN",
           "short_name": "Centre",
           "color": "#f59e0b",
-          "median": 129,
-          "q05": 82,
-          "q95": 230
+          "median": 9,
+          "q05": 1,
+          "q95": 63
         },
         {
           "bloc": "LR",
           "short_name": "LR",
           "color": "#0066cc",
-          "median": 11,
-          "q05": 1,
-          "q95": 24
+          "median": 44,
+          "q05": 10,
+          "q95": 70
         },
         {
           "bloc": "RN",
           "short_name": "RN",
           "color": "#0d378a",
-          "median": 276,
-          "q05": 204,
-          "q95": 359
+          "median": 210,
+          "q05": 49,
+          "q95": 265
         },
         {
           "bloc": "REC",
           "short_name": "REC",
           "color": "#1e1b4b",
-          "median": 0,
-          "q05": 0,
-          "q95": 0
+          "median": 3,
+          "q05": 1,
+          "q95": 3
         },
         {
           "bloc": "DIV",
           "short_name": "Divers",
           "color": "#64748b",
-          "median": 10,
-          "q05": 6,
-          "q95": 14
+          "median": 20,
+          "q05": 18,
+          "q95": 22
         }
       ]
     }

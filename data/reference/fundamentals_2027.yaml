@@ -1,52 +1,43 @@
-# Structural Fundamentals Model for France 2027
-# Anchors the reverse random walk at Election Day (mu_elec)
-
 macro_indicators:
-  inflation_yoy_pct: 1.9         # INSEE CPI YoY (%)
+  inflation_yoy_pct: 0.8
   inflation_target_pct: 2.0
-  unemployment_rate_pct: 7.4     # INSEE ILO unemployment rate (%)
+  unemployment_rate_pct: 8.2
   unemployment_neutral_pct: 7.5
-  gdp_growth_yoy_pct: 0.9        # Annualized real GDP growth (%)
+  gdp_growth_yoy_pct: 1.0
   gdp_trend_pct: 1.2
-  incumbent_approval_pct: 24.0   # Executive approval rating (%)
+  incumbent_approval_pct: 18.66
   incumbent_approval_neutral: 35.0
-  incumbent_years_in_office: 10  # Two-term outgoing presidency (2017-2027)
-
-# Structural elasticities on log-odds (ALR relative to DIV)
-# Positive macro surprise helps incumbent bloc (CEN) and hurts anti-system opposition (RN, LFI)
+  incumbent_years_in_office: 10
+  updated_at: '2026-12-16T20:50:31Z'
 sensitivities:
-  incumbent_bloc: "CEN"
-  approval_slope: 0.018          # per pp above/below neutral approval
-  gdp_slope: 0.10                # per pp GDP above/below trend
-  inflation_slope: -0.06         # per pp inflation above target
-  unemployment_slope: -0.05      # per pp unemployment above neutral
-  two_term_fatigue_alr: -0.18    # outgoing 10-year administration penalty
-  rn_protest_capture: 0.55       # fraction of anti-incumbent swing captured by RN
-  lfi_protest_capture: 0.30      # fraction captured by LFI
-  soc_eco_capture: 0.15          # fraction captured by PS/Écolos
-
-# Historical baseline prior shares (2022/2024 weighted anchor)
+  incumbent_bloc: CEN
+  approval_slope: 0.018
+  gdp_slope: 0.1
+  inflation_slope: -0.06
+  unemployment_slope: -0.05
+  two_term_fatigue_alr: -0.18
+  rn_protest_capture: 0.55
+  lfi_protest_capture: 0.3
+  soc_eco_capture: 0.15
 baseline_shares:
   presidential_r1:
     EXG: 0.014
     LFI: 0.145
     SOC_ECO: 0.165
-    CEN: 0.220
+    CEN: 0.22
     LR: 0.095
-    RN: 0.300
+    RN: 0.3
     REC: 0.036
     DIV: 0.025
   legislative_r1:
     EXG: 0.013
-    LFI: 0.120
+    LFI: 0.12
     SOC_ECO: 0.185
     CEN: 0.205
     LR: 0.105
     RN: 0.315
     REC: 0.017
-    DIV: 0.040
-
-# Prior uncertainty (SD in ALR space at Election Day before polling updates)
+    DIV: 0.04
 prior_alr_sd:
   presidential_r1: 0.34
   legislative_r1: 0.32

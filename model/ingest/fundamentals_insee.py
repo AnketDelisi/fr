@@ -115,8 +115,11 @@ def _compute_latest_metric(df: pd.DataFrame, transform: str) -> float | None:
             return round(float((vals[-1] / vals[-13] - 1.0) * 100.0), 2)
         return None
     if transform == "yoy_quarterly":
+        if len(vals) >= 4 and np.median(np.abs(vals[-min(8, len(vals)):])) < 15.0:
+            # Series is already quarterly % change (QoQ); sum last 4 quarters for YoY
+            return round(float(np.clip(np.sum(vals[-4:]), -10.0, 10.0)), 2)
         if len(vals) >= 5 and vals[-5] > 0:
-            return round(float((vals[-1] / vals[-5] - 1.0) * 100.0), 2)
+            return round(float(np.clip((vals[-1] / vals[-5] - 1.0) * 100.0, -10.0, 10.0)), 2)
         return None
     return round(float(vals[-1]), 2)
 

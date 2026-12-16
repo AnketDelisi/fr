@@ -14,6 +14,9 @@ build/
 # Processed / temporary data
 data/processed/*.csv
 data/processed/*.json
+data/raw/
+data/historical/elections/
+data/historical/fundamentals/
 
 # Node / Vite
 web/node_modules/

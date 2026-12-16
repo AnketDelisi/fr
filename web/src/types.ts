@@ -38,6 +38,42 @@ export interface CohabitationProbs {
   cohabitation: number;
 }
 
+export interface DataProvenance {
+  polls_source: string;
+  n_live_polls: number;
+  n_seed_polls: number;
+  constituencies_source: string;
+  house_priors_source: string;
+  ei_commune_calibrated: boolean;
+}
+
+export interface CandidateForecast {
+  id: string;
+  name: string;
+  party: string;
+  bloc: string;
+  color: string;
+  ideology: number;
+  entry_prob: number;
+  n_polls_observed: number;
+  polled_mean: number | null;
+  cond_r1_median: number;
+  cond_r1_q05: number;
+  cond_r1_q95: number;
+  uncond_r1_median: number;
+  prob_first: number;
+  prob_r2: number;
+  prob_win: number;
+}
+
+export interface CandidatesData {
+  generated_at: string;
+  election_r1_date: string;
+  n_candidates: number;
+  n_draws: number;
+  candidates: CandidateForecast[];
+}
+
 export interface SummaryData {
   generated_at: string;
   mode: string;
@@ -46,6 +82,7 @@ export interface SummaryData {
   presidential_r1_date: string;
   legislative_r1_date: string;
   blocs: BlocMeta[];
+  data_provenance?: DataProvenance;
   headline: {
     presidential_favorite: {
       bloc: string;
@@ -54,6 +91,7 @@ export interface SummaryData {
       prob_win: number;
       r1_median: number;
     };
+    top_candidate?: CandidateForecast | null;
     legislative_largest_bloc: {
       bloc: string;
       name: string;

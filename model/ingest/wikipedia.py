@@ -406,6 +406,7 @@ def _parse_html_tables(
             elec_name = "presidential_r1" if election_family == "presidential" else "legislative_r1"
             bloc_totals: dict[str, float] = {b: 0.0 for b in config.bloc_ids}
             active_candidates: list[str] = []
+            cand_share_raw: dict[str, float] = {}
             for c_col in candidate_cols:
                 raw_val = row_series[c_col]
                 val = _clean_pct(raw_val.iloc[0] if isinstance(raw_val, pd.Series) else raw_val)
@@ -416,12 +417,21 @@ def _parse_html_tables(
                     continue
                 bloc_totals[bloc] += val
                 cname = normalize_candidate_name(c_col)
-                if cname and cname not in active_candidates:
-                    active_candidates.append(cname)
+                if cname:
+                    cand_share_raw[cname] = cand_share_raw.get(cname, 0.0) + val
+                    if cname not in active_candidates:
+                        active_candidates.append(cname)
 
-            if sum(bloc_totals.values()) < 40.0:
+            tot_b = sum(bloc_totals.values())
+            if tot_b < 40.0:
                 continue
 
+            tot_c = sum(cand_share_raw.values())
+            norm_cand_shares = (
+                {k: round(v / tot_c, 5) for k, v in cand_share_raw.items()}
+                if tot_c > 0
+                else {}
+            )
             scenario = infer_scenario_id(active_candidates, context=ctx) if elec_name == "presidential_r1" else "baseline"
             rec: dict[str, Any] = {
                 "cycle": target_cycle,
@@ -434,6 +444,7 @@ def _parse_html_tables(
                 "mode": mode_val,
                 "scenario": scenario,
                 "candidates": "|".join(active_candidates),
+                "candidate_shares": json.dumps(norm_cand_shares, ensure_ascii=False),
                 "source": source_tag,
                 **bloc_totals,
             }

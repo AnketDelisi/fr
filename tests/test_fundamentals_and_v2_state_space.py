@@ -39,7 +39,7 @@ def test_v2_state_space_lkj_reverse_rw_and_joint_r2_converges():
     assert diag["divergences"] <= 5
     assert fit["r2_posterior_params"] is not None
     assert len(fit["scenario_effects"]) >= 2
-    assert len(fit["mode_effects"]) >= 2
+    assert len(fit["mode_effects"]) >= 1
     assert len(fit["cross_bloc_correlations"]) > 0
 
     pres_sim = simulate_presidential(

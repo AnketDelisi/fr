@@ -1,4 +1,4 @@
-"""Unified polling data loader combining seed history, live/historical Wikipedia fetches, and manual CSVs."""
+"""Unified polling data loader combining live Wikipedia fetches, manual CSVs, and offline seed fallback."""
 
 from __future__ import annotations
 
@@ -42,34 +42,78 @@ def load_all_polls(
     fetch_online: bool = False,
     save_processed: bool = True,
     config: ModelConfig | None = None,
+    min_date: str = "2024-07-01",
+    min_real_polls_to_drop_seed: int = 8,
 ) -> pd.DataFrame:
-    """Load, merge, validate, and deduplicate all 2027-cycle polling sources."""
-    cfg = config or load_config()
-    frames: list[pd.DataFrame] = []
+    """Load, merge, validate, and deduplicate all 2027-cycle polling sources.
 
-    seed_path = REFERENCE_DIR / "seed_polls_2027.csv"
-    if seed_path.exists():
-        seed_df = pd.read_csv(seed_path)
-        if "source" not in seed_df.columns:
-            seed_df["source"] = "seed"
-        frames.append(seed_df)
+    Uses live Wikipedia + manual CSV polls exclusively for any election that has
+    >= `min_real_polls_to_drop_seed` real polls, keeping `seed_polls_2027.csv`
+    strictly as an offline fallback when live polls are unavailable.
+    """
+    cfg = config or load_config()
+    real_frames: list[pd.DataFrame] = []
 
     manual_df = load_manual_polls(MANUAL_DIR, cfg)
     if not manual_df.empty:
-        frames.append(manual_df)
+        real_frames.append(manual_df)
 
+    live_cache_path = PROCESSED_DIR / "live_wikipedia_polls.csv"
+    wiki_df = pd.DataFrame()
     if fetch_online:
         wiki_df = fetch_wikipedia_polls(cfg)
-        if not wiki_df.empty:
-            frames.append(wiki_df)
+        if not wiki_df.empty and save_processed:
+            PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+            wiki_df.to_csv(live_cache_path, index=False)
+    elif live_cache_path.exists():
+        try:
+            wiki_df = validate_and_normalize_polls(pd.read_csv(live_cache_path), cfg)
+        except Exception as exc:
+            logger.warning("Could not read cached live Wikipedia polls (%s).", exc)
 
-    if not frames:
-        combined = validate_and_normalize_polls(pd.DataFrame(), cfg)
-    else:
-        combined = validate_and_normalize_polls(pd.concat(frames, ignore_index=True), cfg)
+    if not wiki_df.empty:
+        real_frames.append(wiki_df)
 
-    if not combined.empty and "cycle" in combined.columns:
-        combined = combined[combined["cycle"] == cfg.cycle].reset_index(drop=True)
+    real_combined = (
+        validate_and_normalize_polls(pd.concat(real_frames, ignore_index=True), cfg)
+        if real_frames
+        else validate_and_normalize_polls(pd.DataFrame(), cfg)
+    )
+    if not real_combined.empty:
+        if "cycle" in real_combined.columns:
+            real_combined = real_combined[real_combined["cycle"] == cfg.cycle].copy()
+        if min_date:
+            real_combined = real_combined[real_combined["mid_date"] >= min_date].copy()
+
+    # Check election-by-election whether seed fallback is needed
+    seed_path = REFERENCE_DIR / "seed_polls_2027.csv"
+    seed_df = pd.DataFrame()
+    if seed_path.exists():
+        raw_seed = pd.read_csv(seed_path)
+        if "source" not in raw_seed.columns:
+            raw_seed["source"] = "seed"
+        seed_df = validate_and_normalize_polls(raw_seed, cfg)
+
+    final_frames: list[pd.DataFrame] = []
+    for election in ("presidential_r1", "presidential_r2", "legislative_r1"):
+        real_sub = real_combined[real_combined["election"] == election] if not real_combined.empty else pd.DataFrame()
+        # Drop synthetic manual_example template rows when genuine live/manual polls >= threshold
+        genuine_sub = real_sub[real_sub["source"] != "manual_example"] if not real_sub.empty else pd.DataFrame()
+        if len(genuine_sub) >= min_real_polls_to_drop_seed:
+            final_frames.append(genuine_sub)
+        else:
+            if not real_sub.empty:
+                final_frames.append(real_sub)
+            if not seed_df.empty:
+                seed_sub = seed_df[seed_df["election"] == election]
+                if not seed_sub.empty:
+                    final_frames.append(seed_sub)
+
+    combined = (
+        validate_and_normalize_polls(pd.concat(final_frames, ignore_index=True), cfg)
+        if final_frames
+        else validate_and_normalize_polls(pd.DataFrame(), cfg)
+    )
 
     if save_processed:
         PROCESSED_DIR.mkdir(parents=True, exist_ok=True)

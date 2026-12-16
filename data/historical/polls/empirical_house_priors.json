@@ -1,0 +1,118 @@
+{
+  "description": "Empirical pollster bias priors (ALR-scale offset relative to industry consensus, averaged from 2017/2022/2024 final-poll errors)",
+  "prior_sd_alr": 0.1,
+  "cycles_calibrated": [
+    2022,
+    2024
+  ],
+  "pollsters": {
+    "AtlasIntel": {
+      "EXG": -0.6671,
+      "LFI": -2.855,
+      "SOC_ECO": -0.7,
+      "CEN": -0.439,
+      "LR": -0.9775,
+      "RN": -0.3627,
+      "REC": -0.0692
+    },
+    "BVA Xsight": {
+      "EXG": -0.7717,
+      "LFI": -3.6306,
+      "SOC_ECO": -1.3039,
+      "CEN": -1.141,
+      "LR": -1.1034,
+      "RN": -0.9853,
+      "REC": -0.9608
+    },
+    "Cluster17": {
+      "EXG": 0.8401,
+      "LFI": 1.0246,
+      "SOC_ECO": 0.7477,
+      "CEN": 0.5101,
+      "LR": 0.6177,
+      "RN": 0.6022,
+      "REC": 0.8765
+    },
+    "Elabe": {
+      "EXG": 0.587,
+      "LFI": 0.8447,
+      "SOC_ECO": 0.7244,
+      "CEN": 1.1669,
+      "LR": 1.312,
+      "RN": 0.1118,
+      "REC": 0.462
+    },
+    "Harris Interactive": {
+      "EXG": 0.5629,
+      "LFI": 2.6708,
+      "SOC_ECO": 0.5944,
+      "CEN": 2.2654,
+      "LR": 1.9111,
+      "RN": 0.5206,
+      "REC": 1.2667
+    },
+    "Ifop": {
+      "EXG": 1.0771,
+      "LFI": 2.135,
+      "SOC_ECO": 0.4659,
+      "CEN": 1.0127,
+      "LR": 1.4221,
+      "RN": 1.1145,
+      "REC": 0.5819
+    },
+    "Ipsos": {
+      "EXG": 0.0777,
+      "LFI": -0.5256,
+      "SOC_ECO": 0.181,
+      "CEN": 0.08,
+      "LR": 0.1328,
+      "RN": -0.2439,
+      "REC": 0.0397
+    },
+    "Kantar Archived 2022-04-05 at the Wayback Machine": {
+      "EXG": -1.0979,
+      "LFI": -3.8419,
+      "SOC_ECO": -1.4361,
+      "CEN": -1.3814,
+      "LR": -1.402,
+      "RN": -1.1222,
+      "REC": -1.0418
+    },
+    "Ministry of the Interior": {
+      "EXG": -0.8396,
+      "LFI": 3.4653,
+      "SOC_ECO": -0.1887,
+      "CEN": -0.889,
+      "LR": -1.2095,
+      "RN": -0.8562,
+      "REC": -1.173
+    },
+    "Odoxa": {
+      "EXG": 1.1397,
+      "LFI": 4.5518,
+      "SOC_ECO": 2.4307,
+      "CEN": 0.0753,
+      "LR": 0.4941,
+      "RN": 2.1799,
+      "REC": 1.0834
+    },
+    "OpinionWay": {
+      "EXG": 0.2483,
+      "LFI": 0.0351,
+      "SOC_ECO": 0.1338,
+      "CEN": 0.0631,
+      "LR": 0.3485,
+      "RN": 0.1219,
+      "REC": -0.0116
+    },
+    "YouGov": {
+      "EXG": -1.1568,
+      "LFI": -3.8741,
+      "SOC_ECO": -1.6492,
+      "CEN": -1.3233,
+      "LR": -1.5458,
+      "RN": -1.0805,
+      "REC": -1.0538
+    }
+  }
+}
