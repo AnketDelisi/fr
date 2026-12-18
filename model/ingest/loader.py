@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import logging
+from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import pandas as pd
 
@@ -12,6 +14,72 @@ from model.ingest.schema import validate_and_normalize_polls
 from model.ingest.wikipedia import fetch_historical_final_polls, fetch_wikipedia_polls
 
 logger = logging.getLogger(__name__)
+
+
+def _paris_tz() -> ZoneInfo | timezone:
+    try:
+        return ZoneInfo("Europe/Paris")
+    except ZoneInfoNotFoundError:
+        # Fallback CEST (+02:00) for spring/summer French elections when tzdata isn't installed
+        return timezone(timedelta(hours=2))
+
+
+def apply_legal_blackout_cutoff(
+    df: pd.DataFrame,
+    election_dates: dict[str, str] | None = None,
+    config: ModelConfig | None = None,
+) -> tuple[pd.DataFrame, int]:
+    """Enforce French 1977 Polling Act blackout: Friday 23:59 Europe/Paris before each election Sunday.
+
+    Drops any poll whose fieldwork_end falls after the legal cutoff on the Friday immediately
+    preceding its corresponding election Sunday (and on/before election day + 1).
+    Returns (filtered_df, n_blackout_filtered).
+    """
+    if df.empty or "fieldwork_end" not in df.columns or "election" not in df.columns:
+        out = df.copy()
+        out.attrs["n_blackout_filtered"] = 0
+        return out, 0
+
+    cfg = config or load_config()
+    dates_map = election_dates or {
+        "presidential_r1": cfg.presidential_r1_date,
+        "presidential_r2": cfg.presidential_r2_date,
+        "legislative_r1": cfg.legislative_r1_date,
+        "legislative_r2": cfg.legislative_r2_date,
+    }
+    paris = _paris_tz()
+    keep = pd.Series(True, index=df.index)
+
+    for elec, date_str in dates_map.items():
+        if not date_str:
+            continue
+        elec_date = datetime.strptime(date_str[:10], "%Y-%m-%d").date()
+        # Most recent Friday strictly before election Sunday (Sunday->Friday is -2 days)
+        days_back = (elec_date.weekday() - 4) % 7
+        if days_back == 0:
+            days_back = 7
+        friday_date = elec_date - timedelta(days=days_back)
+        cutoff_dt = datetime.combine(friday_date, time(23, 59, 59), tzinfo=paris)
+
+        sub_mask = df["election"] == elec
+        if not sub_mask.any():
+            continue
+
+        fw_end = pd.to_datetime(df.loc[sub_mask, "fieldwork_end"], errors="coerce")
+        for idx, dt_val in fw_end.items():
+            if pd.isna(dt_val):
+                continue
+            poll_end = datetime.combine(dt_val.date(), time(12, 0, 0), tzinfo=paris)
+            # Only enforce blackout on polls within the active election cycle (ignore unrelated future polls)
+            if poll_end.date() > cutoff_dt.date() and poll_end.date() <= elec_date + timedelta(days=2):
+                keep.loc[idx] = False
+
+    n_filtered = int((~keep).sum())
+    filtered = df[keep].reset_index(drop=True)
+    filtered.attrs["n_blackout_filtered"] = n_filtered
+    if n_filtered > 0:
+        logger.info("Legal blackout guard (Fri 23:59 Europe/Paris) filtered %d poll(s).", n_filtered)
+    return filtered, n_filtered
 
 
 def load_manual_polls(manual_dir: Path | None = None, config: ModelConfig | None = None) -> pd.DataFrame:
@@ -114,6 +182,7 @@ def load_all_polls(
         if final_frames
         else validate_and_normalize_polls(pd.DataFrame(), cfg)
     )
+    combined, n_blackout_filtered = apply_legal_blackout_cutoff(combined, config=cfg)
 
     if save_processed:
         PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
@@ -122,6 +191,7 @@ def load_all_polls(
             sub.to_csv(PROCESSED_DIR / f"{election}_polls.csv", index=False)
         combined.to_csv(PROCESSED_DIR / "all_polls.csv", index=False)
 
+    combined.attrs["n_blackout_filtered"] = n_blackout_filtered
     return combined
 
 

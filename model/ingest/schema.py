@@ -17,6 +17,25 @@ from model.config import ModelConfig, load_config
 VALID_ELECTIONS = ("presidential_r1", "presidential_r2", "legislative_r1", "legislative_r2")
 VALID_MODES = ("online", "cati", "likely_voter")
 
+# Empirical French pollster ratios (effectif utile / headline sample size) per Commission des sondages notices
+EFFECTIF_UTILE_RATIOS: dict[str, float] = {
+    "Ifop": 0.68,
+    "Ipsos": 0.70,
+    "Elabe": 0.67,
+    "OpinionWay": 0.66,
+    "Cluster17": 0.72,
+    "Harris Interactive": 0.66,
+    "Odoxa": 0.65,
+    "CSA": 0.66,
+}
+DEFAULT_EFFECTIF_UTILE_RATIO = 0.67
+
+
+def compute_effective_sample_size(pollster: str, sample_size: int | float) -> int:
+    """Estimate Commission des sondages effectif utile (certain voters expressing an intention)."""
+    ratio = EFFECTIF_UTILE_RATIOS.get(str(pollster).strip(), DEFAULT_EFFECTIF_UTILE_RATIO)
+    return max(150, int(round(float(sample_size) * ratio)))
+
 # Official Ministère de l'Intérieur nuance codes & common Wikipedia party abbreviations -> 8 canonical blocs
 NUANCE_TO_BLOC: dict[str, str] = {
     # EXG
@@ -321,6 +340,7 @@ def validate_and_normalize_polls(
         "fieldwork_end",
         "mid_date",
         "sample_size",
+        "effective_sample_size",
         "methodology",
         "mode",
         "scenario",
@@ -371,6 +391,19 @@ def validate_and_normalize_polls(
     out = out[out["sample_size"] >= 200].copy()
     if out.empty:
         return pd.DataFrame(columns=ordered_cols)
+
+    # Effectif utile: preserve valid explicit column, else impute via pollster Commission des sondages ratio
+    computed_eff = pd.Series(
+        [compute_effective_sample_size(p, n) for p, n in zip(out["pollster"], out["sample_size"])],
+        index=out.index,
+        dtype=int,
+    )
+    if "effective_sample_size" in out.columns:
+        eff_raw = pd.to_numeric(out["effective_sample_size"], errors="coerce")
+        valid_eff = eff_raw.notna() & (eff_raw >= 150) & (eff_raw <= out["sample_size"])
+        out["effective_sample_size"] = np.where(valid_eff, eff_raw.fillna(0).round().astype(int), computed_eff)
+    else:
+        out["effective_sample_size"] = computed_eff
 
     if "methodology" not in out.columns:
         out["methodology"] = "online"
@@ -515,6 +548,7 @@ def map_candidate_columns_to_blocs(
         "fieldwork_start",
         "fieldwork_end",
         "sample_size",
+        "effective_sample_size",
         "methodology",
         "mode",
         "scenario",

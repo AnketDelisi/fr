@@ -77,9 +77,10 @@ DATAGOUV_DATASETS: dict[tuple[str, int, int], dict[str, Any]] = {
     },
     ("legislative", 2024, 2): {
         "api_urls": [
+            "https://www.data.gouv.fr/api/1/datasets/elections-legislatives-des-30-juin-et-7-juillet-2024-resultats-definitifs-du-2nd-tour/",
             "https://www.data.gouv.fr/api/1/datasets/elections-legislatives-des-30-juin-et-7-juillet-2024-resultats-definitifs-du-2eme-tour/",
         ],
-        "search_query": "elections legislatives 2024 resultats definitifs 2eme tour",
+        "search_query": "elections legislatives 2024 resultats definitifs 2nd tour",
     },
 }
 
@@ -858,13 +859,16 @@ def build_historical_election_datasets(
 
 def constituency_reference_from_results_df(
     df: pd.DataFrame,
+    df_r2: pd.DataFrame | None = None,
     config: ModelConfig | None = None,
 ) -> dict[str, Any]:
     """Convert a parsed 2024 Legislative R1 circonscription DataFrame into the 577-seat JSON structure.
 
     Disaggregates 2024 united NFP (`UG`) votes into `LFI` vs `SOC_ECO` using each
     constituency's official 2022 Presidential R1 `LFI / (LFI + SOC_ECO)` ratio when
-    `presidential_2022_r1_circonscription.parquet` is available.
+    `presidential_2022_r1_circonscription.parquet` is available. When `df_r2` (or cached
+    `legislative_2024_r2_circonscription.parquet`) is available, attaches exact sitting
+    incumbents (`incumbent_2024_bloc`: 2024 R2 winner if held, else 2024 R1 outright winner).
     """
     cfg = config or load_config()
     blocs = list(cfg.bloc_ids)
@@ -886,6 +890,26 @@ def constituency_reference_from_results_df(
         except Exception:
             pass
 
+    # Load 2024 Legislative R2 winners for exact sitting incumbents (prime au sortant)
+    r2_winners: dict[str, str] = {}
+    incumbents_source = "datagouv_2024_r1_approx"
+    r2_source_df = df_r2
+    if r2_source_df is None or r2_source_df.empty:
+        r2_pq = HISTORICAL_DIR / "elections" / "legislative_2024_r2_circonscription.parquet"
+        if r2_pq.exists():
+            try:
+                r2_source_df = pd.read_parquet(r2_pq)
+            except Exception:
+                r2_source_df = None
+    if r2_source_df is not None and not r2_source_df.empty:
+        for _, r2_row in r2_source_df.iterrows():
+            cid = str(r2_row.get("circo_id", ""))
+            w_bloc = str(r2_row.get("winner_bloc", "")).strip()
+            if cid and w_bloc in blocs:
+                r2_winners[cid] = w_bloc
+        if len(r2_winners) >= 400:
+            incumbents_source = "datagouv_official_2024_r2"
+
     constituencies: list[dict[str, Any]] = []
 
     for _, row in df.sort_values("circo_id").iterrows():
@@ -904,6 +928,9 @@ def constituency_reference_from_results_df(
             shares["LFI"] = round(nfp_tot * r_lfi, 6)
             shares["SOC_ECO"] = round(nfp_tot * (1.0 - r_lfi), 6)
 
+        winner_r1 = str(row.get("winner_bloc") or blocs[int(np.argmax([shares[b] for b in blocs]))])
+        incumbent_bloc = r2_winners.get(circo_id, winner_r1)
+        # If the 2024 R2 winner was recorded as united NFP (SOC_ECO) but LFI strongly leads NFP baseline, preserve official nuance
         constituencies.append(
             {
                 "id": circo_id,
@@ -914,7 +941,9 @@ def constituency_reference_from_results_df(
                 "inscrits": int(row["inscrits"]),
                 "turnout_2024_r1": round(float(row["turnout"]), 4),
                 "shares_2024_r1": shares,
-                "winner_2024_approx": str(row.get("winner_bloc") or blocs[int(np.argmax([shares[b] for b in blocs]))]),
+                "winner_2024_approx": winner_r1,
+                "incumbent_2024_bloc": incumbent_bloc,
+                "won_in_r2": circo_id in r2_winners,
             }
         )
 
@@ -925,6 +954,8 @@ def constituency_reference_from_results_df(
     return {
         "election": "legislative_2024",
         "source": "datagouv_official_2024",
+        "incumbents_source": incumbents_source,
+        "n_r2_incumbents": len(r2_winners),
         "total_constituencies": len(constituencies),
         "national_r1_shares": {b: round(float(nat_shares[i]), 5) for i, b in enumerate(blocs)},
         "constituencies": constituencies,
@@ -1006,11 +1037,36 @@ def build_577_constituency_reference(
 
 
 def load_577_constituencies(fetch_online: bool = False) -> dict[str, Any]:
-    """Load the 577-constituency reference dataset, preferring official data.gouv.fr 2024 parquet."""
+    """Load the 577-constituency reference dataset, preferring official data.gouv.fr 2024 R1+R2 parquets."""
     ref_path = REFERENCE_DIR / "historical_2024_leg_577.json"
     local_2024_pq = HISTORICAL_DIR / "elections" / "legislative_2024_r1_circonscription.parquet"
+    local_2024_r2_pq = HISTORICAL_DIR / "elections" / "legislative_2024_r2_circonscription.parquet"
+
+    df_2024_r2: pd.DataFrame | None = None
+    if local_2024_r2_pq.exists():
+        try:
+            df_2024_r2 = pd.read_parquet(local_2024_r2_pq)
+        except Exception as exc:
+            logger.warning("Failed reading local 2024 R2 official parquet (%s).", exc)
 
     if fetch_online:
+        try:
+            if df_2024_r2 is None or len(df_2024_r2) < 400:
+                fetched_r2 = fetch_election_results(
+                    election="legislative",
+                    year=2024,
+                    round_num=2,
+                    level="circonscription",
+                    fetch_online=True,
+                )
+                if len(fetched_r2) >= 400:
+                    local_2024_r2_pq.parent.mkdir(parents=True, exist_ok=True)
+                    fetched_r2.to_parquet(local_2024_r2_pq, index=False)
+                    df_2024_r2 = fetched_r2
+                    logger.info("Cached %d official 2024 Legislative R2 seats from data.gouv.fr", len(fetched_r2))
+        except Exception as exc:
+            logger.warning("data.gouv.fr 2024 R2 fetch failed (%s).", exc)
+
         try:
             df_2024 = fetch_election_results(
                 election="legislative",
@@ -1020,7 +1076,7 @@ def load_577_constituencies(fetch_online: bool = False) -> dict[str, Any]:
                 fetch_online=True,
             )
             if len(df_2024) == 577:
-                payload = constituency_reference_from_results_df(df_2024)
+                payload = constituency_reference_from_results_df(df_2024, df_r2=df_2024_r2)
                 logger.info("Loaded official 577-seat 2024 Legislative R1 dataset from data.gouv.fr")
                 return payload
         except Exception as exc:
@@ -1030,7 +1086,7 @@ def load_577_constituencies(fetch_online: bool = False) -> dict[str, Any]:
         try:
             df_2024 = pd.read_parquet(local_2024_pq)
             if len(df_2024) == 577:
-                return constituency_reference_from_results_df(df_2024)
+                return constituency_reference_from_results_df(df_2024, df_r2=df_2024_r2)
         except Exception as exc:
             logger.warning("Failed reading local 2024 official parquet (%s).", exc)
 
@@ -1038,5 +1094,8 @@ def load_577_constituencies(fetch_online: bool = False) -> dict[str, Any]:
         with ref_path.open("r", encoding="utf-8") as f:
             payload = json.load(f)
             payload.setdefault("source", "archetype_reference")
+            payload.setdefault("incumbents_source", "archetype_reference")
+            for c in payload.get("constituencies", []):
+                c.setdefault("incumbent_2024_bloc", c.get("winner_2024_approx", ""))
             return payload
     return build_577_constituency_reference(ref_path)

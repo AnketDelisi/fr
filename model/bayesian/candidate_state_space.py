@@ -205,7 +205,9 @@ def fit_candidate_luce_model(
     pollsters = sorted(df["pollster"].unique().tolist())
     n_pollsters = len(pollsters)
     pollster_idx = np.array([pollsters.index(p) for p in df["pollster"]], dtype=int)
-    sample_sizes = df["sample_size"].to_numpy(dtype=float)
+    # Weight likelihood strictly by effectif utile (fallback to sample_size if absent)
+    eff_col = "effective_sample_size" if "effective_sample_size" in df.columns else "sample_size"
+    sample_sizes = np.maximum(150.0, pd.to_numeric(df[eff_col], errors="coerce").fillna(df["sample_size"]).to_numpy(dtype=float))
 
     # Map each tracked candidate to its parent bloc (for ZeroSumNormal bloc-level house effects)
     blocs = list(cfg.bloc_ids)
@@ -234,11 +236,28 @@ def fit_candidate_luce_model(
         if b_idx >= 0:
             he_proj[b_idx, k] = 1.0
 
+    # Build sparse mapping matrix for shared bloc factors (ONLY multi-candidate blocs to avoid additive ridge!)
+    multi_bloc_rows = [r for r in range(n_alr_blocs) if he_proj[r, :n_tracked].sum() >= 2.0]
+    he_proj_multi = he_proj[multi_bloc_rows, :n_tracked]  # (n_multi_blocs, n_tracked)
+    n_multi_blocs = len(multi_bloc_rows)
+
     with pm.Model() as model:
         init_u = pm.Normal("init_u", mu=init_u_prior, sigma=0.75, shape=(n_tracked,))
-        sigma_rw = pm.Gamma("sigma_rw", alpha=3.0, beta=130.0, shape=(n_tracked,))
-        z_steps = pm.Normal("z_steps", mu=0.0, sigma=1.0, shape=(n_knots - 1, n_tracked))
-        innovations = z_steps * sigma_rw[None, :]
+        # Correlated candidate-level factor random walk:
+        # Shared multi-candidate bloc innovations (RN, SOC_ECO, CEN, LR, REC) + tighter candidate-specific innovations
+        sigma_cand_rw = pm.Gamma("sigma_cand_rw", alpha=3.0, beta=200.0, shape=(n_tracked,))
+        z_cand = pm.Normal("z_cand", mu=0.0, sigma=1.0, shape=(n_knots - 1, n_tracked))
+        cand_innov = z_cand * sigma_cand_rw[None, :]
+        if n_multi_blocs >= 1:
+            sigma_bloc_rw = pm.Gamma("sigma_bloc_rw", alpha=3.0, beta=130.0, shape=(n_multi_blocs,))
+            z_bloc = pm.Normal("z_bloc", mu=0.0, sigma=1.0, shape=(n_knots - 1, n_multi_blocs))
+            shared_innov = pt.dot(
+                z_bloc * sigma_bloc_rw[None, :],
+                pt.as_tensor_variable(he_proj_multi),
+            )
+            innovations = shared_innov + cand_innov
+        else:
+            innovations = cand_innov
         u_knots = pm.Deterministic(
             "u_knots",
             pt.concatenate([init_u[None, :], init_u[None, :] + pt.cumsum(innovations, axis=0)], axis=0),
@@ -472,6 +491,7 @@ def fit_candidate_luce_model(
                 "fieldwork_end": row["fieldwork_end"],
                 "mid_date": row["mid_date"],
                 "sample_size": int(row["sample_size"]),
+                "effective_sample_size": int(row.get("effective_sample_size", row["sample_size"])),
                 "mode": str(row.get("mode", "online")),
                 "scenario": str(row.get("scenario", "baseline")),
                 "source": row["source"],

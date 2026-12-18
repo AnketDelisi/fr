@@ -2,8 +2,8 @@ name: Update Forecast & Publish Data
 
 on:
   schedule:
-    # Weekly Monday at 06:00 UTC
-    - cron: "0 6 * * 1"
+    # Daily at 18:00 UTC (19:00 CET)
+    - cron: "0 18 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -33,7 +33,7 @@ jobs:
 
       - name: Run Bayesian forecasting pipeline
         run: |
-          python -m model.pipeline --mode ${{ github.event.inputs.mode || 'full' }} --fetch
+          python -m model.pipeline --mode ${{ github.event.inputs.mode || 'full' }} --fetch --strict-gate
 
       - name: Commit updated forecast JSON artifacts
         run: |

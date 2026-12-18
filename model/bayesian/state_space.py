@@ -163,7 +163,8 @@ def fit_state_space_model(
     mode_idx = np.array([all_modes.index(m) for m in modes_raw], dtype=int)
 
     Y = df[blocs].to_numpy(dtype=float)
-    sample_sizes = df["sample_size"].to_numpy(dtype=float)
+    eff_col = "effective_sample_size" if "effective_sample_size" in df.columns else "sample_size"
+    sample_sizes = np.maximum(150.0, pd.to_numeric(df[eff_col], errors="coerce").fillna(df["sample_size"]).to_numpy(dtype=float))
 
     # Structural Fundamentals Prior at Election Day
     fund_key = "legislative_r1" if "legislative" in election_type else "presidential_r1"
@@ -189,7 +190,8 @@ def fit_state_space_model(
         r2_a_idx = np.array([blocs.index(b) for b in r2_df["bloc_a"]], dtype=int)
         r2_b_idx = np.array([blocs.index(b) for b in r2_df["bloc_b"]], dtype=int)
         r2_y_a = r2_df["share_a"].to_numpy(dtype=float)
-        r2_n = r2_df["sample_size"].to_numpy(dtype=float)
+        r2_eff_col = "effective_sample_size" if "effective_sample_size" in r2_df.columns else "sample_size"
+        r2_n = np.maximum(150.0, pd.to_numeric(r2_df[r2_eff_col], errors="coerce").fillna(r2_df["sample_size"]).to_numpy(dtype=float))
         r2_obs_sd = np.sqrt(np.clip(r2_y_a * (1.0 - r2_y_a), 0.05, 0.25) / r2_n + 0.012**2)
 
         pos_vec = np.array([cfg.ideological_positions[b] for b in blocs], dtype=float)
@@ -459,6 +461,7 @@ def fit_state_space_model(
                 "fieldwork_end": row["fieldwork_end"],
                 "mid_date": row["mid_date"],
                 "sample_size": int(row["sample_size"]),
+                "effective_sample_size": int(row.get("effective_sample_size", row["sample_size"])),
                 "mode": str(row.get("mode", "online")),
                 "scenario": str(row.get("scenario", "baseline")),
                 "source": row["source"],

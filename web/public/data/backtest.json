@@ -1,0 +1,261 @@
+{
+  "generated_at": "2026-12-18T22:28:25Z",
+  "methodology": "Leave-One-Election-Out (LOEO) across 2007, 2012, 2017, 2022 with out-of-sample Ridge fundamentals & Student-t(5) national error",
+  "aggregate": {
+    "n_cycles": 4,
+    "years": [
+      2007,
+      2012,
+      2017,
+      2022
+    ],
+    "mean_rmse_pp": 1.33,
+    "mean_mae_pp": 0.99,
+    "mean_brier_top2": 0.0014,
+    "mean_brier_winner": 0.044,
+    "mean_log_loss": 0.0135,
+    "mean_crps_pp": 0.74,
+    "mean_coverage_90": 0.906,
+    "top2_exact_hits": 4,
+    "r2_winner_hits": 4
+  },
+  "cycles": [
+    {
+      "year": 2007,
+      "r1_date": "2007-04-22",
+      "incumbent_bloc": "LR",
+      "incumbent_fund_pred": 0.2613,
+      "rmse_pp": 1.03,
+      "mae_pp": 0.84,
+      "brier_top2": 0.0,
+      "brier_winner": 0.0784,
+      "log_loss": 0.0008,
+      "crps_pp": 0.59,
+      "coverage_90": 1.0,
+      "predicted_top2": [
+        "LR",
+        "SOC_ECO"
+      ],
+      "actual_top2": [
+        "LR",
+        "SOC_ECO"
+      ],
+      "top2_exact_hit": true,
+      "r2_winner": "LR",
+      "r2_winner_prob": 0.72,
+      "r2_winner_correct": true
+    },
+    {
+      "year": 2012,
+      "r1_date": "2012-04-22",
+      "incumbent_bloc": "LR",
+      "incumbent_fund_pred": 0.1821,
+      "rmse_pp": 1.02,
+      "mae_pp": 0.79,
+      "brier_top2": 0.0,
+      "brier_winner": 0.0576,
+      "log_loss": 0.0003,
+      "crps_pp": 0.59,
+      "coverage_90": 1.0,
+      "predicted_top2": [
+        "SOC_ECO",
+        "LR"
+      ],
+      "actual_top2": [
+        "SOC_ECO",
+        "LR"
+      ],
+      "top2_exact_hit": true,
+      "r2_winner": "SOC_ECO",
+      "r2_winner_prob": 0.76,
+      "r2_winner_correct": true
+    },
+    {
+      "year": 2017,
+      "r1_date": "2017-04-23",
+      "incumbent_bloc": "SOC_ECO",
+      "incumbent_fund_pred": 0.2809,
+      "rmse_pp": 1.21,
+      "mae_pp": 0.87,
+      "brier_top2": 0.0058,
+      "brier_winner": 0.0144,
+      "log_loss": 0.0502,
+      "crps_pp": 0.65,
+      "coverage_90": 0.875,
+      "predicted_top2": [
+        "CEN",
+        "RN"
+      ],
+      "actual_top2": [
+        "CEN",
+        "RN"
+      ],
+      "top2_exact_hit": true,
+      "r2_winner": "CEN",
+      "r2_winner_prob": 0.88,
+      "r2_winner_correct": true
+    },
+    {
+      "year": 2022,
+      "r1_date": "2022-04-10",
+      "incumbent_bloc": "CEN",
+      "incumbent_fund_pred": 0.42,
+      "rmse_pp": 2.06,
+      "mae_pp": 1.48,
+      "brier_top2": 0.0,
+      "brier_winner": 0.0256,
+      "log_loss": 0.0029,
+      "crps_pp": 1.15,
+      "coverage_90": 0.75,
+      "predicted_top2": [
+        "CEN",
+        "RN"
+      ],
+      "actual_top2": [
+        "CEN",
+        "RN"
+      ],
+      "top2_exact_hit": true,
+      "r2_winner": "CEN",
+      "r2_winner_prob": 0.84,
+      "r2_winner_correct": true
+    }
+  ],
+  "backtest_2022_pollsters": {
+    "election": "presidential_2022",
+    "r1_date": "2022-04-10",
+    "rmse_pp": 2.16,
+    "mae_pp": 1.64,
+    "brier_top2": 0.0006,
+    "log_loss_top2": 0.0124,
+    "coverage_90": 0.875,
+    "mean_industry_bias_2022": {
+      "EXG": 0.0017,
+      "LFI": -0.0407,
+      "SOC_ECO": 0.0103,
+      "CEN": -0.0166,
+      "LR": 0.0341,
+      "RN": -0.0021,
+      "REC": 0.0181,
+      "DIV": -0.0046
+    },
+    "pollster_errors": [
+      {
+        "pollster": "Ifop",
+        "sample_size": 1500,
+        "errors_by_bloc": {
+          "EXG": 0.0017,
+          "LFI": -0.0445,
+          "SOC_ECO": 0.0084,
+          "CEN": -0.0185,
+          "LR": 0.0322,
+          "RN": 0.0085,
+          "REC": 0.0143,
+          "DIV": -0.0021
+        }
+      },
+      {
+        "pollster": "Ipsos",
+        "sample_size": 1800,
+        "errors_by_bloc": {
+          "EXG": 0.0017,
+          "LFI": -0.0445,
+          "SOC_ECO": 0.0134,
+          "CEN": -0.0135,
+          "LR": 0.0372,
+          "RN": -0.0065,
+          "REC": 0.0143,
+          "DIV": -0.0021
+        }
+      },
+      {
+        "pollster": "Elabe",
+        "sample_size": 1500,
+        "errors_by_bloc": {
+          "EXG": 0.0017,
+          "LFI": -0.0395,
+          "SOC_ECO": 0.0084,
+          "CEN": -0.0185,
+          "LR": 0.0372,
+          "RN": -0.0015,
+          "REC": 0.0193,
+          "DIV": -0.0071
+        }
+      },
+      {
+        "pollster": "OpinionWay",
+        "sample_size": 1500,
+        "errors_by_bloc": {
+          "EXG": 0.0017,
+          "LFI": -0.0495,
+          "SOC_ECO": 0.0134,
+          "CEN": -0.0185,
+          "LR": 0.0372,
+          "RN": -0.0015,
+          "REC": 0.0193,
+          "DIV": -0.0021
+        }
+      },
+      {
+        "pollster": "Harris Interactive",
+        "sample_size": 1600,
+        "errors_by_bloc": {
+          "EXG": 0.0017,
+          "LFI": -0.0395,
+          "SOC_ECO": 0.0084,
+          "CEN": -0.0135,
+          "LR": 0.0322,
+          "RN": -0.0065,
+          "REC": 0.0193,
+          "DIV": -0.0021
+        }
+      },
+      {
+        "pollster": "Cluster17",
+        "sample_size": 1700,
+        "errors_by_bloc": {
+          "EXG": 0.0017,
+          "LFI": -0.0195,
+          "SOC_ECO": 0.0034,
+          "CEN": -0.0235,
+          "LR": 0.0272,
+          "RN": -0.0115,
+          "REC": 0.0243,
+          "DIV": -0.0021
+        }
+      },
+      {
+        "pollster": "Odoxa",
+        "sample_size": 1005,
+        "errors_by_bloc": {
+          "EXG": 0.0017,
+          "LFI": -0.0445,
+          "SOC_ECO": 0.0134,
+          "CEN": -0.0085,
+          "LR": 0.0322,
+          "RN": 0.0035,
+          "REC": 0.0143,
+          "DIV": -0.0121
+        }
+      },
+      {
+        "pollster": "BVA Xsight",
+        "sample_size": 1500,
+        "errors_by_bloc": {
+          "EXG": 0.0017,
+          "LFI": -0.0445,
+          "SOC_ECO": 0.0134,
+          "CEN": -0.0185,
+          "LR": 0.0372,
+          "RN": -0.0015,
+          "REC": 0.0193,
+          "DIV": -0.0071
+        }
+      }
+    ],
+    "consensus_top2": [
+      "CEN",
+      "RN"
+    ]
+  }
+}

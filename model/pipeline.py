@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 import numpy as np
 
-from model.backtest import compute_2022_backtest
+from model.backtest import compute_2022_backtest, run_loeo_backtest
 from model.bayesian.candidate_state_space import fit_candidate_luce_model
 from model.bayesian.candidates import load_candidates_registry, simulate_candidates_from_luce
 from model.bayesian.ei_calibration import calibrate_ei_from_communes
@@ -38,13 +38,64 @@ def _write_json(path: Path, payload: Any) -> None:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
 
+def _update_forecast_history(
+    out_dir: Path,
+    snapshot: dict[str, Any],
+    latest_polls: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Append or deduplicate today's forecast snapshot in history.json for tracking forecast movement."""
+    hist_path = out_dir / "history.json"
+    existing_snapshots: list[dict[str, Any]] = []
+    if hist_path.exists():
+        try:
+            with hist_path.open("r", encoding="utf-8") as f:
+                loaded = json.load(f)
+                if isinstance(loaded, dict) and isinstance(loaded.get("snapshots"), list):
+                    existing_snapshots = loaded["snapshots"]
+        except Exception:
+            existing_snapshots = []
+
+    snap_date = str(snapshot.get("date", ""))
+    updated = [s for s in existing_snapshots if str(s.get("date", "")) != snap_date]
+    updated.append(snapshot)
+    updated.sort(key=lambda s: str(s.get("date", "")))
+    updated = updated[-180:]  # keep up to 6 months of daily history
+
+    payload = {
+        "updated_at": snapshot.get("generated_at"),
+        "n_snapshots": len(updated),
+        "snapshots": updated,
+        "latest_polls": latest_polls[:8],
+    }
+    _write_json(hist_path, payload)
+    return payload
+
+
+def _check_strict_convergence_gate(summary_payload: dict[str, Any], draws_per_model: int) -> tuple[bool, list[str]]:
+    """Fail CI gate if any model has max_rhat > 1.05 or divergences > 2% of total draws."""
+    failures: list[str] = []
+    diags = summary_payload.get("diagnostics", {})
+    max_div = max(2, int(round(draws_per_model * 0.02)))
+    for name, d in diags.items():
+        if not isinstance(d, dict):
+            continue
+        rhat = float(d.get("max_rhat", 99.0))
+        divs = int(d.get("divergences", 999))
+        if rhat > 1.05:
+            failures.append(f"{name}: max_rhat={rhat:.4f} > 1.05")
+        if divs > max_div:
+            failures.append(f"{name}: divergences={divs} > {max_div} (2% of {draws_per_model} draws)")
+    return len(failures) == 0, failures
+
+
 def run_pipeline(
     mode: str = "fast",
     fetch_online: bool = False,
     output_dir: Path | None = None,
     config: ModelConfig | None = None,
+    strict_gate: bool = False,
 ) -> dict[str, Any]:
-    """Run full v3 ingestion -> Luce Candidate PyMC -> R2 Pair PyMC -> Coupled 577-seat."""
+    """Run full v4 ingestion -> Luce Candidate PyMC -> R2 Pair PyMC -> Coupled 577-seat."""
     cfg = config or load_config()
     out_dir = output_dir or WEB_PUBLIC_DATA_DIR
 
@@ -55,6 +106,7 @@ def run_pipeline(
 
     logger.info("Loading polls (fetch_online=%s)...", fetch_online)
     polls_df = load_all_polls(fetch_online=fetch_online, save_processed=True, config=cfg)
+    n_blackout_filtered = int(polls_df.attrs.get("n_blackout_filtered", 0))
 
     pres_r1_polls = polls_df[polls_df["election"] == "presidential_r1"].copy()
     pres_r2_polls = polls_df[polls_df["election"] == "presidential_r2"].copy()
@@ -151,7 +203,11 @@ def run_pipeline(
         "n_live_en": n_live_en,
         "n_live_fr": n_live_fr,
         "n_seed_polls": n_seed_polls,
+        "n_blackout_filtered": n_blackout_filtered,
+        "effectif_utile_weighted": True,
         "constituencies_source": const_data.get("source", "archetype_reference"),
+        "incumbents_source": const_data.get("incumbents_source", "datagouv_2024_r1_approx"),
+        "n_r2_incumbents": int(const_data.get("n_r2_incumbents", 0)),
         "house_priors_source": (
             "empirical_2017_2022_2024"
             if (HISTORICAL_DIR / "polls" / "empirical_house_priors.json").exists()
@@ -162,6 +218,7 @@ def run_pipeline(
     }
 
     backtest = compute_2022_backtest(cfg)
+    loeo_backtest = run_loeo_backtest(cfg)
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     blocs_meta = [
@@ -296,7 +353,7 @@ def run_pipeline(
     summary_payload = {
         "generated_at": generated_at,
         "mode": mode,
-        "model_version": "v3.0-luce",
+        "model_version": "v4.0-gold",
         "cycle": cfg.cycle,
         "presidential_r1_date": cfg.presidential_r1_date,
         "legislative_r1_date": cfg.legislative_r1_date,
@@ -323,13 +380,52 @@ def run_pipeline(
             "prob_hung_parliament": hung_coalition["prob_289"],
             "cohabitation_probabilities": joint_res["cohabitation_probabilities"],
             "mrp_active": mrp_meta["mrp_active"],
+            "vote_utile_mean": cand_sim.get("vote_utile_mean", 0.244),
             "total_polls_used": len(pres_r1_polls) + len(pres_r2_polls) + len(leg_polls),
         },
+        "loeo_aggregate": loeo_backtest["aggregate"],
         "diagnostics": {
             "presidential": luce_fit["diagnostics"],
             "r2_pair_model": r2_fit["diagnostics"],
             "legislative": leg_fit["diagnostics"],
         },
+    }
+
+    # Build daily forecast snapshot + 8 newest polls for "What Moved the Forecast?"
+    newest_polls_df = polls_df.sort_values("fieldwork_end", ascending=False).head(8)
+    latest_polls_meta: list[dict[str, Any]] = []
+    for _, p_row in newest_polls_df.iterrows():
+        top_label = ""
+        if str(p_row.get("election")) == "presidential_r2":
+            top_label = f"{p_row.get('candidate_a', '')} {round(float(p_row.get('share_a', 0))*100, 1)}% vs {p_row.get('candidate_b', '')} {round(float(p_row.get('share_b', 0))*100, 1)}%"
+        else:
+            b_scores = {b: float(p_row.get(b, 0.0)) for b in cfg.bloc_ids}
+            best_b = max(b_scores.items(), key=lambda kv: kv[1])
+            top_label = f"{best_b[0]} {round(best_b[1]*100, 1)}%"
+        latest_polls_meta.append(
+            {
+                "poll_id": str(p_row.get("poll_id", "")),
+                "pollster": str(p_row.get("pollster", "")),
+                "election": str(p_row.get("election", "")),
+                "fieldwork_end": str(p_row.get("fieldwork_end", "")),
+                "sample_size": int(p_row.get("sample_size", 0)),
+                "effective_sample_size": int(p_row.get("effective_sample_size", p_row.get("sample_size", 0))),
+                "summary": top_label,
+                "source": str(p_row.get("source", "")),
+            }
+        )
+
+    snapshot = {
+        "date": generated_at[:10],
+        "generated_at": generated_at,
+        "model_version": "v4.0-gold",
+        "n_polls_total": len(pres_r1_polls) + len(pres_r2_polls) + len(leg_polls),
+        "top_candidate_id": top_cand["id"] if top_cand else "",
+        "top_candidate_name": top_cand["name"] if top_cand else "",
+        "top_candidate_prob_win": top_cand["prob_win"] if top_cand else 0.0,
+        "bloc_win_probs": {r["bloc"]: r["prob_win"] for r in cand_sim["r1_summary"]},
+        "leg_median_seats": {s["bloc"]: s["median"] for s in leg_sim["seat_summary"]},
+        "cohabitation_prob": joint_res["cohabitation_probabilities"].get("cohabitation", 0.0),
     }
 
     _write_json(out_dir / "summary.json", summary_payload)
@@ -340,8 +436,16 @@ def run_pipeline(
     _write_json(out_dir / "joint.json", joint_payload)
     _write_json(out_dir / "house_effects.json", house_effects_payload)
     _write_json(out_dir / "polls.json", polls_payload)
+    _write_json(out_dir / "backtest.json", {"generated_at": generated_at, **loeo_backtest})
+    _update_forecast_history(out_dir, snapshot, latest_polls_meta)
 
-    logger.info("Exported all v3 forecast JSON artifacts to %s", out_dir)
+    if strict_gate:
+        ok, failures = _check_strict_convergence_gate(summary_payload, draws_per_model=draws * chains)
+        if not ok:
+            raise RuntimeError("Strict MCMC convergence gate FAILED: " + "; ".join(failures))
+        logger.info("Strict MCMC convergence gate PASSED (all max_rhat <= 1.05, divergences <= 2%%).")
+
+    logger.info("Exported all v4 forecast JSON artifacts to %s", out_dir)
     return summary_payload
 
 
@@ -349,10 +453,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run France 2027 Bayesian Electoral Forecasting Pipeline")
     parser.add_argument("--mode", choices=["fast", "full"], default="fast", help="Sampling mode (fast or full)")
     parser.add_argument("--fetch", action="store_true", help="Attempt live fetch from Wikipedia & data.gouv.fr")
+    parser.add_argument("--strict-gate", action="store_true", help="Exit non-zero if any model fails MCMC convergence gate")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
-    summary = run_pipeline(mode=args.mode, fetch_online=args.fetch)
+    summary = run_pipeline(mode=args.mode, fetch_online=args.fetch, strict_gate=args.strict_gate)
     print(json.dumps(summary["headline"], indent=2))
 
 

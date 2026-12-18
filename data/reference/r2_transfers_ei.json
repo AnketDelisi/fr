@@ -3,24 +3,24 @@
   "duel_anti_rn": {
     "description": "2-way duel where RN or REC faces a non-far-right finalist",
     "abstention_rate_non_finalist": {
-      "EXG": 0.397,
-      "LFI": 0.377,
-      "SOC_ECO": 0.2,
+      "EXG": 0.383,
+      "LFI": 0.389,
+      "SOC_ECO": 0.189,
       "CEN": 0.08,
-      "LR": 0.189,
+      "LR": 0.143,
       "RN": 0.08,
       "REC": 0.08,
-      "DIV": 0.334
+      "DIV": 0.335
     },
     "anti_rn_share_among_voters": {
-      "EXG": 0.742,
-      "LFI": 0.726,
-      "SOC_ECO": 0.908,
+      "EXG": 0.719,
+      "LFI": 0.72,
+      "SOC_ECO": 0.932,
       "CEN": 0.96,
-      "LR": 0.654,
+      "LR": 0.67,
       "RN": 0.04,
-      "REC": 0.158,
-      "DIV": 0.519
+      "REC": 0.149,
+      "DIV": 0.47
     }
   },
   "duel_general": {

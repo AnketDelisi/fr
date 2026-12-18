@@ -1,0 +1,118 @@
+{
+  "updated_at": "2026-12-18T22:28:25Z",
+  "n_snapshots": 1,
+  "snapshots": [
+    {
+      "date": "2026-12-18",
+      "generated_at": "2026-12-18T22:28:25Z",
+      "model_version": "v4.0-gold",
+      "n_polls_total": 504,
+      "top_candidate_id": "le_pen",
+      "top_candidate_name": "Marine Le Pen",
+      "top_candidate_prob_win": 0.47,
+      "bloc_win_probs": {
+        "EXG": 0.0,
+        "LFI": 0.001,
+        "SOC_ECO": 0.003,
+        "CEN": 0.012,
+        "LR": 0.181,
+        "RN": 0.803,
+        "REC": 0.0,
+        "DIV": 0.0
+      },
+      "leg_median_seats": {
+        "EXG": 0,
+        "LFI": 0,
+        "SOC_ECO": 240,
+        "CEN": 13,
+        "LR": 51,
+        "RN": 238,
+        "REC": 3,
+        "DIV": 21
+      },
+      "cohabitation_prob": 0.508
+    }
+  ],
+  "latest_polls": [
+    {
+      "poll_id": "poll_7cc4a0fa0c88",
+      "pollster": "Ifop",
+      "election": "presidential_r1",
+      "fieldwork_end": "2026-12-16",
+      "sample_size": 1605,
+      "effective_sample_size": 1091,
+      "summary": "RN 31.8%",
+      "source": "wikipedia_fr"
+    },
+    {
+      "poll_id": "poll_c4517bc2a545",
+      "pollster": "Ifop",
+      "election": "presidential_r1",
+      "fieldwork_end": "2026-12-16",
+      "sample_size": 1605,
+      "effective_sample_size": 1091,
+      "summary": "RN 33.0%",
+      "source": "wikipedia_fr"
+    },
+    {
+      "poll_id": "poll_84d86dbc2786",
+      "pollster": "Ifop",
+      "election": "presidential_r1",
+      "fieldwork_end": "2026-12-16",
+      "sample_size": 1605,
+      "effective_sample_size": 1091,
+      "summary": "RN 33.0%",
+      "source": "wikipedia_fr"
+    },
+    {
+      "poll_id": "poll_4115b1e3af99",
+      "pollster": "Ifop",
+      "election": "presidential_r2",
+      "fieldwork_end": "2026-12-16",
+      "sample_size": 1605,
+      "effective_sample_size": 1091,
+      "summary": "Glucksmann 45.0% vs Le Pen 55.0%",
+      "source": "wikipedia_fr"
+    },
+    {
+      "poll_id": "poll_20bd03f22b26",
+      "pollster": "Ifop",
+      "election": "presidential_r2",
+      "fieldwork_end": "2026-12-16",
+      "sample_size": 1605,
+      "effective_sample_size": 1091,
+      "summary": "Lisnard 49.0% vs Le Pen 51.0%",
+      "source": "wikipedia_fr"
+    },
+    {
+      "poll_id": "poll_767a7ee26d65",
+      "pollster": "Ifop",
+      "election": "presidential_r2",
+      "fieldwork_end": "2026-12-16",
+      "sample_size": 1605,
+      "effective_sample_size": 1091,
+      "summary": "Mélenchon 34.0% vs Le Pen 66.0%",
+      "source": "wikipedia_fr"
+    },
+    {
+      "poll_id": "poll_baa93ba2dfaf",
+      "pollster": "Ifop",
+      "election": "presidential_r2",
+      "fieldwork_end": "2026-12-16",
+      "sample_size": 1605,
+      "effective_sample_size": 1091,
+      "summary": "Philippe 43.0% vs Le Pen 57.0%",
+      "source": "wikipedia_fr"
+    },
+    {
+      "poll_id": "poll_ce1d372469d5",
+      "pollster": "Ifop",
+      "election": "presidential_r2",
+      "fieldwork_end": "2026-12-16",
+      "sample_size": 1694,
+      "effective_sample_size": 1152,
+      "summary": "Lisnard 49.0% vs Le Pen 51.0%",
+      "source": "wikipedia_en"
+    }
+  ]
+}

@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import Any
 import numpy as np
 
+from model.bayesian.mrp import build_or_load_insee_demographics
 from model.bayesian.transfers import compute_legislative_r2_votes, load_ei_transfers
 from model.config import ModelConfig, load_config
 from model.ingest.datagouv import load_577_constituencies
@@ -41,6 +42,25 @@ def simulate_legislative_577(
     unique_depts = sorted(set(dept_codes))
     dept_idx = np.array([unique_depts.index(dc) for dc in dept_codes], dtype=int)
 
+    regions = [str(c.get("region", "Autre")) for c in circos]
+    unique_regions = sorted(set(regions))
+    reg_idx = np.array([unique_regions.index(r) for r in regions], dtype=int)
+
+    # Load INSEE 577 demographic covariates for spatial/demographic swing covariance
+    demog_payload = build_or_load_insee_demographics(constituency_data=ref)
+    demog_by_id = {row["id"]: row for row in demog_payload.get("constituencies", [])}
+    urban_raw = np.array([float(demog_by_id.get(c["id"], {}).get("urban_index", 0.5)) for c in circos], dtype=float)
+    income_raw = np.array([float(demog_by_id.get(c["id"], {}).get("income_norm", 0.5)) for c in circos], dtype=float)
+    z_urban = np.clip((urban_raw - urban_raw.mean()) / max(urban_raw.std(), 1e-4), -2.5, 2.5)
+    z_income = np.clip((income_raw - income_raw.mean()) / max(income_raw.std(), 1e-4), -2.5, 2.5)
+
+    # Sitting 2024 incumbent mask for prime au sortant bonus
+    inc_mask = np.zeros((n_circos, n_blocs), dtype=float)
+    for i_c, c in enumerate(circos):
+        inc_b = str(c.get("incumbent_2024_bloc") or c.get("winner_2024_approx") or "").strip()
+        if inc_b in blocs:
+            inc_mask[i_c, blocs.index(inc_b)] = 1.0
+
     log_base_circ = np.log(np.clip(base_mat, 1e-4, 1.0))
     if mrp_alr_offsets is not None and mrp_alr_offsets.shape == (n_circos, n_blocs):
         log_base_circ = log_base_circ + mrp_alr_offsets
@@ -48,14 +68,24 @@ def simulate_legislative_577(
     log_base_nat = np.log(np.clip(base_nat, 1e-4, 1.0))
     delta_nat = np.log(np.clip(leg_r1_draws, 1e-4, 1.0)) - log_base_nat[None, :]
 
-    dept_shock = rng.normal(0.0, 0.08, size=(n_draws, len(unique_depts), n_blocs))
-    circ_shock = rng.normal(0.0, 0.14, size=(n_draws, n_circos, n_blocs))
+    # 4-factor correlated swing covariance:
+    # national + macro-region + urban/rural + income/education + département + constituency + incumbency
+    region_shock = rng.normal(0.0, 0.065, size=(n_draws, len(unique_regions), n_blocs))
+    urban_swing = rng.normal(0.0, 0.055, size=(n_draws, n_blocs))
+    income_swing = rng.normal(0.0, 0.055, size=(n_draws, n_blocs))
+    dept_shock = rng.normal(0.0, 0.05, size=(n_draws, len(unique_depts), n_blocs))
+    circ_shock = rng.normal(0.0, 0.12, size=(n_draws, n_circos, n_blocs))
+    inc_alr = rng.normal(0.14, 0.05, size=(n_draws, 1, 1))
 
     log_s1 = (
         log_base_circ[None, :, :]
         + delta_nat[:, None, :]
+        + region_shock[:, reg_idx, :]
+        + urban_swing[:, None, :] * z_urban[None, :, None]
+        + income_swing[:, None, :] * z_income[None, :, None]
         + dept_shock[:, dept_idx, :]
         + circ_shock
+        + inc_alr * inc_mask[None, :, :]
     )
     log_s1 -= log_s1.max(axis=2, keepdims=True)
     exp_s1 = np.exp(log_s1)
@@ -302,6 +332,9 @@ def simulate_legislative_577(
             "mean_desistement_rate": round(float(np.mean(desist_rates_per_draw)), 4),
         },
         "departements": departements,
+        "incumbents_source": ref.get("incumbents_source", "datagouv_2024_r1_approx"),
+        "incumbency_bonus_alr_mean": 0.14,
+        "spatial_model": "4_factor_region_urban_income_dept_incumbency",
         "seat_counts_draws": seat_counts,
         "desist_rates_draws": desist_rates_per_draw,
     }

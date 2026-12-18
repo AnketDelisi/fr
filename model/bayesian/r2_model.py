@@ -136,11 +136,12 @@ def fit_r2_pair_model(
                 c1, c2, y1 = ca, cb, sa_norm
             else:
                 c1, c2, y1 = cb, ca, 1.0 - sa_norm
+            eff_n = float(row.get("effective_sample_size", row.get("sample_size", 1000)) or 1000)
             pair_obs.append(
                 {
                     "pair": (c1, c2),
                     "y1": float(np.clip(y1, 0.15, 0.85)),
-                    "sample_size": max(200.0, float(row.get("sample_size", 1000))),
+                    "sample_size": max(150.0, eff_n),
                     "mid_date": str(row.get("mid_date", "2026-06-01")),
                 }
             )

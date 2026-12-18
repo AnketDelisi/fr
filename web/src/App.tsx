@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Building2, Info, Landmark, Scale, Sliders, Users } from 'lucide-react';
+import { Building2, History, Info, Landmark, Scale, Sliders, Users } from 'lucide-react';
 import {
+  BacktestData,
   CandidatesData,
+  HistoryData,
   HouseEffectsData,
   LegislativeData,
   PollsData,
@@ -14,9 +16,10 @@ import { CandidatesView } from './components/CandidatesView';
 import { WhatIfSimulator } from './components/WhatIfSimulator';
 import { LegislativeView } from './components/LegislativeView';
 import { HouseEffectsView } from './components/HouseEffectsView';
+import { BacktestView } from './components/BacktestView';
 import { MethodologyView } from './components/MethodologyView';
 
-type TabId = 'presidential' | 'candidates' | 'simulator' | 'legislative' | 'house_effects' | 'methodology';
+type TabId = 'presidential' | 'candidates' | 'simulator' | 'legislative' | 'house_effects' | 'backtest' | 'methodology';
 
 export const App: React.FC = () => {
   const [tab, setTab] = useState<TabId>('presidential');
@@ -27,13 +30,15 @@ export const App: React.FC = () => {
   const [legislative, setLegislative] = useState<LegislativeData | null>(null);
   const [houseEffects, setHouseEffects] = useState<HouseEffectsData | null>(null);
   const [polls, setPolls] = useState<PollsData | null>(null);
+  const [backtest, setBacktest] = useState<BacktestData | null>(null);
+  const [history, setHistory] = useState<HistoryData | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     async function loadAll() {
       try {
-        const [sRes, pRes, cRes, simRes, lRes, hRes, pollsRes] = await Promise.all([
+        const [sRes, pRes, cRes, simRes, lRes, hRes, pollsRes, btRes, histRes] = await Promise.all([
           fetch('./data/summary.json'),
           fetch('./data/presidential.json'),
           fetch('./data/candidates.json'),
@@ -41,11 +46,13 @@ export const App: React.FC = () => {
           fetch('./data/legislative.json'),
           fetch('./data/house_effects.json'),
           fetch('./data/polls.json'),
+          fetch('./data/backtest.json'),
+          fetch('./data/history.json'),
         ]);
-        if (!sRes.ok || !pRes.ok || !cRes.ok || !simRes.ok || !lRes.ok || !hRes.ok || !pollsRes.ok) {
+        if (!sRes.ok || !pRes.ok || !cRes.ok || !simRes.ok || !lRes.ok || !hRes.ok || !pollsRes.ok || !btRes.ok || !histRes.ok) {
           throw new Error('Forecast JSON artifacts not found. Run python -m model.pipeline first.');
         }
-        const [s, p, c, sim, l, h, pl] = await Promise.all([
+        const [s, p, c, sim, l, h, pl, bt, hist] = await Promise.all([
           sRes.json(),
           pRes.json(),
           cRes.json(),
@@ -53,6 +60,8 @@ export const App: React.FC = () => {
           lRes.json(),
           hRes.json(),
           pollsRes.json(),
+          btRes.json(),
+          histRes.json(),
         ]);
         if (!cancelled) {
           setSummary(s);
@@ -62,6 +71,8 @@ export const App: React.FC = () => {
           setLegislative(l);
           setHouseEffects(h);
           setPolls(pl);
+          setBacktest(bt);
+          setHistory(hist);
         }
       } catch (err) {
         if (!cancelled) {
@@ -89,7 +100,7 @@ export const App: React.FC = () => {
     );
   }
 
-  if (!summary || !presidential || !candidates || !simulator || !legislative || !houseEffects || !polls) {
+  if (!summary || !presidential || !candidates || !simulator || !legislative || !houseEffects || !polls || !backtest || !history) {
     return (
       <div>
         <div className="tricolor-bar" />
@@ -150,9 +161,14 @@ export const App: React.FC = () => {
                 </span>
                 <span className="badge">
                   {summary.data_provenance?.constituencies_source === 'datagouv_official_2024'
-                    ? 'data.gouv.fr 577 Seats'
+                    ? summary.data_provenance?.incumbents_source === 'datagouv_official_2024_r2'
+                      ? '2024 R1+R2 Incumbents'
+                      : 'data.gouv.fr 577 Seats'
                     : '577 Seats'}
                 </span>
+                {summary.data_provenance?.effectif_utile_weighted && (
+                  <span className="badge">Effectif Utile</span>
+                )}
               </div>
               <span style={{ fontSize: 12, color: 'var(--text-subtle)' }}>
                 {summary.model_version ?? 'v3'} · Updated{' '}
@@ -256,6 +272,13 @@ export const App: React.FC = () => {
           </button>
           <button
             type="button"
+            className={`tab-btn ${tab === 'backtest' ? 'active' : ''}`}
+            onClick={() => setTab('backtest')}
+          >
+            <History size={16} /> Backtest &amp; History
+          </button>
+          <button
+            type="button"
             className={`tab-btn ${tab === 'methodology' ? 'active' : ''}`}
             onClick={() => setTab('methodology')}
           >
@@ -289,6 +312,9 @@ export const App: React.FC = () => {
             pollsData={polls}
             blocs={summary.blocs}
           />
+        )}
+        {tab === 'backtest' && (
+          <BacktestView backtest={backtest} history={history} />
         )}
         {tab === 'methodology' && (
           <MethodologyView summary={summary} houseData={houseEffects} legislative={legislative} />

@@ -183,8 +183,33 @@ def simulate_candidates_from_luce(
         u_with_other -= u_with_other.max()
         exp_u = np.exp(u_with_other)
         probs_d = exp_u / exp_u.sum()
-        cand_shares[d] = probs_d[:-1]
+        raw_shares_d = probs_d[:-1].copy()
         other_share_d = float(probs_d[-1])
+
+        # Probabilistic late-campaign tactical voting (vote utile) consolidation within camps
+        # Calibrated to 2012/2017/2022 final-month swings (Beta(2.2, 6.8), mean ~0.24)
+        vu_strength = float(rng.beta(2.2, 6.8))
+        for camp_blocs in (("EXG", "LFI", "SOC_ECO"), ("CEN", "LR"), ("RN", "REC")):
+            camp_idxs = [i for i, c in enumerate(all_cands) if act[i] and c["bloc"] in camp_blocs]
+            if len(camp_idxs) < 2:
+                continue
+            leader = max(camp_idxs, key=lambda idx: raw_shares_d[idx])
+            leader_sh = float(raw_shares_d[leader])
+            if leader_sh < 0.12:
+                continue
+            shifted_total = 0.0
+            for idx in camp_idxs:
+                if idx == leader:
+                    continue
+                s_i = float(raw_shares_d[idx])
+                if s_i < 0.10 and leader_sh > s_i * 1.4:
+                    frac = vu_strength * max(0.0, (0.10 - s_i) / 0.10)
+                    delta = min(s_i * frac, max(0.0, s_i - 0.005))
+                    raw_shares_d[idx] -= delta
+                    shifted_total += delta
+            raw_shares_d[leader] += shifted_total
+
+        cand_shares[d] = raw_shares_d
 
         # Aggregate to canonical 8 blocs
         for i, c in enumerate(all_cands):
@@ -306,10 +331,15 @@ def simulate_candidates_from_luce(
             }
         )
 
-    # Compact simulator payload for client-side live "What-If" browser simulation
+    # Track mean vote utile strength actually sampled via analytical prior expectation
+    vote_utile_mean = round(2.2 / (2.2 + 6.8), 3)
+
+    # Compact simulator payload with 500 thinned, 3-decimal quantized exact posterior draws
+    sim_indices: list[int] = []
     sim_candidates = []
     for i, c in enumerate(all_cands):
         if c["id"] in tracked_map or float(c["entry_prob"]) >= 0.25:
+            sim_indices.append(i)
             sim_candidates.append(
                 {
                     "id": c["id"],
@@ -319,13 +349,27 @@ def simulate_candidates_from_luce(
                     "color": bloc_color.get(c["bloc"], "#64748b"),
                     "u_mean": round(float(np.mean(full_u_draws[:, i])), 4),
                     "u_sd": round(float(np.std(full_u_draws[:, i])), 4),
+                    "entry_prob": round(float(c["entry_prob"]), 3),
                     "default_active": c["id"] in {"le_pen", "melenchon", "glucksmann", "tondelier", "roussel", "philippe", "lisnard", "zemmour", "villepin", "arthaud"},
                 }
             )
 
+    sim_id_set = {sc["id"] for sc in sim_candidates}
+    filtered_excl = {
+        grp_name: [cid for cid in members if cid in sim_id_set]
+        for grp_name, members in exclusive_groups.items()
+    }
+    filtered_excl = {k: v for k, v in filtered_excl.items() if len(v) >= 2}
+
+    n_export = min(500, n_draws)
+    thin_idx = np.linspace(0, n_draws - 1, num=n_export, dtype=int)
+    u_draws_export = np.round(full_u_draws[thin_idx][:, sim_indices], 3).tolist()
+    entry_probs_export = {sc["id"]: sc["entry_prob"] for sc in sim_candidates}
+
     return {
         "n_candidates": len(cand_rows),
         "n_draws": n_draws,
+        "vote_utile_mean": vote_utile_mean,
         "candidates": cand_rows,
         "r1_summary": r1_summary,
         "r2_matchups": r2_matchups,
@@ -334,6 +378,11 @@ def simulate_candidates_from_luce(
         "simulator": {
             "candidates": sim_candidates,
             "r2_pairs": r2_pair_summary,
+            "n_draws": n_export,
+            "u_draws": u_draws_export,
+            "entry_probs": entry_probs_export,
+            "exclusive_groups": filtered_excl,
+            "vote_utile_mean": vote_utile_mean,
         },
     }
 

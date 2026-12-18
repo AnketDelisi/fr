@@ -44,7 +44,11 @@ export interface DataProvenance {
   n_live_en?: number;
   n_live_fr?: number;
   n_seed_polls: number;
+  n_blackout_filtered?: number;
+  effectif_utile_weighted?: boolean;
   constituencies_source: string;
+  incumbents_source?: string;
+  n_r2_incumbents?: number;
   house_priors_source: string;
   ei_commune_calibrated: boolean;
   ei_n_communes?: number;
@@ -81,6 +85,7 @@ export interface SimulatorCandidate {
   color: string;
   u_mean: number;
   u_sd: number;
+  entry_prob?: number;
   default_active: boolean;
 }
 
@@ -96,6 +101,90 @@ export interface SimulatorData {
   generated_at: string;
   candidates: SimulatorCandidate[];
   r2_pairs: Record<string, SimulatorPairEntry>;
+  n_draws?: number;
+  u_draws?: number[][];
+  entry_probs?: Record<string, number>;
+  exclusive_groups?: Record<string, string[]>;
+  vote_utile_mean?: number;
+}
+
+export interface LoeoCycleResult {
+  year: number;
+  r1_date: string;
+  incumbent_bloc: string;
+  incumbent_fund_pred: number;
+  rmse_pp: number;
+  mae_pp: number;
+  brier_top2: number;
+  brier_winner: number;
+  log_loss: number;
+  crps_pp: number;
+  coverage_90: number;
+  predicted_top2: string[];
+  actual_top2: string[];
+  top2_exact_hit: boolean;
+  r2_winner: string;
+  r2_winner_prob: number;
+  r2_winner_correct: boolean;
+}
+
+export interface LoeoAggregate {
+  n_cycles: number;
+  years: number[];
+  mean_rmse_pp: number;
+  mean_mae_pp: number;
+  mean_brier_top2: number;
+  mean_brier_winner: number;
+  mean_log_loss: number;
+  mean_crps_pp: number;
+  mean_coverage_90: number;
+  top2_exact_hits: number;
+  r2_winner_hits: number;
+}
+
+export interface BacktestData {
+  generated_at: string;
+  methodology: string;
+  aggregate: LoeoAggregate;
+  cycles: LoeoCycleResult[];
+  backtest_2022_pollsters?: {
+    election: string;
+    r1_date: string;
+    rmse_pp: number;
+    mae_pp: number;
+    mean_industry_bias_2022: Record<string, number>;
+  };
+}
+
+export interface HistorySnapshot {
+  date: string;
+  generated_at: string;
+  model_version: string;
+  n_polls_total: number;
+  top_candidate_id: string;
+  top_candidate_name: string;
+  top_candidate_prob_win: number;
+  bloc_win_probs: Record<string, number>;
+  leg_median_seats: Record<string, number>;
+  cohabitation_prob: number;
+}
+
+export interface LatestPollSummary {
+  poll_id: string;
+  pollster: string;
+  election: string;
+  fieldwork_end: string;
+  sample_size: number;
+  effective_sample_size: number;
+  summary: string;
+  source: string;
+}
+
+export interface HistoryData {
+  updated_at: string;
+  n_snapshots: number;
+  snapshots: HistorySnapshot[];
+  latest_polls: LatestPollSummary[];
 }
 
 export interface CandidateForecast {
@@ -155,10 +244,13 @@ export interface SummaryData {
     prob_hung_parliament: number;
     cohabitation_probabilities?: CohabitationProbs;
     mrp_active?: boolean;
+    vote_utile_mean?: number;
     total_polls_used: number;
   };
+  loeo_aggregate?: LoeoAggregate;
   diagnostics: {
     presidential: Diagnostics;
+    r2_pair_model?: Diagnostics;
     legislative: Diagnostics;
   };
 }
